@@ -166,11 +166,15 @@ header .wrap {
   margin-left: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.18em; color: var(--accent-deep);
 }
-nav { display: none; gap: 26px; }
-@media (min-width: 768px) { nav { display: flex; } }
+nav { display: none; gap: 16px; align-items: center; }
+@media (min-width: 860px) { nav { display: flex; } }
+@media (min-width: 1120px) { nav { gap: 24px; } }
 nav a {
-  font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
-  letter-spacing: 0.12em; color: var(--ink-dim);
+  font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--ink-dim); white-space: nowrap;
+}
+@media (min-width: 1120px) {
+  nav a { font-size: 13px; letter-spacing: 0.12em; }
 }
 nav a:hover { color: var(--accent-deep); }
 
@@ -2568,5 +2572,378 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
   justify-content: center;
   padding: 14px 22px;
 }
+
+/* ---------------------------------------------------------
+   One Kitchen, Multiple Food Missions Strip (#missions)
+   --------------------------------------------------------- */
+.missions-section {
+  padding: 32px 0 24px;
+}
+
+@media (min-width: 768px) {
+  .missions-section {
+    padding: 44px 0 28px;
+  }
+}
+
+.missions-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.missions-head h2 {
+  margin-top: 10px;
+  font-size: 28px;
+}
+
+@media (min-width: 768px) {
+  .missions-head h2 {
+    font-size: 36px;
+  }
+}
+
+.missions-sub {
+  max-width: 360px;
+  color: var(--ink-dim);
+  font-size: 14px;
+  margin-top: 0;
+}
+
+.missions-grid {
+  margin-top: 26px;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 520px) {
+  .missions-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .missions-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .missions-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+  }
+}
+
+.mission-card {
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-sm);
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mission-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1.5px 0 var(--gloss), inset 0 -6px 14px rgba(163, 122, 79, 0.06);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mission-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--clay-shadow-md);
+}
+
+.mission-card.is-active {
+  box-shadow: 0 0 0 2px var(--accent), var(--clay-shadow-md);
+}
+
+.mission-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--clay-surface);
+}
+
+.mission-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mission-card:hover .mission-thumb img {
+  transform: scale(1.05);
+}
+
+.mission-body {
+  padding: 14px 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.mission-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-deep);
+}
+
+.mission-title {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.mission-desc {
+  font-size: 12.5px;
+  color: var(--ink-dim);
+  line-height: 1.45;
+}
+
+/* ---------------------------------------------------------
+   Regional Heritage Drops Spotlight (#regional-drops)
+   --------------------------------------------------------- */
+.drops-showcase {
+  padding: 28px 0 24px;
+}
+
+.drop-spotlight-panel {
+  background: var(--clay-fill);
+  border-radius: var(--r-lg);
+  box-shadow: var(--clay-shadow-lg);
+  padding: 24px;
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  position: relative;
+}
+
+.drop-spotlight-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1.5px 0 var(--gloss), inset 0 -10px 22px rgba(163, 122, 79, 0.06);
+  pointer-events: none;
+}
+
+@media (min-width: 840px) {
+  .drop-spotlight-panel {
+    grid-template-columns: 0.94fr 1.15fr;
+    gap: 44px;
+    padding: 40px;
+  }
+}
+
+.drop-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.drop-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(192, 86, 46, 0.14);
+  color: var(--accent-deep);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drop-copy h2 {
+  margin-top: 10px;
+}
+
+.drop-copy .desc {
+  margin-top: 12px;
+  color: var(--ink-dim);
+  line-height: 1.66;
+}
+
+.drop-price-meta {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.drop-price {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.drop-portion {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+
+.drop-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.drop-mini-section {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px dashed rgba(163, 122, 79, 0.25);
+}
+
+.drop-mini-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.drop-mini-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 520px) {
+  .drop-mini-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.drop-mini-chip {
+  border: none;
+  border-radius: var(--r-sm);
+  background: var(--clay-fill-alt);
+  box-shadow: var(--clay-shadow-sm), inset 0 1px 0 var(--gloss);
+  padding: 11px 14px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.drop-mini-chip:hover {
+  transform: translateY(-2px);
+}
+
+.drop-mini-chip.is-selected {
+  box-shadow: 0 0 0 2px var(--accent), var(--clay-shadow-sm);
+}
+
+.drop-mini-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.drop-mini-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-deep);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   Cart Drawer Quick 1-Tap Upsell Chips
+   --------------------------------------------------------- */
+.cart-upsells {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cart-upsells[hidden] {
+  display: none;
+}
+
+.cart-upsells-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-deep);
+}
+
+.upsell-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.upsell-chip {
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--clay-fill-alt);
+  color: var(--ink);
+  box-shadow: var(--clay-shadow-sm), inset 0 1px 0 var(--gloss);
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, color 0.14s ease;
+}
+
+.upsell-chip:hover {
+  color: var(--accent-deep);
+  transform: translateY(-1px);
+}
+
+.upsell-chip:active {
+  transform: translateY(0);
+  box-shadow: var(--clay-shadow-inset);
+}
+
 
 

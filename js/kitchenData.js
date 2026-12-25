@@ -1,7 +1,7 @@
 // =========================================================================
 // HANDS & HEAD FOOD — CENTRALIZED KITCHEN CONFIGURATION
-// Edit prices, batch stock, WhatsApp/bKash numbers, delivery fees,
-// image paths, and EN / BN copy here without touching UI logic.
+// Edit items, prices, batch stock, active regional drop, WhatsApp/bKash
+// numbers, delivery fees, image URLs, and EN / BN copy in one place.
 // =========================================================================
 
 window.KITCHEN_DATA = {
@@ -18,6 +18,7 @@ window.KITCHEN_DATA = {
     paymentLabelEn: 'bKash / Nagad Personal',
     paymentLabelBn: 'বিকাশ / নগদ পার্সোনাল',
     jarReturnDiscount: 25,
+    activeDropId: 'RD-01', // Highlighted featured drop in the Regional Drops Spotlight
     deliveryHoursEn: 'Daily Batches · 12:30 PM – 9:30 PM · Mirpur, Dhaka',
     deliveryHoursBn: 'দৈনিক ব্যাচ · দুপুর ১২:৩০ – রাত ৯:৩০ · মিরপুর, ঢাকা',
     googleReviewUrl: '#order', // TODO: Replace with Google Maps / Google Business Review URL
@@ -51,9 +52,68 @@ window.KITCHEN_DATA = {
       labelBn: 'সন্ধ্যার ক্রেভিং (৬:৩০–৮:০০ PM)'
     },
     {
-      id: 'next-batch',
-      labelEn: 'Pre-Order Next Batch',
-      labelBn: 'পরবর্তী ব্যাচ প্রি-অর্ডার'
+      id: 'next-drop',
+      labelEn: 'Pre-Order Next Regional Drop',
+      labelBn: 'পরবর্তী রিজিওনাল ড্রপ প্রি-অর্ডার'
+    }
+  ],
+
+  // "One Kitchen, Multiple Food Missions" strip
+  foodMissions: [
+    {
+      id: 'mission-comfort',
+      category: 'main-course',
+      tagEn: 'Mission 01 · Meals',
+      tagBn: 'মিশন ০১ · মিলস',
+      titleEn: 'Lunch & Dinner Comfort',
+      titleBn: 'দুপুর ও রাতের কমফোর্ট মিল',
+      descEn: 'Goaland-style Khichuri, Bhorta & House Achar packed hot.',
+      descBn: 'গোয়ালন্দ স্টাইলের খিচুড়ি, ভর্তা ও নিজস্ব আমের আচার।',
+      image: 'src/assets/images/hero_khichuri_1798227983252.jpg'
+    },
+    {
+      id: 'mission-rolls',
+      category: 'dhaka-rolls',
+      tagEn: 'Mission 02 · Transit',
+      tagBn: 'মিশন ০২ · অন-দ্য-গো',
+      titleEn: 'On-The-Go Dhaka Rolls',
+      titleBn: 'অন-দ্য-গো ঢাকা রোল',
+      descEn: 'Mess-free Keema Rolls built for Mirpur commutes.',
+      descBn: 'এক হাতে ঝামেলামুক্ত খাওয়ার জন্য নিখুঁত কিমা রোল।',
+      image: 'src/assets/images/hero_keema_roll_1798227983680.jpg'
+    },
+    {
+      id: 'mission-craving',
+      category: 'craving-night',
+      tagEn: 'Mission 03 · Craving',
+      tagBn: 'মিশন ০৩ · রাতের ক্রেভিং',
+      titleEn: 'Late-Night Craving',
+      titleBn: 'সন্ধ্যা ও রাতের ক্রেভিং',
+      descEn: 'Crisp Singara-Chaat & upgraded Maggie Pro bowls.',
+      descBn: 'মচমচে সিঙ্গারা চাট ও স্পাইসি ম্যাগি প্রো বোল।',
+      image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg'
+    },
+    {
+      id: 'mission-doi',
+      category: 'doi-jars',
+      tagEn: 'Mission 04 · 400g Glass',
+      tagBn: 'মিশন ০৪ · ৪০০ গ্রাম জার',
+      titleEn: 'Gifting & 400g Doi Jars',
+      titleBn: 'গিফটিং ও ৪০০ গ্রাম দই',
+      descEn: 'Zero-plastic glass jars with -৳25 empty jar return credit.',
+      descBn: 'প্লাস্টিক-মুক্ত গ্লাস জারে দই—খালি জার ফেরতে ৳২৫ ছাড়।',
+      image: 'src/assets/images/hero_doi_jars_1798228652311.jpg'
+    },
+    {
+      id: 'mission-regional',
+      category: 'regional-drops',
+      tagEn: 'Mission 05 · Pre-Order',
+      tagBn: 'মিশন ০৫ · ড্রপ',
+      titleEn: 'Weekend Regional Drops',
+      titleBn: 'রিজিওনাল হেরিটেজ ড্রপস',
+      descEn: 'Goaland Steamer, Khulna Chui Jhal, Shatkora & Mezbani.',
+      descBn: 'গোয়ালন্দ স্টিমার, চুইঝাল, সাতকড়া ও মেজবানি বিফ।',
+      image: 'src/assets/images/regional_chui_shatkora_1798229651592.jpg'
     }
   ],
 
@@ -62,27 +122,27 @@ window.KITCHEN_DATA = {
       id: 'brand-intro',
       badge: 'MIRPUR, DHAKA — CLOUD KITCHEN',
       image: 'media/cheesecake-001.jpg',
-      alt: 'Hands and Head Food Mirpur small-batch cloud kitchen signature plate',
+      alt: 'One kitchen, bold regional food in Mirpur Dhaka by Hands and Head Food',
       en: {
         eyebrow: 'MIRPUR, DHAKA — CLOUD KITCHEN',
-        title: 'Small-batch food, crafted for craving.',
-        subtitle: 'Heritage meals, bold Dhaka rolls, 400g glass-jar Doi, and small-batch desserts — ordered direct from our Mirpur kitchen with zero aggregator markup.'
+        title: 'One kitchen, bold regional food.',
+        subtitle: 'One Mirpur cloud kitchen powering Heritage Khichuri, Dhaka Rolls, Regional Beef Drops, Bhorta, and 400g Glass Jar Doi — direct pre-orders with zero aggregator fees.'
       },
       bn: {
         eyebrow: 'মিরপুর, ঢাকা — ক্লাউড কিচেন',
-        title: 'ছোট ব্যাচে তৈরি খাবার, ক্রেভিং মাথায় রেখে।',
-        subtitle: 'ঐতিহ্যবাহী মেইন কোর্স, ঝাঁঝালো ঢাকা রোল, ৪০০ গ্রাম গ্লাস জারের দই ও ডেজার্ট—সরাসরি মিরপুর কিচেন থেকে, কোনো থার্ড-পার্টি চার্জ ছাড়াই।'
+        title: 'এক কিচেন, বাংলার আসল স্বাদ।',
+        subtitle: 'মিরপুরের একটি কিচেন থেকে হেরিটেজ খিচুড়ি, ঢাকা রোল, রিজিওনাল ড্রপস, ভর্তা ও ৪০০ গ্রাম গ্লাস জারের দই—সরাসরি প্রি-অর্ডার, কোনো থার্ড-পার্টি চার্জ ছাড়াই।'
       }
     },
     {
       id: 'khichuri',
       badge: 'HH-MAIN • MAIN COURSE',
       image: 'src/assets/images/hero_khichuri_1798227983252.jpg',
-      alt: 'Heritage Khichuri bowl cooked with desi rice and cholar dal in Mirpur',
+      alt: 'Heritage Khichuri cooked with desi rice and cholar dal in Mirpur',
       en: {
         eyebrow: 'MAIN COURSE • HERITAGE',
         title: 'Heritage Khichuri, slow-cooked right.',
-        subtitle: 'Aromatic desi rice and cholar dal finished in the traditional Goaland–Rajbari style. Served with signature achar & bhorta.'
+        subtitle: 'Aromatic desi rice and cholar dal finished in Goaland–Rajbari style. Served with signature achar & house bhorta.'
       },
       bn: {
         eyebrow: 'মেইন কোর্স • ঐতিহ্য',
@@ -110,7 +170,7 @@ window.KITCHEN_DATA = {
       id: 'singara-chaat',
       badge: 'HH-02 • CRAVING',
       image: 'media/chaat-001.jpg',
-      alt: 'Signature Singara-Chaat bowl packed component-separated',
+      alt: 'Signature Singara-Chaat packed component-separated',
       en: {
         eyebrow: 'CRAVING • HH-02',
         title: 'Singara-Chaat, packed crisp.',
@@ -124,12 +184,12 @@ window.KITCHEN_DATA = {
     },
     {
       id: 'maggie-pro',
-      badge: 'HH-PRO • LIMITED',
+      badge: 'HH-PRO • NIGHT CRAVING',
       image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg',
-      alt: 'Maggie Pro upgraded comfort noodle bowl with garlic-chilli oil',
+      alt: 'Maggie Pro upgraded comfort noodle night bowl',
       en: {
         eyebrow: 'UPGRADED COMFORT • NIGHT CRAVING',
-        title: 'Maggie Pro, upgraded comfort bowl.',
+        title: 'Maggie Pro, upgraded night bowl.',
         subtitle: 'Classic noodles elevated with house garlic–chilli oil, slow-cooked protein, creamy richness, and bold aromatic spices.'
       },
       bn: {
@@ -150,40 +210,40 @@ window.KITCHEN_DATA = {
       },
       bn: {
         eyebrow: 'নতুন সিগনেচার • প্লাস্টিক-মুক্ত',
-        title: '৪০০ গ্রাম গ্লাস জারে সিগনেচার দই সিরিজ।',
-        subtitle: 'মিষ্টি দই, খেজুরের গুড়ের দই, শাহী কেশর-পেস্তা ও টক দই—পুনর্ব্যবহারযোগ্য গ্লাস জারে। খালি জার ফেরত দিলে প্রতিটি জারে ৳২৫ ছাড়।'
+        title: '৪০০ গ্রাম গ্লাস জারে সিগনেচার দই।',
+        subtitle: 'মিষ্টি দই, খেজুরের গুড়ের দই, শাহী কেশর-পেস্তা ও টক দই—পুনর্ব্যবহারযোগ্য গ্লাস জারে। খালি জার ফেরতে প্রতিটি জারে ৳২৫ ছাড়।'
       }
     },
     {
-      id: 'almond-cheesecake',
-      badge: 'HH-01 • SMALL BATCH',
-      image: 'media/cheesecake-001.jpg',
-      alt: 'Signature Almond Cheesecake slice with dark chocolate glaze',
+      id: 'regional-drops',
+      badge: 'LIMITED DROP • PRE-ORDER',
+      image: 'src/assets/images/regional_chui_shatkora_1798229651592.jpg',
+      alt: 'Regional Bangladesh Heritage Drops featuring Khulna Chui Jhal, Shatkora and Goaland Steamer Curry',
       en: {
-        eyebrow: 'DESSERT ANCHOR • HH-01',
-        title: 'Signature Almond Cheesecake.',
-        subtitle: 'Dense slow-baked cheesecake crafted with house-made cream cheese, finished with dark chocolate glaze and toasted almonds.'
+        eyebrow: 'REGIONAL HERITAGE • PRE-ORDER',
+        title: 'Goaland Steamer, Chui Jhal & Shatkora.',
+        subtitle: 'Authentic district-style regional batches — Goaland Steamer Curry, Khulna Chui Jhal Beef, Sylhet Shatkora & Chittagong Mezbani cooked strictly on pre-order.'
       },
       bn: {
-        eyebrow: 'প্রিমিয়াম ডেজার্ট • HH-01',
-        title: 'সিগনেচার আমন্ড চিজকেক।',
-        subtitle: 'ঘরে তৈরি ক্রিম চিজ দিয়ে ধীরে বেক করা ঘন চিজকেক, সাথে ডার্ক চকলেট গ্লেজ ও টোস্টেড আমন্ড।'
+        eyebrow: 'রিজিওনাল হেরিটেজ • প্রি-অর্ডার',
+        title: 'গোয়ালন্দ স্টিমার, চুইঝাল ও সাতকড়া ড্রপ।',
+        subtitle: 'গোয়ালন্দ স্টিমার কারি, খুলনার চুইঝাল, সিলেটের সাতকড়া ও চট্টগ্রামের মেজবানি—সীমিত সাপ্তাহিক ব্যাচে প্রি-অর্ডার করুন।'
       }
     },
     {
-      id: 'fish-archive',
-      badge: 'ARCHIVE • PRE-ORDER',
+      id: 'fish-cheesecake',
+      badge: 'ARCHIVE & HH-01',
       image: 'media/shorshe-ilish-001.jpg',
-      alt: 'Traditional Bengali Sorshe Ilish pre-order fish heritage archive',
+      alt: 'Bengal River Fish Heritage Archive and Signature Almond Cheesecake',
       en: {
-        eyebrow: 'SPECIAL OCCASION • PRE-ORDER ARCHIVE',
-        title: 'Bengal Fish Heritage, documented & cooked.',
-        subtitle: 'Seasonal Ilish, Rui, Galda Chingri, Baila & more—rooted in family recipes from Goaland and Goalundo Ghat. Pre-order only.'
+        eyebrow: 'FISH ARCHIVE & SMALL-BATCH DESSERTS',
+        title: 'River fish archive & slow-baked desserts.',
+        subtitle: '24-hour pre-order Sorshe Ilish, Rui, and Galda Chingri alongside our slow-baked Mirpur Almond Cheesecake.'
       },
       bn: {
-        eyebrow: 'বিশেষ আয়োজন • প্রি-অর্ডার আর্কাইভ',
-        title: 'বাংলার মাছের ঐতিহ্য আর্কাইভ।',
-        subtitle: 'সরিষা ইলিশ, রুই, গলদা চিংড়ি, বাইলা—গোয়ালন্দ-দৌলতদিয়ার পারিবারিক প্রণালীতে, শুধু অগ্রিম অর্ডারে।'
+        eyebrow: 'মাছের ঐতিহ্য ও ছোট ব্যাচের ডেজার্ট',
+        title: 'নদীর মাছের ঐতিহ্য ও আমন্ড চিজকেক।',
+        subtitle: '২৪ ঘণ্টার প্রি-অর্ডারে পদ্মার সরিষা ইলিশ, রুই ও গলদা চিংড়ি এবং সাথে ঘরে তৈরি আমন্ড চিজকেক।'
       }
     }
   ],
@@ -193,9 +253,11 @@ window.KITCHEN_DATA = {
     { id: 'main-course', labelEn: 'Main Course', labelBn: 'মেইন কোর্স' },
     { id: 'dhaka-rolls', labelEn: 'Dhaka Rolls', labelBn: 'ঢাকা রোল' },
     { id: 'craving-night', labelEn: 'Craving & Night', labelBn: 'ক্রেভিং ও রাত' },
+    { id: 'bhorta-achar', labelEn: 'Bhorta & Achar', labelBn: 'ভর্তা ও আচার' },
+    { id: 'regional-drops', labelEn: 'Regional Drops', labelBn: 'রিজিওনাল ড্রপস' },
     { id: 'doi-jars', labelEn: 'Doi 400g Jars', labelBn: 'দই ৪০০ গ্রাম জার' },
     { id: 'desserts', labelEn: 'Desserts', labelBn: 'ডেজার্ট' },
-    { id: 'fish-archive', labelEn: 'Fish Archive (Pre-Order)', labelBn: 'মাছের আর্কাইভ (প্রি-অর্ডার)' }
+    { id: 'fish-archive', labelEn: 'Fish Archive', labelBn: 'মাছের আর্কাইভ' }
   ],
 
   menuItems: [
@@ -210,10 +272,10 @@ window.KITCHEN_DATA = {
       portionBn: '৩৫০ গ্রাম',
       nameEn: 'Heritage Comfort Khichuri',
       nameBn: 'হেরিটেজ কমফোর্ট খিচুড়ি',
-      descEn: 'Desi rice & cholar dal with spiced Egg Bhuna, seasonal bhorta, and house mango achar.',
+      descEn: 'Desi rice & cholar dal with Egg Bhuna, seasonal bhorta, and house mango achar.',
       descBn: 'দেশি চাল ও ছোলার ডালের খিচুড়ি, সাথে ডিম ভুনা, ভর্তা ও নিজস্ব আমের আচার।',
       image: 'src/assets/images/hero_khichuri_1798227983252.jpg',
-      alt: 'Heritage Comfort Khichuri served with egg bhuna and achar in Mirpur',
+      alt: 'Heritage Comfort Khichuri served with egg bhuna, bhorta and achar',
       preOrderOnly: false
     },
     {
@@ -226,7 +288,7 @@ window.KITCHEN_DATA = {
       portionBn: '৪২০ গ্রাম',
       nameEn: 'Chicken Kosha Heritage Khichuri',
       nameBn: 'চিকেন কষা হেরিটেজ খিচুড়ি',
-      descEn: 'Slow-cooked Goaland-style khichuri paired with 2 pcs rich Chicken Kosha and signature achar.',
+      descEn: 'Slow-cooked Goaland-style khichuri paired with 2 pcs Chicken Kosha and achar.',
       descBn: 'গোয়ালন্দ স্টাইলের ঝরঝরে খিচুড়ি, সাথে ২ পিস কষা চিকেন ও সিগনেচার আচার।',
       image: 'src/assets/images/hero_khichuri_1798227983252.jpg',
       alt: 'Chicken Kosha Heritage Khichuri 420g bowl',
@@ -249,7 +311,7 @@ window.KITCHEN_DATA = {
       preOrderOnly: false
     },
 
-    // DHAKA ROLLS
+    // DHAKA ROLLS (ON-THE-GO)
     {
       code: 'HH-R01',
       category: 'dhaka-rolls',
@@ -260,7 +322,7 @@ window.KITCHEN_DATA = {
       portionBn: '১টি রোল',
       nameEn: 'Egg-Chicken Keema Dhaka Roll',
       nameBn: 'এগ-চিকেন কিমা ঢাকা রোল',
-      descEn: 'Spiced chicken keema, flaky egg paratha, onion-chilli crunch, and tamarind–mustard chutney.',
+      descEn: 'Spiced chicken keema, flaky egg paratha, onion-chilli crunch & tamarind–mustard chutney.',
       descBn: 'মশলাদার চিকেন কিমা, ডিম পরোটা, পেঁয়াজ-মরিচের ক্রাঞ্চ ও তেঁতুল-সরিষার চাটনি।',
       image: 'src/assets/images/hero_keema_roll_1798227983680.jpg',
       alt: 'Egg-Chicken Keema Dhaka Roll wrapped neatly in kraft sleeve',
@@ -279,7 +341,7 @@ window.KITCHEN_DATA = {
       descEn: 'Rich spiced beef keema & melted cheese wrapped tight with optional garlic chapri shell.',
       descBn: 'মশলাদার বিফ কিমা ও মেল্টেড চিজ—অপশনাল গার্লিক চাপড়ি শেলসহ।',
       image: 'src/assets/images/roll_beef_cheese_1798228654804.jpg',
-      alt: 'Beef Keema and melted Cheese Dhaka Roll with garlic chapri wrap',
+      alt: 'Beef Keema and melted Cheese Dhaka Roll with garlic chapri option',
       preOrderOnly: false
     },
     {
@@ -292,10 +354,10 @@ window.KITCHEN_DATA = {
       portionBn: '২টি রোল',
       nameEn: 'Twin Dhaka Roll Combo',
       nameBn: 'টুইন ঢাকা রোল কম্বো',
-      descEn: 'Two full Dhaka Rolls (Chicken or Mix) packed mess-free with extra house achar & chutney dip.',
+      descEn: 'Two full Dhaka Rolls packed mess-free with extra house achar & chutney dip.',
       descBn: '২টি পূর্ণ ঢাকা রোল সাথে বাড়তি সিগনেচার আচার ও চাটনি ডিপ।',
       image: 'src/assets/images/roll_beef_cheese_1798228654804.jpg',
-      alt: 'Twin Dhaka Roll Combo with extra dipping sauce',
+      alt: 'Twin Dhaka Roll Combo with extra achar dip',
       preOrderOnly: false
     },
 
@@ -313,7 +375,7 @@ window.KITCHEN_DATA = {
       descEn: 'Crisp singaras, warm chola–alu chaat, and tamarind–date–jaggery chutney packed separately.',
       descBn: 'মচমচে সিঙ্গারা, গরম ছোলা-আলুর চাট ও তেঁতুল-খেজুর-গুড়ের চাটনি আলাদা কাপে।',
       image: 'media/chaat-001.jpg',
-      alt: 'Signature Singara Chaat packed crisp in Mirpur',
+      alt: 'Signature Singara Chaat packed crisp component-separated',
       preOrderOnly: false
     },
     {
@@ -324,13 +386,129 @@ window.KITCHEN_DATA = {
       remaining: 6,
       portionEn: '1 bowl',
       portionBn: '১ বোল',
-      nameEn: 'Maggie Pro (Night Craving)',
-      nameBn: 'ম্যাগি প্রো (রাতের ক্রেভিং)',
-      descEn: 'Upgraded comfort noodles with house garlic–chilli oil, slow-cooked protein & creamy spice.',
-      descBn: 'নিজস্ব গার্লিক-চিলি অয়েল, প্রোটিন, ক্রিমি টেক্সচার ও স্পেশাল মসলার ব্যালান্স।',
+      nameEn: 'Maggie Pro',
+      nameBn: 'ম্যাগি প্রো',
+      descEn: 'Garlic–chilli oil, slow-cooked protein & creamy spice in our upgraded late-night bowl.',
+      descBn: 'গার্লিক-চিলি অয়েল, প্রোটিন ও ক্রিমি মসলার ব্যালান্সে রাতের স্পেশাল নুডলস বোল।',
       image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg',
-      alt: 'Maggie Pro upgraded night craving noodle bowl',
+      alt: 'Maggie Pro late-night noodle bowl with garlic-chilli oil',
       preOrderOnly: false
+    },
+
+    // BHORTA & ACHAR (HIGH-MARGIN ADD-ONS)
+    {
+      code: 'HH-B01',
+      category: 'bhorta-achar',
+      price: 140,
+      batchCap: 16,
+      remaining: 8,
+      portionEn: '3 cups',
+      portionBn: '৩ কাপ',
+      nameEn: 'Signature Bhorta Trio Box',
+      nameBn: 'সিগনেচার ভর্তা ট্রায়ো বক্স',
+      descEn: 'Burnt Garlic-Chilli, Toasted Black Til & Shutki/Chingri Bhorta smashed fresh in mustard oil.',
+      descBn: 'পোড়া রসুন-মরিচ, কালো তিল ও শুঁটকি/চিংড়ি ভর্তা—খাঁটি সরিষার তেলে হাতে মাখা।',
+      image: 'src/assets/images/bhorta_achar_trio_1798229652871.jpg',
+      alt: 'Signature Bangladeshi Bhorta Trio Box with burnt garlic, til and chingri bhorta',
+      preOrderOnly: false
+    },
+    {
+      code: 'HH-A01',
+      category: 'bhorta-achar',
+      price: 50,
+      batchCap: 25,
+      remaining: 14,
+      portionEn: '2 mini cups',
+      portionBn: '২টি মিনি কাপ',
+      nameEn: 'House Achar & Chutney Dip Duo',
+      nameBn: 'হাউস আচার ও চাটনি ডিপ ডুও',
+      descEn: 'Pair of tangy mango-mustard achar & tamarind-date chutney cups to upgrade any roll or rice.',
+      descBn: 'রোল বা খিচুড়ির স্বাদ বাড়াতে টক-ঝাল আমের আচার ও তেঁতুল-খেজুরের চাটনি কাপ।',
+      image: 'src/assets/images/bhorta_achar_trio_1798229652871.jpg',
+      alt: 'House Achar and Chutney Dip Duo',
+      preOrderOnly: false
+    },
+    {
+      code: 'HH-A02',
+      category: 'bhorta-achar',
+      price: 290,
+      batchCap: 10,
+      remaining: 5,
+      portionEn: '250g jar',
+      portionBn: '২৫০ গ্রাম জার',
+      nameEn: 'Signature Heritage Achar Jar',
+      nameBn: 'সিগনেচার হেরিটেজ আচার জার',
+      descEn: 'Sun-cured green mango & Panch Phoron slow-infused in cold-pressed mustard oil. Shelf-stable.',
+      descBn: 'রোদে শুকানো আম, পাঁচফোড়ন ও খাঁটি সরিষার তেলে তৈরি দীর্ঘদিন সংরক্ষণযোগ্য আচার জার।',
+      image: 'src/assets/images/bhorta_achar_trio_1798229652871.jpg',
+      alt: 'Signature Heritage Achar 250g shelf-stable glass jar',
+      preOrderOnly: false
+    },
+
+    // REGIONAL HERITAGE DROPS (LIMITED PRE-ORDER)
+    {
+      code: 'RD-01',
+      category: 'regional-drops',
+      price: 390,
+      batchCap: 8,
+      remaining: 4,
+      portionEn: 'Pre-Order · 380g',
+      portionBn: 'প্রি-অর্ডার · ৩৮০ গ্রাম',
+      nameEn: 'Goaland Steamer Curry',
+      nameBn: 'গোয়ালন্দ স্টিমার কারি',
+      descEn: 'Our family legacy ferry-ghat curry — caramelized onions, mustard-chilli oil & slow shimmer.',
+      descBn: 'গোয়ালন্দ স্টিমার ঘাটের পারিবারিক ঐতিহ্যবাহী কারি—ক্যারামেল পেঁয়াজ ও সরিষার তেলের আসল স্বাদ।',
+      image: 'src/assets/images/regional_goaland_curry_1798229667818.jpg',
+      alt: 'Goaland Steamer Curry traditional family legacy dish in clay bowl',
+      preOrderOnly: true
+    },
+    {
+      code: 'RD-02',
+      category: 'regional-drops',
+      price: 460,
+      batchCap: 8,
+      remaining: 3,
+      portionEn: 'Pre-Order · 380g',
+      portionBn: 'প্রি-অর্ডার · ৩৮০ গ্রাম',
+      nameEn: 'Khulna Chui Jhal Beef',
+      nameBn: 'খুলনার চুইঝাল বিফ',
+      descEn: 'Slow-braised beef infused with woody Khulna Chui Jhal stems, whole garlic cloves & warm spice.',
+      descBn: 'খুলনার আসল চুইঝাল ডাঁটা ও আস্ত রসুন দিয়ে ধীরে রান্না করা সুগন্ধি বিফ ভুনা।',
+      image: 'src/assets/images/regional_chui_shatkora_1798229651592.jpg',
+      alt: 'Khulna Chui Jhal Beef slow-braised with whole garlic and chui jhal stems',
+      preOrderOnly: true
+    },
+    {
+      code: 'RD-03',
+      category: 'regional-drops',
+      price: 480,
+      batchCap: 6,
+      remaining: 3,
+      portionEn: 'Pre-Order · 380g',
+      portionBn: 'প্রি-অর্ডার · ৩৮০ গ্রাম',
+      nameEn: 'Sylhet Shatkora Beef',
+      nameBn: 'সিলেটের সাতকড়া বিফ',
+      descEn: 'Tender beef simmered with aromatic Sylheti wild citrus rind (Shatkora) for a bright tangy depth.',
+      descBn: 'সিলেটের সুগন্ধি সাতকড়া লেবুর খোসা ও কষানো মসলায় রান্না করা অতুলনীয় বিফ কারি।',
+      image: 'src/assets/images/regional_chui_shatkora_1798229651592.jpg',
+      alt: 'Sylhet Shatkora Beef citrus-braised heritage curry',
+      preOrderOnly: true
+    },
+    {
+      code: 'RD-04',
+      category: 'regional-drops',
+      price: 440,
+      batchCap: 8,
+      remaining: 4,
+      portionEn: 'Pre-Order · 420g',
+      portionBn: 'প্রি-অর্ডার · ৪২০ গ্রাম',
+      nameEn: 'Chittagong Mezbani Beef & Cholar Dal',
+      nameBn: 'চট্টগ্রামের মেজবানি বিফ ও চোলার ডাল',
+      descEn: 'Authentic Chattogram Mezbani roast masala beef paired with slow-cooked Cholar Dal.',
+      descBn: 'চট্টগ্রামের খাঁটি মেজবানি মসলায় রান্না বিফ এবং সাথে ঘন চোলার ডালের পারফেক্ট জুটি।',
+      image: 'src/assets/images/khichuri_beef_bhuna_1798228654497.jpg',
+      alt: 'Chittagong Mezbani Beef and Cholar Dal pre-order drop',
+      preOrderOnly: true
     },
 
     // 400G GLASS JAR DOI SERIES
@@ -344,7 +522,7 @@ window.KITCHEN_DATA = {
       portionBn: '৪০০ গ্রাম গ্লাস জার',
       nameEn: 'Classic Mishti Doi',
       nameBn: 'ক্লাসিক মিষ্টি দই',
-      descEn: 'Slow-caramelized milk set in Goaland–Rajbari tradition inside a reusable 400g glass jar.',
+      descEn: 'Slow-caramelized milk in Goaland–Rajbari tradition inside a reusable 400g glass jar.',
       descBn: 'গোয়ালন্দ-রাজবাড়ীর ঐতিহ্যে ক্যারামেল দুধে পাতা দই—৪০০ গ্রাম গ্লাস জারে।',
       image: 'src/assets/images/hero_doi_jars_1798228652311.jpg',
       alt: 'Classic Mishti Doi in 400g reusable glass jar',
@@ -449,7 +627,7 @@ window.KITCHEN_DATA = {
       preOrderOnly: false
     },
 
-    // FISH ARCHIVE (PRE-ORDER ONLY)
+    // BD FISH ARCHIVE (PRE-ORDER ONLY)
     {
       code: 'FA-01',
       category: 'fish-archive',
@@ -500,12 +678,31 @@ window.KITCHEN_DATA = {
     }
   ],
 
+  // Quick 1-tap upsell chips inside the Slide-out Cart Drawer
+  cartUpsells: [
+    {
+      code: 'HH-B01',
+      labelEn: '+ Add Bhorta Trio ৳140',
+      labelBn: '+ ভর্তা ট্রায়ো ৳১৪০'
+    },
+    {
+      code: 'HH-A01',
+      labelEn: '+ Add Achar Duo ৳50',
+      labelBn: '+ আচার ডুও ৳৫০'
+    },
+    {
+      code: 'DJ-01',
+      labelEn: '+ Add Classic Doi ৳240',
+      labelBn: '+ ক্লাসিক দই ৳২৪০'
+    }
+  ],
+
   faqItems: [
     {
       qEn: 'How far in advance should I place an order?',
       qBn: 'কতক্ষণ আগে অর্ডার করা উচিত?',
-      aEn: 'Daily batch items (Khichuri, Dhaka Rolls, Singara-Chaat, Maggie Pro, Doi 400g & Cheesecake) can be ordered for our Lunch (1:00–2:00 PM) or Evening (6:30–8:00 PM) dispatch slots—ideally 2 hours ahead before a batch sells out.',
-      aBn: 'দৈনিক ব্যাচের খাবার (খিচুড়ি, ঢাকা রোল, সিঙ্গারা চাট, ম্যাগি প্রো, দই ৪০০ গ্রাম ও চিজকেক) দুপুর ১–২টা বা সন্ধ্যা ৬:৩০–৮টা স্লটের জন্য ব্যাচ শেষ হওয়ার আগে—কমপক্ষে ২ ঘণ্টা আগে অর্ডার করা ভালো।'
+      aEn: 'Daily batch items (Khichuri, Dhaka Rolls, Singara-Chaat, Maggie Pro, Bhorta, Doi 400g & Cheesecake) dispatch in Lunch (1:00–2:00 PM) or Evening (6:30–8:00 PM) slots — reserve at least 2 hours before sell-out. Regional Drops & Fish Archive dishes require 24h pre-order.',
+      aBn: 'দৈনিক ব্যাচের খাবার (খিচুড়ি, ঢাকা রোল, সিঙ্গারা চাট, ম্যাগি প্রো, ভর্তা, দই ও চিজকেক) দুপুর ১–২টা ও সন্ধ্যা ৬:৩০–৮টা স্লটে যায়—কমপক্ষে ২ ঘণ্টা আগে বুক করুন। রিজিওনাল ড্রপস ও ফিশ আর্কাইভের জন্য ২৪ ঘণ্টা আগে প্রি-অর্ডার করতে হয়।'
     },
     {
       qEn: 'Which Mirpur areas do you deliver to?',
@@ -517,34 +714,36 @@ window.KITCHEN_DATA = {
       qEn: 'How does the 400g Glass Jar return discount (-৳25) work?',
       qBn: '৪০০ গ্রাম গ্লাস জার ফেরত দিয়ে ৳২৫ ছাড় কীভাবে পাব?',
       aEn: 'Rinse your previous Hands & Head 400g glass jar and hand it to our rider during your next delivery. Toggle the returned jar counter in the Doi section or Cart Drawer to deduct ৳25 per returned jar automatically.',
-      aBn: 'আপনার আগের ব্যবহৃত ৪০০ গ্রাম গ্লাস জারটি ধুয়ে রাখুন এবং পরবর্তী ডেলিভারির সময় রাইডারের কাছে দিন। দই সেকশন বা কার্ট ড্রয়ারে ফেরত জারের সংখ্যা যোগ করলেই প্রতিটি জারে ৳২৫ স্বয়ংক্রিয়ভাবে বাদ যাবে।'
+      aBn: 'আপনার আগের ব্যবহৃত ৪০০ গ্রাম গ্লাস জারটি ধুয়ে রাখুন এবং পরবর্তী ডেলিভারির সময় রাইডারের কাছে দিন। দই সেকশন বা ব্যাগ ড্রয়ারে ফেরত জারের সংখ্যা যোগ করলেই প্রতিটি জারে ৳২৫ স্বয়ংক্রিয়ভাবে বাদ যাবে।'
     },
     {
-      qEn: 'How should I store or reheat Khichuri, Rolls, and Doi?',
-      qBn: 'খিচুড়ি, রোল ও দই কীভাবে সংরক্ষণ বা গরম করব?',
-      aEn: 'Doi 400g jars stay fresh chilled at 4°C for up to 5 days. Khichuri and Singara Chaat base are packed in heat-safe containers—warm lightly on a pan or microwave, while crisp singara shells and chutneys are packed separately. Dhaka Rolls are best enjoyed warm on arrival.',
-      aBn: '৪০০ গ্রাম জারের দই ফ্রিজে (৪°C) ৫ দিন পর্যন্ত ভালো থাকে। খিচুড়ি ও চাট বেস হালকা গরম করে নেওয়া যায়, আর মচমচে সিঙ্গারা ও চাটনি আলাদা প্যাক করা থাকে। ঢাকা রোল পৌঁছানোর সাথে সাথেই গরম খাওয়া সবচেয়ে ভালো।'
+      qEn: 'How do Regional Heritage Drops (Goaland Steamer, Chui Jhal, Shatkora, Mezbani) work?',
+      qBn: 'রিজিওনাল হেরিটেজ ড্রপস (গোয়ালন্দ স্টিমার, চুইঝাল, সাতকড়া, মেজবানি) কীভাবে অর্ডার করব?',
+      aEn: 'We cook one highlighted regional drop per batch cycle using authentic district-sourced ingredients (like Khulna Chui Jhal stem and Sylheti Shatkora). Add any drop from the menu or Spotlight, select "Pre-Order Next Regional Drop", and confirm via WhatsApp.',
+      aBn: 'প্রতিটি সাপ্তাহিক/ব্যাচ সাইকেলে আসল আঞ্চলিক মসলা (যেমন খুলনার চুইঝাল বা সিলেটের সাতকড়া) দিয়ে সীমিত ব্যাচ রান্না করা হয়। স্পটলাইট বা মেনু থেকে যোগ করে "পরবর্তী রিজিওনাল ড্রপ প্রি-অর্ডার" স্লট সিলেক্ট করুন।'
     },
     {
-      qEn: 'How do Fish Heritage Archive pre-orders work?',
-      qBn: 'ফিশ হেরিটেজ আর্কাইভের প্রি-অর্ডার কীভাবে কাজ করে?',
-      aEn: 'Sorshe Ilish, Rui, and Galda Chingri Malai Curry are sourced fresh from morning market catches and cooked strictly on 24-hour advance pre-order. Select Fish Archive items in your Cart and choose "Pre-Order Next Batch" before confirming via WhatsApp.',
-      aBn: 'সরিষা ইলিশ, রুই ও গলদা চিংড়ি মালাই কারি সকালের তাজা মাছ সংগ্রহ করে ২৪ ঘণ্টার অগ্রিম প্রি-অর্ডারে রান্না করা হয়। কার্ট থেকে মাছের পদ বেছে "পরবর্তী ব্যাচ প্রি-অর্ডার" স্লট সিলেক্ট করে WhatsApp-এ কনফার্ম করুন।'
+      qEn: 'How should I store or reheat Khichuri, Rolls, Bhorta & Doi?',
+      qBn: 'খিচুড়ি, রোল, ভর্তা ও দই কীভাবে সংরক্ষণ বা গরম করব?',
+      aEn: 'Doi 400g jars stay fresh chilled at 4°C for up to 5 days. Khichuri, Regional Curries, and Singara Chaat base come in heat-safe containers while crisp singara shells and chutneys arrive separated. Dhaka Rolls are wrapped tight for immediate mess-free eating.',
+      aBn: '৪০০ গ্রাম জারের দই ফ্রিজে (৪°C) ৫ দিন পর্যন্ত ভালো থাকে। খিচুড়ি ও কারি হিট-সেফ কন্টেইনারে এবং মচমচে সিঙ্গারা ও চাটনি আলাদা প্যাক করা থাকে। ঢাকা রোল পৌঁছানোর সাথে সাথেই গরম ও ঝামেলামুক্ত খাওয়া যায়।'
     }
   ],
 
   ui: {
     en: {
-      cartBtn: 'Cart',
+      cartBtn: 'Bag',
       cartTitle: 'Your Direct Order Bag',
       cartSubtitle: 'Zero aggregator markup · Mirpur, Dhaka',
       cartEmptyTitle: 'Your bag is empty.',
-      cartEmptyDesc: 'Pick a batch from our menu or 400g Doi jars to lock your Mirpur delivery slot.',
+      cartEmptyDesc: 'Pick a batch from our menu, Regional Drops, or 400g Doi jars to lock your Mirpur slot.',
       browseMenu: 'Browse Menu',
-      addToBag: '+ Add to Bag',
+      addToBag: '+ Add',
       preOrderTag: 'Pre-Order',
-      leftInBatch: '{n} left in batch',
+      reserveSlot: 'Reserve Slot',
+      leftInBatch: '{n} left',
       soldOut: 'Batch Full',
+      upsellHeading: 'Quick Add-Ons & Sides',
       returningJarsLabel: 'Returning empty 400g glass jar(s)?',
       returningJarsHint: 'Hand clean jars to rider · -৳{amt} per jar',
       zoneLabel: 'Mirpur Delivery Zone',
@@ -566,19 +765,21 @@ window.KITCHEN_DATA = {
       validationMissingFields: 'Please fill in your name, mobile number, and exact Mirpur address.',
       addedToast: '{name} added to bag',
       jarUpdatedToast: 'Jar return discount updated (-৳{total})',
-      closeCartAria: 'Close cart drawer'
+      closeCartAria: 'Close bag drawer'
     },
     bn: {
-      cartBtn: 'কার্ট',
+      cartBtn: 'ব্যাগ',
       cartTitle: 'সরাসরি অর্ডার ব্যাগ',
       cartSubtitle: 'কোনো থার্ড-পার্টি চার্জ নেই · মিরপুর, ঢাকা',
       cartEmptyTitle: 'আপনার ব্যাগ এখনো খালি।',
-      cartEmptyDesc: 'মেনু বা ৪০০ গ্রাম দই জার থেকে পছন্দের খাবার যোগ করে মিরপুর ডেলিভারি স্লট নিশ্চিত করুন।',
+      cartEmptyDesc: 'মেনু, রিজিওনাল ড্রপস বা ৪০০ গ্রাম দই জার থেকে খাবার যোগ করে মিরপুর ডেলিভারি স্লট নিশ্চিত করুন।',
       browseMenu: 'মেনু দেখুন',
-      addToBag: '+ ব্যাগে যোগ করুন',
+      addToBag: '+ যোগ করুন',
       preOrderTag: 'প্রি-অর্ডার',
-      leftInBatch: 'ব্যাচে {n}টি বাকি',
+      reserveSlot: 'স্লট বুক করুন',
+      leftInBatch: '{n}টি বাকি',
       soldOut: 'ব্যাচ শেষ',
+      upsellHeading: 'সাথে দ্রুত যোগ করুন',
       returningJarsLabel: 'খালি ৪০০ গ্রাম গ্লাস জার ফেরত দিচ্ছেন?',
       returningJarsHint: 'রাইডারের কাছে দিন · প্রতি জারে -৳{amt}',
       zoneLabel: 'মিরপুর ডেলিভারি জোন',
@@ -600,7 +801,7 @@ window.KITCHEN_DATA = {
       validationMissingFields: 'অনুগ্রহ করে নাম, মোবাইল নম্বর এবং মিরপুরের সম্পূর্ণ ঠিকানা দিন।',
       addedToast: '{name} ব্যাগে যোগ হয়েছে',
       jarUpdatedToast: 'জার ফেরত ছাড় আপডেট হয়েছে (-৳{total})',
-      closeCartAria: 'কার্ট ড্রয়ার বন্ধ করুন'
+      closeCartAria: 'ব্যাগ ড্রয়ার বন্ধ করুন'
     }
   }
 };
