@@ -13,6 +13,128 @@
   var currentLightboxIndex = -1;
   var visibleGalleryCards = [];
 
+  // ---------------------------------------------------------
+  // Hero Carousel Configuration (7 Bilingual Slides)
+  // Edit badges, images, alt text, or EN/BN copy here.
+  // ---------------------------------------------------------
+  var HERO_SLIDES = [
+    {
+      id: 'brand-intro',
+      badge: 'BATCH KITCHEN • LIMITED SLOTS',
+      image: 'media/cheesecake-001.jpg',
+      alt: 'Signature Almond Cheesecake on dark plate',
+      en: {
+        eyebrow: 'MIRPUR, DHAKA — CLOUD KITCHEN',
+        title: 'Small-batch food, crafted for craving.',
+        subtitle: 'Heritage meals, bold street rolls, and small-batch desserts — made fresh in controlled batches. No bloated menu.'
+      },
+      bn: {
+        eyebrow: 'মিরপুর, ঢাকা — ক্লাউড কিচেন',
+        title: 'ছোট ব্যাচে তৈরি খাবার, ক্রেভিং মাথায় রেখে।',
+        subtitle: 'ঐতিহ্যবাহী মেইন কোর্স, ঝাঁঝালো রোল ও ছোট ব্যাচের ডেজার্ট—প্রতিটি পদ নির্দিষ্ট পরিমাণে ও তাজা তৈরি।'
+      }
+    },
+    {
+      id: 'khichuri',
+      badge: 'HH-MAIN • MAIN COURSE',
+      image: 'src/assets/images/hero_khichuri_1798227983252.jpg',
+      alt: 'Heritage Khichuri bowl on dark table',
+      en: {
+        eyebrow: 'MAIN COURSE • HERITAGE',
+        title: 'Heritage Khichuri, slow-cooked right.',
+        subtitle: 'Aromatic desi rice and cholar dal finished in the traditional Goaland–Rajbari style. Served with signature achar & bhorta.'
+      },
+      bn: {
+        eyebrow: 'মেইন কোর্স • ঐতিহ্য',
+        title: 'দেশি চালের চোলার ডালের খিচুড়ি।',
+        subtitle: 'গোয়ালন্দ-রাজবাড়ী পারিবারিক স্বাদে ঝরঝরে রান্না, সাথে নিজস্ব সিগনেচার আচার ও ভর্তা।'
+      }
+    },
+    {
+      id: 'keema-roll',
+      badge: 'HH-ROLL • SIGNATURE',
+      image: 'src/assets/images/hero_keema_roll_1798227983680.jpg',
+      alt: 'Spiced Keema Roll in kraft sleeve',
+      en: {
+        eyebrow: 'ON-THE-GO • DHAKA ROLL',
+        title: 'Bold Keema Roll, built to travel.',
+        subtitle: 'Spiced beef/chicken keema and egg wrapped tight with onion-chilli crunch and signature tamarind–mustard chutney. Zero mess.'
+      },
+      bn: {
+        eyebrow: 'অন-দ্য-গো • ঢাকা রোল',
+        title: 'সিগনেচার কিমা রোল।',
+        subtitle: 'মশলাদার কিমা, ডিম, পেঁয়াজ-কাঁচামরিচের ক্রাঞ্চ ও নিজস্ব চাটনি—এক হাতে খাওয়ার জন্য নিখুঁতভাবে মোড়ানো।'
+      }
+    },
+    {
+      id: 'singara-chaat',
+      badge: 'HH-02 • CRAVING',
+      image: 'media/chaat-001.jpg',
+      alt: 'Singara Chaat bowl on dark stone',
+      en: {
+        eyebrow: 'CRAVING • HH-02',
+        title: 'Singara-Chaat, packed crisp.',
+        subtitle: 'Golden crispy singaras with warm chola–alu chaat and our house tamarind–date–jaggery chutney packed separately so every bite stays crunchy.'
+      },
+      bn: {
+        eyebrow: 'ক্রেভিং প্রোডাক্ট • HH-02',
+        title: 'সিগনেচার সিঙ্গারা চাট।',
+        subtitle: 'মচমচে সিঙ্গারা, গরম ছোলা-আলুর চাট ও তেঁতুল-খেজুর-গুড়ের চাটনি আলাদা কাপে প্যাক করা—প্রতিটি কামড় থাকে তাজা।'
+      }
+    },
+    {
+      id: 'maggie-pro',
+      badge: 'HH-PRO • LIMITED BATCH',
+      image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg',
+      alt: 'Creamy spiced Maggie Pro bowl',
+      en: {
+        eyebrow: 'UPGRADED COMFORT • NIGHT CRAVING',
+        title: 'Maggie Pro, not your hostel bowl.',
+        subtitle: 'Classic noodles elevated with house garlic–chilli oil, slow-cooked protein, creamy richness, and bold aromatic spices.'
+      },
+      bn: {
+        eyebrow: 'আপগ্রেডেড কমফোর্ট • রাতের ক্রেভিং',
+        title: 'ম্যাগি প্রো—নতুন স্বাদে নুডলস।',
+        subtitle: 'নিজস্ব গার্লিক-চিলি অয়েল, প্রোটিন, ক্রিমি টেক্সচার ও স্পেশাল মসলার ব্যালান্সে সম্পূর্ণ আপগ্রেডেড বোল।'
+      }
+    },
+    {
+      id: 'almond-cheesecake',
+      badge: 'HH-01 • SMALL BATCH',
+      image: 'media/cheesecake-001.jpg',
+      alt: 'Almond Cheesecake slice on dark plate',
+      en: {
+        eyebrow: 'DESSERT ANCHOR • HH-01',
+        title: 'Signature Almond Cheesecake.',
+        subtitle: 'Dense slow-baked cheesecake crafted with house-made cream cheese, finished with dark chocolate glaze and toasted almonds.'
+      },
+      bn: {
+        eyebrow: 'প্রিমিয়াম ডেজার্ট • HH-01',
+        title: 'সিগনেচার আমন্ড চিজকেক।',
+        subtitle: 'ঘরে তৈরি ক্রিম চিজ দিয়ে ধীরে বেক করা ঘন চিজকেক, সাথে ডার্ক চকলেট গ্লেজ ও টোস্টেড আমন্ড।'
+      }
+    },
+    {
+      id: 'fish-archive',
+      badge: 'ARCHIVE • PRE-ORDER ONLY',
+      image: 'media/shorshe-ilish-001.jpg',
+      alt: 'Traditional Bengali Sorshe Ilish dish',
+      en: {
+        eyebrow: 'SPECIAL OCCASION • PRE-ORDER ARCHIVE',
+        title: 'Bengal Fish Heritage, documented & cooked.',
+        subtitle: 'Seasonal Ilish, Rui, Galda Chingri, Baila & more—rooted in family recipes from Goaland and Goalundo Ghat. Pre-order only.'
+      },
+      bn: {
+        eyebrow: 'বিশেষ আয়োজন • প্রি-অর্ডার আর্কাইভ',
+        title: 'বাংলার মাছের ঐতিহ্য আর্কাইভ।',
+        subtitle: 'সরিষা ইলিশ, রুই, গলদা চিংড়ি, বাইলা—গোয়ালন্দ-দৌলতদিয়ার পারিবারিক প্রণালীতে, শুধু অগ্রিম অর্ডারে।'
+      }
+    }
+  ];
+
+  var heroActiveIndex = 0;
+  var heroSyncLangFn = null;
+
   // Default initial configuration for today's kitchen batches
   var DEFAULT_BATCH_DATA = {
     'HH-01': { total: 10, remaining: 3, nameEn: 'Signature Almond Cheesecake', nameBn: 'সিগনেচার আমন্ড চিজকেক' },
@@ -76,6 +198,11 @@
       }
     }
 
+    // Refresh hero carousel copy & counter when language toggles
+    if (typeof heroSyncLangFn === 'function') {
+      heroSyncLangFn(lang);
+    }
+
     // Refresh lightbox text if open
     if (currentLightboxIndex >= 0 && visibleGalleryCards[currentLightboxIndex]) {
       renderLightboxCard(visibleGalleryCards[currentLightboxIndex], lang);
@@ -120,6 +247,7 @@
       yearEl.textContent = new Date().getFullYear();
     }
 
+    initHeroCarousel();
     initScrollReveal();
     initTilt();
     initSmoothScroll();
@@ -127,6 +255,359 @@
     initStorySharing();
     initMenuBatchStock();
   });
+
+  // ---------------------------------------------------------
+  // Interactive 7-Slide Hero Carousel
+  // GPU-accelerated fade + horizontal slide transitions,
+  // auto-play every 5.5s with pause on hover/focus, touch swipe,
+  // desktop keyboard arrows, and live EN/BN synchronization.
+  // ---------------------------------------------------------
+  function initHeroCarousel() {
+    var heroSection = document.getElementById('top');
+    var textStage = document.getElementById('hero-text-stage');
+    var eyebrowEl = document.getElementById('hero-eyebrow');
+    var titleEl = document.getElementById('hero-title');
+    var subtitleEl = document.getElementById('hero-subtitle');
+    var badgeEl = document.getElementById('hero-slide-badge');
+    var mediaFrame = document.getElementById('hero-media-frame');
+    var mediaStage = document.getElementById('hero-media-stage');
+    var prevBtn = document.getElementById('hero-prev');
+    var nextBtn = document.getElementById('hero-next');
+    var dotsContainer = document.getElementById('hero-dots');
+    var counterEl = document.getElementById('hero-counter');
+
+    if (!heroSection || !textStage || !eyebrowEl || !titleEl || !subtitleEl || !mediaStage) return;
+
+    var totalSlides = HERO_SLIDES.length;
+    var AUTOPLAY_INTERVAL = 5500;
+    var autoPlayTimer = null;
+    var textSwapTimer = null;
+    var isHovered = false;
+    var isFocused = false;
+    var isTransitioning = false;
+
+    var prefersReducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function formatCounter(index, lang) {
+      var cur = pad2(index + 1);
+      var tot = pad2(totalSlides);
+      if (lang === 'bn') {
+        return toBengaliDigits(cur) + ' / ' + toBengaliDigits(tot);
+      }
+      return cur + ' / ' + tot;
+    }
+
+    // Build all 7 image slide frames cleanly from HERO_SLIDES
+    mediaStage.innerHTML = '';
+    var mediaSlides = HERO_SLIDES.map(function (slide, idx) {
+      var frame = document.createElement('div');
+      frame.className = 'hero-media-slide' + (idx === heroActiveIndex ? ' is-active' : '');
+      frame.setAttribute('data-slide-index', String(idx));
+      frame.setAttribute('aria-hidden', idx === heroActiveIndex ? 'false' : 'true');
+
+      var img = document.createElement('img');
+      img.src = slide.image;
+      img.alt = slide.alt;
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      if (idx > 1) {
+        img.loading = 'lazy';
+      }
+      img.onerror = function () {
+        this.style.display = 'none';
+      };
+
+      var fallback = document.createElement('div');
+      fallback.className = 'ph-fallback';
+      fallback.innerHTML =
+        '<div>' +
+          '<div class="dot"></div>' +
+          '<span class="ph-label1">' + slide.badge + '</span>' +
+          '<span class="ph-label2">' + slide.en.title + '</span>' +
+        '</div>';
+
+      frame.appendChild(img);
+      frame.appendChild(fallback);
+      mediaStage.appendChild(frame);
+      return frame;
+    });
+
+    // Build pagination dots cleanly from HERO_SLIDES
+    var dotButtons = [];
+    if (dotsContainer) {
+      dotsContainer.innerHTML = '';
+      HERO_SLIDES.forEach(function (slide, idx) {
+        var btn = document.createElement('button');
+        btn.className = 'hero-dot' + (idx === heroActiveIndex ? ' is-active' : '');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', idx === heroActiveIndex ? 'true' : 'false');
+        btn.setAttribute('data-slide-index', String(idx));
+        btn.setAttribute('aria-label', 'Slide ' + (idx + 1) + ': ' + slide.en.title);
+        btn.addEventListener('click', function () {
+          if (idx === heroActiveIndex) return;
+          var dir = idx > heroActiveIndex ? 'next' : 'prev';
+          goToSlide(idx, dir, true);
+        });
+        dotsContainer.appendChild(btn);
+        dotButtons.push(btn);
+      });
+    }
+
+    function applySlideText(index, lang) {
+      var slide = HERO_SLIDES[index];
+      var copy = lang === 'bn' ? slide.bn : slide.en;
+
+      eyebrowEl.textContent = copy.eyebrow;
+      titleEl.textContent = copy.title;
+      subtitleEl.textContent = copy.subtitle;
+      if (badgeEl) {
+        badgeEl.textContent = slide.badge;
+      }
+      if (counterEl) {
+        counterEl.textContent = formatCounter(index, lang);
+        counterEl.setAttribute(
+          'aria-label',
+          lang === 'bn'
+            ? 'স্লাইড ' + toBengaliDigits(index + 1) + ' / ' + toBengaliDigits(totalSlides)
+            : 'Slide ' + (index + 1) + ' of ' + totalSlides
+        );
+      }
+
+      if (prevBtn) {
+        var prevLabel = lang === 'bn' ? prevBtn.getAttribute('data-aria-bn') : prevBtn.getAttribute('data-aria-en');
+        if (prevLabel) prevBtn.setAttribute('aria-label', prevLabel);
+      }
+      if (nextBtn) {
+        var nextLabel = lang === 'bn' ? nextBtn.getAttribute('data-aria-bn') : nextBtn.getAttribute('data-aria-en');
+        if (nextLabel) nextBtn.setAttribute('aria-label', nextLabel);
+      }
+
+      dotButtons.forEach(function (dot, i) {
+        var s = HERO_SLIDES[i];
+        var slideTitle = lang === 'bn' ? s.bn.title : s.en.title;
+        dot.setAttribute(
+          'aria-label',
+          lang === 'bn'
+            ? 'স্লাইড ' + toBengaliDigits(i + 1) + ': ' + slideTitle
+            : 'Slide ' + (i + 1) + ': ' + slideTitle
+        );
+      });
+    }
+
+    function updateIndicators(index) {
+      dotButtons.forEach(function (dot, i) {
+        var active = i === index;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    function goToSlide(targetIndex, direction, userTriggered) {
+      var nextIndex = ((targetIndex % totalSlides) + totalSlides) % totalSlides;
+      if (nextIndex === heroActiveIndex) return;
+
+      var prevIndex = heroActiveIndex;
+      var dir = direction || 'next';
+      var lang = currentLang();
+
+      heroActiveIndex = nextIndex;
+      updateIndicators(nextIndex);
+
+      if (userTriggered) {
+        restartAutoPlay();
+      }
+
+      if (prefersReducedMotion) {
+        mediaSlides[prevIndex].classList.remove('is-active', 'is-leaving-next', 'is-leaving-prev');
+        mediaSlides[prevIndex].setAttribute('aria-hidden', 'true');
+        mediaSlides[nextIndex].classList.add('is-active');
+        mediaSlides[nextIndex].setAttribute('aria-hidden', 'false');
+        applySlideText(nextIndex, lang);
+        return;
+      }
+
+      // GPU-accelerated image slide transition
+      var oldSlide = mediaSlides[prevIndex];
+      var newSlide = mediaSlides[nextIndex];
+
+      mediaSlides.forEach(function (el, idx) {
+        if (idx !== prevIndex && idx !== nextIndex) {
+          el.classList.remove('is-active', 'is-leaving-next', 'is-leaving-prev', 'is-entering-next', 'is-entering-prev');
+          el.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      newSlide.classList.remove('is-active', 'is-leaving-next', 'is-leaving-prev');
+      newSlide.classList.add(dir === 'prev' ? 'is-entering-prev' : 'is-entering-next');
+      void newSlide.offsetWidth;
+
+      oldSlide.classList.remove('is-active', 'is-entering-next', 'is-entering-prev');
+      oldSlide.classList.add(dir === 'prev' ? 'is-leaving-prev' : 'is-leaving-next');
+      oldSlide.setAttribute('aria-hidden', 'true');
+
+      newSlide.classList.remove('is-entering-next', 'is-entering-prev');
+      newSlide.classList.add('is-active');
+      newSlide.setAttribute('aria-hidden', 'false');
+
+      // GPU-accelerated text fade + subtle horizontal glide
+      if (textSwapTimer) {
+        clearTimeout(textSwapTimer);
+      }
+      textStage.classList.remove('is-entering-next', 'is-entering-prev', 'is-leaving-next', 'is-leaving-prev');
+      textStage.classList.add(dir === 'prev' ? 'is-leaving-prev' : 'is-leaving-next');
+
+      isTransitioning = true;
+      textSwapTimer = setTimeout(function () {
+        applySlideText(nextIndex, currentLang());
+        textStage.classList.remove('is-leaving-next', 'is-leaving-prev');
+        textStage.classList.add(dir === 'prev' ? 'is-entering-prev' : 'is-entering-next');
+        void textStage.offsetWidth;
+        textStage.classList.remove('is-entering-next', 'is-entering-prev');
+        isTransitioning = false;
+      }, 170);
+    }
+
+    function nextSlide(userTriggered) {
+      goToSlide(heroActiveIndex + 1, 'next', userTriggered);
+    }
+
+    function prevSlide(userTriggered) {
+      goToSlide(heroActiveIndex - 1, 'prev', userTriggered);
+    }
+
+    function startAutoPlay() {
+      if (prefersReducedMotion || autoPlayTimer || isHovered || isFocused || document.hidden) return;
+      autoPlayTimer = setInterval(function () {
+        if (!isHovered && !isFocused && !document.hidden && !isTransitioning) {
+          nextSlide(false);
+        }
+      }, AUTOPLAY_INTERVAL);
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+    }
+
+    function restartAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
+    }
+
+    // Wire buttons
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        prevSlide(true);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        nextSlide(true);
+      });
+    }
+
+    // Pause on hover & focus
+    heroSection.addEventListener('mouseenter', function () {
+      isHovered = true;
+      stopAutoPlay();
+    });
+    heroSection.addEventListener('mouseleave', function () {
+      isHovered = false;
+      startAutoPlay();
+    });
+    heroSection.addEventListener('focusin', function () {
+      isFocused = true;
+      stopAutoPlay();
+    });
+    heroSection.addEventListener('focusout', function (e) {
+      if (!heroSection.contains(e.relatedTarget)) {
+        isFocused = false;
+        startAutoPlay();
+      }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        stopAutoPlay();
+      } else {
+        startAutoPlay();
+      }
+    });
+
+    // Touch swipe support on mobile
+    var touchStartX = 0;
+    var touchStartY = 0;
+    var swipeTarget = mediaFrame || heroSection;
+
+    swipeTarget.addEventListener('touchstart', function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      stopAutoPlay();
+    }, { passive: true });
+
+    swipeTarget.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) {
+        startAutoPlay();
+        return;
+      }
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+        if (dx < 0) {
+          nextSlide(true);
+        } else {
+          prevSlide(true);
+        }
+      } else {
+        startAutoPlay();
+      }
+    }, { passive: true });
+
+    // Desktop Left/Right keyboard arrows (yielding when lightbox or text input is active)
+    document.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var lightbox = document.getElementById('gallery-lightbox');
+      if (lightbox && lightbox.classList.contains('active')) return;
+
+      var activeTag = document.activeElement ? document.activeElement.tagName : '';
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT' ||
+          (document.activeElement && document.activeElement.isContentEditable)) {
+        return;
+      }
+
+      var rect = heroSection.getBoundingClientRect();
+      var heroInView = rect.bottom > 140 && rect.top < window.innerHeight * 0.65;
+      var focusInHero = heroSection.contains(document.activeElement);
+      if (!focusInHero && !heroInView) return;
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide(true);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextSlide(true);
+      }
+    });
+
+    // Expose live language updater for applyLang(lang)
+    heroSyncLangFn = function (lang) {
+      applySlideText(heroActiveIndex, lang);
+    };
+
+    // Initial render + start 5.5s auto-play
+    applySlideText(heroActiveIndex, currentLang());
+    updateIndicators(heroActiveIndex);
+    startAutoPlay();
+  }
 
   // ---------------------------------------------------------
   // Intersection Observer for scroll-triggered fade-in animation

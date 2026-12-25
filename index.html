@@ -34,38 +34,79 @@
 
 <main>
 
-  <!-- HERO -->
-  <section id="top" class="hero" style="padding:0;">
+  <!-- HERO CAROUSEL -->
+  <section id="top"
+           class="hero"
+           style="padding:0;"
+           aria-roledescription="carousel"
+           aria-label="Featured small-batch dishes">
     <div class="wrap">
-      <div>
-        <p class="eyebrow" data-en="Mirpur, Dhaka — Cloud Kitchen" data-bn="মিরপুর, ঢাকা — ক্লাউড কিচেন">Mirpur, Dhaka — Cloud Kitchen</p>
-        <h1 class="balance"
-            data-en-html="Small-batch food,<br>engineered for craving."
-            data-bn-html="ছোট ব্যাচে তৈরি খাবার,<br>ক্রেভিং মাথায় রেখে ডিজাইন করা।">Small-batch food,<br>engineered for craving.</h1>
-        <p class="lead" data-en="Three products. Small batches. No unnecessary menu." data-bn="তিনটি প্রোডাক্ট। ছোট ব্যাচ। অপ্রয়োজনীয় মেনু নেই।">Three products. Small batches. No unnecessary menu.</p>
+      <div class="hero-copy">
+        <div id="hero-text-stage" class="hero-text-stage" aria-live="polite">
+          <p id="hero-eyebrow" class="eyebrow">MIRPUR, DHAKA — CLOUD KITCHEN</p>
+          <h1 id="hero-title" class="balance">Small-batch food, crafted for craving.</h1>
+          <p id="hero-subtitle" class="lead">Heritage meals, bold street rolls, and small-batch desserts — made fresh in controlled batches. No bloated menu.</p>
+        </div>
+
         <div class="hero-ctas">
-          <a href="#order" class="btn btn-primary" data-en="Order now" data-bn="এখনই অর্ডার করুন">Order now</a>
-          <a href="#menu" class="btn btn-secondary" data-en="Explore menu" data-bn="মেনু দেখুন">Explore menu</a>
+          <a href="#order" id="hero-order-btn" class="btn btn-primary" data-en="Order now" data-bn="এখনই অর্ডার করুন">Order now</a>
+          <a href="#menu" id="hero-menu-btn" class="btn btn-secondary" data-en="Explore menu" data-bn="মেনু দেখুন">Explore menu</a>
+        </div>
+
+        <div class="hero-controls" aria-label="Carousel controls">
+          <div class="hero-nav-group">
+            <button id="hero-prev"
+                    class="hero-nav-btn"
+                    type="button"
+                    aria-label="Previous slide"
+                    data-aria-en="Previous slide"
+                    data-aria-bn="পূর্ববর্তী স্লাইড">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+
+            <div id="hero-dots" class="hero-dots" role="tablist" aria-label="Choose a hero slide">
+              <button class="hero-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Slide 1: Brand Intro" data-slide-index="0"></button>
+              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 2: Heritage Khichuri" data-slide-index="1"></button>
+              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 3: Keema Roll" data-slide-index="2"></button>
+              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 4: Singara-Chaat" data-slide-index="3"></button>
+              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 5: Maggie Pro" data-slide-index="4"></button>
+              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 6: Almond Cheesecake" data-slide-index="5"></button>
+              <button class="hero-dot" type="button" role="tab" aria-selected="false" aria-label="Slide 7: Bengal Fish Heritage Archive" data-slide-index="6"></button>
+            </div>
+
+            <button id="hero-next"
+                    class="hero-nav-btn"
+                    type="button"
+                    aria-label="Next slide"
+                    data-aria-en="Next slide"
+                    data-aria-bn="পরবর্তী স্লাইড">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <span id="hero-counter" class="hero-counter" aria-label="Slide 1 of 7">01 / 07</span>
         </div>
       </div>
+
       <div class="hero-image-wrap">
-        <div class="img-ph aspect-45">
-          <img src="media/cheesecake-001.jpg" alt="Signature almond cheesecake" onerror="this.style.display='none';">
-          <div class="ph-fallback">
-            <div>
-              <div class="dot"></div>
-              <span class="ph-label1" data-en="Photography placeholder" data-bn="ছবি বসানো হয়নি">Photography placeholder</span>
-              <span class="ph-label2" data-en="Signature almond cheesecake" data-bn="সিগনেচার আমন্ড চিজকেক">Signature almond cheesecake</span>
+        <div id="hero-media-frame" class="img-ph aspect-45 hero-media-frame">
+          <span id="hero-slide-badge" class="hero-slide-badge">BATCH KITCHEN • LIMITED SLOTS</span>
+          <div id="hero-media-stage" class="hero-media-stage">
+            <div class="hero-media-slide is-active" data-slide-index="0">
+              <img src="media/cheesecake-001.jpg" alt="Signature Almond Cheesecake on dark plate" referrerpolicy="no-referrer" onerror="this.style.display='none';">
+              <div class="ph-fallback">
+                <div>
+                  <div class="dot"></div>
+                  <span class="ph-label1" data-en="Batch Kitchen" data-bn="ব্যাচ কিচেন">Batch Kitchen</span>
+                  <span class="ph-label2" data-en="Small-batch food, crafted for craving." data-bn="ছোট ব্যাচে তৈরি খাবার">Small-batch food, crafted for craving.</span>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="ticket hero-ticket">
-          <div class="ticket-row-top"><span class="b" data-en="Batch" data-bn="ব্যাচ">Batch</span><span class="c">HH-01</span></div>
-          <dl>
-            <div class="ticket-spec"><dt data-en="batch size" data-bn="ব্যাচ সাইজ">batch size</dt><dd>৪.০ কেজি / সাইকেল</dd></div>
-            <div class="ticket-spec"><dt data-en="format" data-bn="ফরম্যাট">format</dt><dd data-en="whole · slice" data-bn="গোটা · স্লাইস">whole · slice</dd></div>
-            <div class="ticket-spec"><dt data-en="daily cap" data-bn="দৈনিক সীমা">daily cap</dt><dd data-en="limited" data-bn="সীমিত">limited</dd></div>
-          </dl>
         </div>
       </div>
     </div>
