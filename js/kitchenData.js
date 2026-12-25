@@ -120,132 +120,204 @@ window.KITCHEN_DATA = {
 
   heroSlides: [
     {
-      id: 'brand-intro',
-      badge: 'MIRPUR, DHAKA — CLOUD KITCHEN',
-      image: 'media/cheesecake-001.jpg',
-      alt: 'One kitchen, bold regional food in Mirpur Dhaka by Hands and Head Food',
+      id: 'morok-brand',
+      sku: null,
+      image: '/images/morok-slide-01.jpg',
+      fallbackImage: 'src/assets/images/morok_brand_showcase_1798232761048.jpg',
+      alt: 'MOROK by Hands and Head Food aluminum foil wrap, kraft paper sleeve and colorful Dhaka-heritage box in Mirpur, Dhaka',
+      badgeEn: 'MIRPUR, DHAKA — CLOUD KITCHEN',
+      badgeBn: 'মিরপুর, ঢাকা — ক্লাউড কিচেন',
+      priceChipEn: '3-Layer Sealed • Zero Aggregator',
+      priceChipBn: '৩-স্তর প্যাকিং • সরাসরি অর্ডার',
       en: {
-        eyebrow: 'MIRPUR, DHAKA — CLOUD KITCHEN',
-        title: 'One kitchen, bold regional food.',
-        subtitle: 'One Mirpur cloud kitchen powering Heritage Khichuri, Dhaka Rolls, Regional Beef Drops, Bhorta, and 400g Glass Jar Doi — direct pre-orders with zero aggregator fees.'
+        title: 'MOROK — Wrapped Right, Sealed Hot.',
+        subtitle: 'Aluminum foil inner wrap, branded kraft paper sleeve, and colorful Dhaka-heritage outer box crafted for Mirpur direct delivery.',
+        primaryLabel: 'Explore Full Menu',
+        secondaryLabel: 'View Process'
       },
       bn: {
-        eyebrow: 'মিরপুর, ঢাকা — ক্লাউড কিচেন',
-        title: 'এক কিচেন, বাংলার আসল স্বাদ।',
-        subtitle: 'মিরপুরের একটি কিচেন থেকে হেরিটেজ খিচুড়ি, ঢাকা রোল, রিজিওনাল ড্রপস, ভর্তা ও ৪০০ গ্রাম গ্লাস জারের দই—সরাসরি প্রি-অর্ডার, কোনো থার্ড-পার্টি চার্জ ছাড়াই।'
-      }
+        title: 'MOROK — অ্যালুমিনিয়াম ফয়েল, ব্র্যান্ডেড র‍্যাপ ও রঙিন বক্সে।',
+        subtitle: 'ভেতরে অ্যালুমিনিয়াম ফয়েল, ব্র্যান্ডেড ক্রাফট পেপার র‍্যাপ ও ঢাকাইয়া কার্টনে মিরপুরে তাজা ডেলিভারি।',
+        primaryLabel: 'পুরো মেনু দেখুন',
+        secondaryLabel: 'প্রসেস দেখুন'
+      },
+      primaryAction: { type: 'filterMenu', category: 'all' },
+      secondaryAction: { type: 'scroll', targetId: 'how-we-make-it' }
     },
     {
-      id: 'khichuri',
-      badge: 'HH-MAIN • MAIN COURSE',
-      image: 'src/assets/images/hero_khichuri_1798227983252.jpg',
-      alt: 'Heritage Khichuri cooked with desi rice and cholar dal in Mirpur',
+      id: 'hh-r02',
+      sku: 'HH-R02',
+      image: '/images/morok-slide-02.jpg',
+      fallbackImage: 'src/assets/images/morok_beef_keema_roll_1798232760490.jpg',
+      alt: 'MOROK Laccha Porata Beef Keema Roll HH-R02 wrapped in aluminum foil and branded sleeve in Mirpur, Dhaka',
+      badgeEn: 'DHAKA ROLL • HH-R02',
+      badgeBn: 'ঢাকা রোল • HH-R02',
+      priceChipEn: '৳265 • 1 Roll',
+      priceChipBn: '৳২৬৫ • ১টি রোল',
       en: {
-        eyebrow: 'MAIN COURSE • HERITAGE',
-        title: 'Heritage Khichuri, slow-cooked right.',
-        subtitle: 'Aromatic desi rice and cholar dal finished in Goaland–Rajbari style. Served with signature achar & house bhorta.'
+        title: 'Laccha Porata Beef Keema Roll',
+        subtitle: 'Flaky laccha porata, spiced beef keema, egg & signature tamarind–mustard chutney — sealed mess-free.',
+        primaryLabel: '+ Add Beef Roll',
+        secondaryLabel: 'All Dhaka Rolls'
       },
       bn: {
-        eyebrow: 'মেইন কোর্স • ঐতিহ্য',
-        title: 'দেশি চালের চোলার ডালের খিচুড়ি।',
-        subtitle: 'গোয়ালন্দ-রাজবাড়ী পারিবারিক স্বাদে ঝরঝরে রান্না, সাথে নিজস্ব সিগনেচার আচার ও ভর্তা।'
-      }
+        title: 'লাচ্ছা পরোটা বিফ কিমা রোল',
+        subtitle: 'মচমচে লাচ্ছা পরোটা, মশলাদার বিফ কিমা, ডিম ও তেঁতুল-সরিষার চাটনি—হাতে না লাগা প্যাকিংয়ে।',
+        primaryLabel: '+ বিফ রোল যোগ করুন',
+        secondaryLabel: 'সব ঢাকা রোল'
+      },
+      primaryAction: { type: 'addSku', sku: 'HH-R02' },
+      secondaryAction: { type: 'filterMenu', category: 'dhaka-rolls' }
     },
     {
-      id: 'keema-roll',
-      badge: 'HH-ROLL • ON-THE-GO',
-      image: 'src/assets/images/hero_keema_roll_1798227983680.jpg',
-      alt: 'Spiced Keema Dhaka Roll wrapped in kraft sleeve',
+      id: 'hh-r01',
+      sku: 'HH-R01',
+      image: '/images/morok-slide-03.jpg',
+      fallbackImage: 'src/assets/images/morok_chicken_keema_roll_1798232762661.jpg',
+      alt: 'MOROK Egg-Chicken Keema Dhaka Roll HH-R01 in foil wrap and kraft sleeve in Mirpur, Dhaka',
+      badgeEn: 'ON-THE-GO • HH-R01',
+      badgeBn: 'অন-দ্য-গো • HH-R01',
+      priceChipEn: '৳195 • 1 Roll',
+      priceChipBn: '৳১৯৫ • ১টি রোল',
       en: {
-        eyebrow: 'ON-THE-GO • DHAKA ROLL',
-        title: 'Bold Keema Roll, built to travel.',
-        subtitle: 'Spiced beef or chicken keema and egg wrapped tight with onion-chilli crunch and signature tamarind–mustard chutney. Zero mess.'
+        title: 'Egg-Chicken Keema Dhaka Roll',
+        subtitle: 'Built to travel with zero spill and bold Dhaka street crunch — wrapped hot in MOROK foil.',
+        primaryLabel: '+ Add Chicken Roll',
+        secondaryLabel: 'Twin Combo ৳370'
       },
       bn: {
-        eyebrow: 'অন-দ্য-গো • ঢাকা রোল',
-        title: 'সিগনেচার কিমা রোল — Dhaka Roll।',
-        subtitle: 'মশলাদার কিমা, ডিম, পেঁয়াজ-কাঁচামরিচের ক্রাঞ্চ ও নিজস্ব চাটনি—এক হাতে খাওয়ার জন্য নিখুঁতভাবে মোড়ানো।'
-      }
+        title: 'এগ-চিকেন কিমা ঢাকা রোল',
+        subtitle: 'চলার পথে ঝামেলামুক্ত খাওয়ার জন্য নিখুঁত ঢাকা স্ট্রিট ক্রাঞ্চ—গরম MOROK ফয়েল র‍্যাপে।',
+        primaryLabel: '+ চিকেন রোল যোগ করুন',
+        secondaryLabel: 'টুইন কম্বো ৳৩৭০'
+      },
+      primaryAction: { type: 'addSku', sku: 'HH-R01' },
+      secondaryAction: { type: 'addSku', sku: 'HH-R03' }
     },
     {
-      id: 'singara-chaat',
-      badge: 'HH-02 • CRAVING',
-      image: 'media/chaat-001.jpg',
-      alt: 'Signature Singara-Chaat packed component-separated',
+      id: 'hh-k02',
+      sku: 'HH-K02',
+      image: '/images/morok-slide-04.jpg',
+      fallbackImage: 'src/assets/images/morok_heritage_khichuri_1798232762724.jpg',
+      alt: 'MOROK Heritage Khichuri HH-K02 with chicken kosha and house achar in Mirpur, Dhaka',
+      badgeEn: 'MAIN COURSE • HH-K02',
+      badgeBn: 'মেইন কোর্স • HH-K02',
+      priceChipEn: '৳290 • 420g',
+      priceChipBn: '৳২৯০ • ৪২০ গ্রাম',
       en: {
-        eyebrow: 'CRAVING • HH-02',
-        title: 'Singara-Chaat, packed crisp.',
-        subtitle: 'Golden crispy singaras with warm chola–alu chaat and our house tamarind–date–jaggery chutney packed separately so every bite stays crunchy.'
+        title: 'Heritage Khichuri & Chicken Kosha',
+        subtitle: 'Desi rice & cholar dal, slow-cooked chicken kosha, and signature achar cup packed separately.',
+        primaryLabel: '+ Add Khichuri',
+        secondaryLabel: 'All Main Course'
       },
       bn: {
-        eyebrow: 'ক্রেভিং প্রোডাক্ট • HH-02',
-        title: 'সিগনেচার সিঙ্গারা চাট।',
-        subtitle: 'মচমচে সিঙ্গারা, গরম ছোলা-আলুর চাট ও তেঁতুল-খেজুর-গুড়ের চাটনি আলাদা কাপে প্যাক করা—প্রতিটি কামড় থাকে তাজা।'
-      }
+        title: 'হেরিটেজ খিচুড়ি ও চিকেন কষা',
+        subtitle: 'দেশি চাল ও ছোলার ডাল, ধীমে আঁচে রান্না চিকেন কষা ও আলাদা কাপে নিজস্ব আমের আচার।',
+        primaryLabel: '+ খিচুড়ি যোগ করুন',
+        secondaryLabel: 'সব মেইন কোর্স'
+      },
+      primaryAction: { type: 'addSku', sku: 'HH-K02' },
+      secondaryAction: { type: 'filterMenu', category: 'main-course' }
     },
     {
-      id: 'maggie-pro',
-      badge: 'HH-PRO • NIGHT CRAVING',
-      image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg',
-      alt: 'Maggie Pro upgraded comfort noodle night bowl',
+      id: 'hh-02',
+      sku: 'HH-02',
+      image: '/images/morok-slide-05.jpg',
+      fallbackImage: 'media/chaat-001.jpg',
+      alt: 'MOROK Signature Singara-Chaat HH-02 component-separated bowl in Mirpur, Dhaka',
+      badgeEn: 'CRAVING • HH-02',
+      badgeBn: 'ক্রেভিং • HH-02',
+      priceChipEn: '৳150 • Bowl',
+      priceChipBn: '৳১৫০ • ১ বোল',
       en: {
-        eyebrow: 'UPGRADED COMFORT • NIGHT CRAVING',
-        title: 'Maggie Pro, upgraded night bowl.',
-        subtitle: 'Classic noodles elevated with house garlic–chilli oil, slow-cooked protein, creamy richness, and bold aromatic spices.'
+        title: 'Signature Singara-Chaat',
+        subtitle: 'Crispy hand-folded singaras with separated chola–alu & tamarind–gur chutney so every bite stays crunchy.',
+        primaryLabel: '+ Add Singara-Chaat',
+        secondaryLabel: 'View Recipe'
       },
       bn: {
-        eyebrow: 'রাতের ক্রেভিং • আপগ্রেডেড কমফোর্ট',
-        title: 'ম্যাগি প্রো — রাতের ক্রেভিং।',
-        subtitle: 'নিজস্ব গার্লিক-চিলি অয়েল, প্রোটিন, ক্রিমি টেক্সচার ও স্পেশাল মসলার ব্যালান্সে সম্পূর্ণ আপগ্রেডেড বোল।'
-      }
+        title: 'সিগনেচার সিঙ্গারা-চাট',
+        subtitle: 'হাতে মোড়ানো মচমচে সিঙ্গারা, সাথে আলাদা ছোলা-আলু ও তেঁতুল-গুড়ের চাটনি।',
+        primaryLabel: '+ সিঙ্গারা-চাট যোগ করুন',
+        secondaryLabel: 'রেসিপি দেখুন'
+      },
+      primaryAction: { type: 'addSku', sku: 'HH-02' },
+      secondaryAction: { type: 'viewRecipe', recipeCode: 'HH-S01' }
     },
     {
-      id: 'doi-400g',
-      badge: 'DJ SERIES • 400G JAR',
-      image: 'src/assets/images/hero_doi_jars_1798228652311.jpg',
-      alt: 'Artisan Mishti Doi in reusable 400g glass jar in Mirpur Dhaka',
+      id: 'hh-m01',
+      sku: 'HH-M01',
+      image: '/images/morok-slide-06.jpg',
+      fallbackImage: 'src/assets/images/morok_maggie_pro_1798232766379.jpg',
+      alt: 'MOROK Maggie Pro HH-M01 late-night garlic chilli noodle bowl in Mirpur, Dhaka',
+      badgeEn: 'NIGHT CRAVING • HH-M01',
+      badgeBn: 'রাতের ক্রেভিং • HH-M01',
+      priceChipEn: '৳180 • Bowl',
+      priceChipBn: '৳১৮০ • ১ বোল',
       en: {
-        eyebrow: 'NEW SIGNATURE • ZERO PLASTIC',
-        title: 'Artisan Doi in 400g Glass Jars.',
-        subtitle: 'Slow-cultured Mishti Doi, Khejurer Gur, Kesar-Pista, Mango & Tok Doi set in reusable glass jars. Return an empty jar for ৳25 off.'
+        title: 'Maggie Pro Night Craving',
+        subtitle: 'House garlic–chilli oil, slow-cooked protein & creamy spice upgrade served steaming hot.',
+        primaryLabel: '+ Add Maggie Pro',
+        secondaryLabel: 'Craving Menu'
       },
       bn: {
-        eyebrow: 'নতুন সিগনেচার • প্লাস্টিক-মুক্ত',
-        title: '৪০০ গ্রাম গ্লাস জারে সিগনেচার দই।',
-        subtitle: 'মিষ্টি দই, খেজুরের গুড়ের দই, শাহী কেশর-পেস্তা ও টক দই—পুনর্ব্যবহারযোগ্য গ্লাস জারে। খালি জার ফেরতে প্রতিটি জারে ৳২৫ ছাড়।'
-      }
+        title: 'ম্যাগি প্রো — রাতের ক্রেভিং',
+        subtitle: 'নিজস্ব গার্লিক-চিলি অয়েল, প্রোটিন ও ক্রিমি মসলার ব্যালান্সে গরম রাতের নুডলস বোল।',
+        primaryLabel: '+ ম্যাগি প্রো যোগ করুন',
+        secondaryLabel: 'ক্রেভিং মেনু'
+      },
+      primaryAction: { type: 'addSku', sku: 'HH-M01' },
+      secondaryAction: { type: 'filterMenu', category: 'craving-night' }
     },
     {
-      id: 'regional-drops',
-      badge: 'LIMITED DROP • PRE-ORDER',
-      image: 'src/assets/images/regional_chui_shatkora_1798229651592.jpg',
-      alt: 'Regional Bangladesh Heritage Drops featuring Khulna Chui Jhal, Shatkora and Goaland Steamer Curry',
+      id: 'dj-01',
+      sku: 'DJ-01',
+      image: '/images/morok-slide-07.jpg',
+      fallbackImage: 'src/assets/images/morok_doi_glass_jar_1798232762845.jpg',
+      alt: 'MOROK 400g Glass Jar Doi Series DJ-01 plastic-free artisan curd in Mirpur, Dhaka',
+      badgeEn: 'ZERO PLASTIC • DJ-01',
+      badgeBn: 'প্লাস্টিক-মুক্ত • DJ-01',
+      priceChipEn: '৳240 • 400g Glass Jar',
+      priceChipBn: '৳২৪০ • ৪০০ গ্রাম গ্লাস জার',
       en: {
-        eyebrow: 'REGIONAL HERITAGE • PRE-ORDER',
-        title: 'Goaland Steamer, Chui Jhal & Shatkora.',
-        subtitle: 'Authentic district-style regional batches — Goaland Steamer Curry, Khulna Chui Jhal Beef, Sylhet Shatkora & Chittagong Mezbani cooked strictly on pre-order.'
+        title: '400g Glass Jar Doi Series',
+        subtitle: 'Zero plastic. Return an empty jar to our Mirpur rider for -৳25 off your next order.',
+        primaryLabel: '+ Add Classic Doi',
+        secondaryLabel: 'All 5 Doi Flavours'
       },
       bn: {
-        eyebrow: 'রিজিওনাল হেরিটেজ • প্রি-অর্ডার',
-        title: 'গোয়ালন্দ স্টিমার, চুইঝাল ও সাতকড়া ড্রপ।',
-        subtitle: 'গোয়ালন্দ স্টিমার কারি, খুলনার চুইঝাল, সিলেটের সাতকড়া ও চট্টগ্রামের মেজবানি—সীমিত সাপ্তাহিক ব্যাচে প্রি-অর্ডার করুন।'
-      }
+        title: '৪০০ গ্রাম গ্লাস জার দই সিরিজ',
+        subtitle: 'শূন্য প্লাস্টিক। খালি গ্লাস জার ফেরত দিলে পরবর্তী অর্ডারে প্রতিটি জারে ৳২৫ ছাড়।',
+        primaryLabel: '+ ক্লাসিক দই যোগ করুন',
+        secondaryLabel: 'সব ৫টি দই ফ্লেভার'
+      },
+      primaryAction: { type: 'addSku', sku: 'DJ-01' },
+      secondaryAction: { type: 'filterMenu', category: 'doi-jars' }
     },
     {
-      id: 'fish-cheesecake',
-      badge: 'ARCHIVE & HH-01',
-      image: 'media/shorshe-ilish-001.jpg',
-      alt: 'Bengal River Fish Heritage Archive and Signature Almond Cheesecake',
+      id: 'rd-01',
+      sku: 'RD-01',
+      image: '/images/morok-slide-08.jpg',
+      fallbackImage: 'src/assets/images/regional_chui_shatkora_1798229651592.jpg',
+      alt: 'MOROK Regional Drops Goaland Steamer Curry, Chui Jhal Beef and Almond Cheesecake in Mirpur, Dhaka',
+      badgeEn: 'LIMITED BATCH • RD-01 / HH-01',
+      badgeBn: 'সীমিত ব্যাচ • RD-01 / HH-01',
+      priceChipEn: 'Pre-Order • Limited',
+      priceChipBn: 'প্রি-অর্ডার • সীমিত',
       en: {
-        eyebrow: 'FISH ARCHIVE & SMALL-BATCH DESSERTS',
-        title: 'River fish archive & slow-baked desserts.',
-        subtitle: '24-hour pre-order Sorshe Ilish, Rui, and Galda Chingri alongside our slow-baked Mirpur Almond Cheesecake.'
+        title: 'Regional Drops & Almond Cheesecake',
+        subtitle: 'Goaland Steamer Curry, Chui Jhal Beef, Shatkora & slow-baked house Almond Cheesecake.',
+        primaryLabel: 'Reserve Drop Slot',
+        secondaryLabel: 'View Archive'
       },
       bn: {
-        eyebrow: 'মাছের ঐতিহ্য ও ছোট ব্যাচের ডেজার্ট',
-        title: 'নদীর মাছের ঐতিহ্য ও আমন্ড চিজকেক।',
-        subtitle: '২৪ ঘণ্টার প্রি-অর্ডারে পদ্মার সরিষা ইলিশ, রুই ও গলদা চিংড়ি এবং সাথে ঘরে তৈরি আমন্ড চিজকেক।'
-      }
+        title: 'রিজিওনাল ড্রপস ও আমন্ড চিজকেক',
+        subtitle: 'গোয়ালন্দ স্টিমার কারি, চুইঝাল বিফ, সাতকড়া ও ঘরে বেক করা আমন্ড চিজকেক।',
+        primaryLabel: 'ড্রপ স্লট বুক করুন',
+        secondaryLabel: 'আর্কাইভ দেখুন'
+      },
+      primaryAction: { type: 'addSku', sku: 'RD-01', slotId: 'next-drop' },
+      secondaryAction: { type: 'scroll', targetId: 'regional-drops' }
     }
   ],
 

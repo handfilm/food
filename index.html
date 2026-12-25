@@ -240,29 +240,51 @@
 
 <main>
 
-  <!-- 8-SLIDE HERO CAROUSEL -->
+  <!-- FULL-BLEED 8-SLIDE WIDESCREEN MOROK HERO CAROUSEL -->
   <section id="top"
-           class="hero"
+           class="hero hero-widescreen"
            style="padding:0;"
            aria-roledescription="carousel"
-           aria-label="Featured small-batch dishes">
-    <div class="wrap">
-      <div class="hero-copy">
-        <div id="hero-text-stage" class="hero-text-stage" aria-live="polite">
-          <p id="hero-eyebrow" class="eyebrow">MIRPUR, DHAKA — CLOUD KITCHEN</p>
-          <h1 id="hero-title" class="balance">One kitchen, bold regional food.</h1>
-          <p id="hero-subtitle" class="lead">One Mirpur cloud kitchen powering Heritage Khichuri, Dhaka Rolls, Regional Beef Drops, Bhorta, and 400g Glass Jar Doi — direct pre-orders with zero aggregator fees.</p>
+           aria-label="MOROK featured small-batch dishes">
+    <div id="hero-media-stage" class="hero-bg-stage">
+      <div class="hero-bg-slide is-active" data-slide-index="0">
+        <img class="hero-bg-img"
+             src="/images/morok-slide-01.jpg"
+             alt="MOROK by Hands and Head Food aluminum foil wrap, kraft paper sleeve and colorful Dhaka-heritage box in Mirpur, Dhaka"
+             referrerpolicy="no-referrer"
+             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/morok_brand_showcase_1798232761048.jpg';}else{this.style.display='none';}">
+        <div class="hero-bg-fallback" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-content-wrap">
+      <div id="hero-text-stage" class="hero-text-stage" aria-live="polite">
+        <div class="hero-meta-row">
+          <div class="morok-lockup">
+            <span class="morok-wordmark">MOROK</span>
+            <span class="morok-sub" data-en="by HANDS &amp; HEAD FOOD" data-bn="by HANDS &amp; HEAD ফুড">by HANDS &amp; HEAD FOOD</span>
+          </div>
+          <span class="hero-meta-sep" aria-hidden="true">/</span>
+          <span id="hero-eyebrow" class="hero-badge-text">MIRPUR, DHAKA — CLOUD KITCHEN</span>
+          <span id="hero-price-chip" class="hero-price-chip">3-Layer Sealed • Zero Aggregator</span>
         </div>
 
+        <h1 id="hero-title" class="balance">MOROK — Wrapped Right, Sealed Hot.</h1>
+        <p id="hero-subtitle" class="lead">Aluminum foil inner wrap, branded kraft paper sleeve, and colorful Dhaka-heritage outer box crafted for Mirpur direct delivery.</p>
+      </div>
+
+      <div class="hero-bottom-bar">
         <div class="hero-ctas">
-          <a href="#menu" id="hero-order-btn" class="btn btn-primary" data-en="Order now" data-bn="এখনই অর্ডার করুন">Order now</a>
-          <a href="#regional-drops" id="hero-drops-btn" class="btn btn-secondary" data-en="Explore drops" data-bn="ড্রপস দেখুন">Explore drops</a>
+          <button id="hero-order-btn" class="btn btn-primary hero-primary-cta" type="button">Explore Full Menu</button>
+          <button id="hero-secondary-btn" class="btn hero-glass-cta" type="button">View Process</button>
         </div>
 
         <div class="hero-controls" aria-label="Carousel controls">
           <div class="hero-nav-group">
             <button id="hero-prev"
-                    class="hero-nav-btn"
+                    class="hero-nav-btn hero-nav-btn-dark"
                     type="button"
                     aria-label="Previous slide"
                     data-aria-en="Previous slide"
@@ -272,10 +294,10 @@
               </svg>
             </button>
 
-            <div id="hero-dots" class="hero-dots" role="tablist" aria-label="Choose a hero slide"></div>
+            <div id="hero-dots" class="hero-dots hero-dots-dark" role="tablist" aria-label="Choose a hero slide"></div>
 
             <button id="hero-next"
-                    class="hero-nav-btn"
+                    class="hero-nav-btn hero-nav-btn-dark"
                     type="button"
                     aria-label="Next slide"
                     data-aria-en="Next slide"
@@ -286,25 +308,7 @@
             </button>
           </div>
 
-          <span id="hero-counter" class="hero-counter" aria-label="Slide 1 of 8">01 / 08</span>
-        </div>
-      </div>
-
-      <div class="hero-image-wrap">
-        <div id="hero-media-frame" class="img-ph aspect-45 hero-media-frame">
-          <span id="hero-slide-badge" class="hero-slide-badge">MIRPUR, DHAKA — CLOUD KITCHEN</span>
-          <div id="hero-media-stage" class="hero-media-stage">
-            <div class="hero-media-slide is-active" data-slide-index="0">
-              <img src="media/cheesecake-001.jpg" alt="Hands and Head Food Mirpur small-batch cloud kitchen signature plate" referrerpolicy="no-referrer" onerror="this.style.display='none';">
-              <div class="ph-fallback">
-                <div>
-                  <div class="dot"></div>
-                  <span class="ph-label1" data-en="Batch Kitchen" data-bn="ব্যাচ কিচেন">Batch Kitchen</span>
-                  <span class="ph-label2" data-en="Small-batch food, crafted for craving." data-bn="ছোট ব্যাচে তৈরি খাবার">Small-batch food, crafted for craving.</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <span id="hero-counter" class="hero-counter hero-counter-light" aria-label="Slide 1 of 8">01 / 08</span>
         </div>
       </div>
     </div>
