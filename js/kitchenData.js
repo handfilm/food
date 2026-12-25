@@ -19,6 +19,7 @@ window.KITCHEN_DATA = {
     paymentLabelBn: 'বিকাশ / নগদ পার্সোনাল',
     jarReturnDiscount: 25,
     activeDropId: 'RD-01', // Highlighted featured drop in the Regional Drops Spotlight
+    staffSopPin: '2026', // Configurable 4-digit PIN unlocking internal Staff SOP tables
     deliveryHoursEn: 'Daily Batches · 12:30 PM – 9:30 PM · Mirpur, Dhaka',
     deliveryHoursBn: 'দৈনিক ব্যাচ · দুপুর ১২:৩০ – রাত ৯:৩০ · মিরপুর, ঢাকা',
     googleReviewUrl: '#order', // TODO: Replace with Google Maps / Google Business Review URL
@@ -310,6 +311,22 @@ window.KITCHEN_DATA = {
       alt: 'Beef Bhuna Heritage Khichuri in dark ceramic bowl',
       preOrderOnly: false
     },
+    {
+      code: 'HH-TP01',
+      category: 'main-course',
+      price: 320,
+      batchCap: 10,
+      remaining: 5,
+      portionEn: '350g bowl',
+      portionBn: '৩৫০ গ্রাম বোল',
+      nameEn: 'Signature Tuna Pasta',
+      nameBn: 'সিগনেচার টুনা পাস্তা',
+      descEn: 'Canned tuna, Arla cream cheese, mozzarella, pure ghee aroma & sliced chillies.',
+      descBn: 'টুনা মাছ, আরলা ক্রিম চিজ, মোজারেলা, খাঁটি ঘি ও কাঁচা মরিচের সুবাসে তৈরি ক্রিমি পাস্তা।',
+      image: 'src/assets/images/recipe_tuna_pasta_1798231390962.jpg',
+      alt: 'Signature Tuna Pasta bowl with Arla cream cheese and pure ghee',
+      preOrderOnly: false
+    },
 
     // DHAKA ROLLS (ON-THE-GO)
     {
@@ -392,6 +409,38 @@ window.KITCHEN_DATA = {
       descBn: 'গার্লিক-চিলি অয়েল, প্রোটিন ও ক্রিমি মসলার ব্যালান্সে রাতের স্পেশাল নুডলস বোল।',
       image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg',
       alt: 'Maggie Pro late-night noodle bowl with garlic-chilli oil',
+      preOrderOnly: false
+    },
+    {
+      code: 'HH-S01',
+      category: 'craving-night',
+      price: 120,
+      batchCap: 12,
+      remaining: 7,
+      portionEn: '6 pcs + chutney',
+      portionBn: '৬ পিস + চাটনি',
+      nameEn: 'Heritage Singara Box',
+      nameBn: 'হেরিটেজ সিঙ্গারা বক্স',
+      descEn: 'Kalizira pastry stuffed with spiced potato, carrot, yardlong beans & peanuts + separated chutney.',
+      descBn: 'কালিজিরার মচমচে খোসায় আলু, গাজর, বরবটি ও বাদামের পুর, সাথে আলাদা তেঁতুলের চাটনি।',
+      image: 'src/assets/images/recipe_singara_batch_1798231387322.jpg',
+      alt: 'Heritage Singara Box with tamarind chutney',
+      preOrderOnly: false
+    },
+    {
+      code: 'HH-HB01',
+      category: 'craving-night',
+      price: 160,
+      batchCap: 12,
+      remaining: 6,
+      portionEn: '2 pcs',
+      portionBn: '২ পিস',
+      nameEn: 'Crispy Mozzarella Hash Brown',
+      nameBn: 'ক্রিস্পি মোজারেলা হ্যাশ ব্রাউন',
+      descEn: 'Hand-shredded fresh potato patties pan-seared crisp around a molten mozzarella core.',
+      descBn: 'হাতে গ্রেট করা তাজা আলু ও ভেতরে গলানো মোজারেলা চিজের মচমচে প্যান-ফ্রাইড হ্যাশ ব্রাউন।',
+      image: 'src/assets/images/recipe_mozzarella_hashbrown_1798231388981.jpg',
+      alt: 'Crispy Mozzarella Hash Brown golden patties',
       preOrderOnly: false
     },
 
@@ -624,6 +673,22 @@ window.KITCHEN_DATA = {
       descBn: 'ডার্ক কোকো স্পঞ্জ, ভেলভেট গানাশ ও ক্রাঞ্চের ঠান্ডা একক-পরিবেশন জার।',
       image: 'media/jar-001.jpg',
       alt: 'Chocolate Jar Dessert single-serve chilled jar',
+      preOrderOnly: false
+    },
+    {
+      code: 'HH-03C',
+      category: 'desserts',
+      price: 290,
+      batchCap: 8,
+      remaining: 4,
+      portionEn: '1 slice',
+      portionBn: '১ স্লাইস',
+      nameEn: 'Chocolate Cheesecake',
+      nameBn: 'ডার্ক চকোলেট চিজকেক',
+      descEn: 'Oreo-peanut crunch crust, rich dark chocolate cheesecake layer & chilled ganache finish.',
+      descBn: 'ওরিও-চিনাবাদাম ক্রাস্ট, ডার্ক চকোলেট চিজকেক ও চিল্ড গানাশ ফিনিশ।',
+      image: 'src/assets/images/recipe_chocolate_cheesecake_1798231387972.jpg',
+      alt: 'Dark Chocolate Cheesecake slice with Oreo peanut crust',
       preOrderOnly: false
     },
 

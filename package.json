@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "echo 'Static site ready'",
-    "lint": "node -c server.js js/kitchenData.js js/script.js"
+    "lint": "node -c server.js js/kitchenData.js js/recipes.js js/script.js"
   },
   "dependencies": {
     "express": "^4.21.2"

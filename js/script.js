@@ -35,11 +35,19 @@
   var MIRPUR_ZONES = Array.isArray(DATA.mirpurZones) ? DATA.mirpurZones : [];
   var DELIVERY_SLOTS = Array.isArray(DATA.deliverySlots) ? DATA.deliverySlots : [];
   var FAQ_ITEMS = Array.isArray(DATA.faqItems) ? DATA.faqItems : [];
+  var RECIPES = Array.isArray(window.RECIPES_DATA) ? window.RECIPES_DATA : [];
+  var SOP_CHECKLIST_KEY = 'hh-sop-checks-v1';
+  var SOP_SESSION_KEY = 'hh-sop-unlocked';
 
   var heroActiveIndex = 0;
   var heroSyncLangFn = null;
   var activeMenuCategory = 'all';
   var activeDropId = STORE.activeDropId || 'RD-01';
+  var activeRecipeCode = RECIPES[0] ? RECIPES[0].code : 'HH-S01';
+  var activeSopBatchByRecipe = {};
+  var recipeViewMode = 'public'; // 'public' | 'staff'
+  var sopUnlocked = loadSopUnlocked();
+  var sopChecklistState = loadSopChecklistState();
   var openFaqIndex = 0;
   var currentLightboxIndex = -1;
   var visibleGalleryCards = [];
@@ -266,6 +274,7 @@
     renderMenuTabs(normalized);
     renderMenuGrid(normalized);
     renderRegionalDropsSpotlight(normalized);
+    renderRecipesSection(normalized);
     syncJarReturnControls(normalized);
     renderCartDrawer(normalized);
     renderDeliveryZones(normalized);
@@ -293,6 +302,7 @@
     initHeroCarousel();
     initMenuAndCart();
     initDoiShowcaseControls();
+    initRecipesTransparency();
     initDeliveryAndFaq();
     initScrollReveal();
     initTilt();
@@ -2229,4 +2239,555 @@
       document.body.removeChild(tempInput);
     }
   }
+
+  // ---------------------------------------------------------
+  // Recipe Profile & Kitchen Transparency + PIN-Locked Staff SOP
+  // ---------------------------------------------------------
+  function loadSopUnlocked() {
+    try {
+      return sessionStorage.getItem(SOP_SESSION_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveSopUnlocked(val) {
+    sopUnlocked = !!val;
+    try {
+      if (sopUnlocked) {
+        sessionStorage.setItem(SOP_SESSION_KEY, '1');
+      } else {
+        sessionStorage.removeItem(SOP_SESSION_KEY);
+      }
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function loadSopChecklistState() {
+    try {
+      var raw = localStorage.getItem(SOP_CHECKLIST_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveSopChecklistState() {
+    try {
+      localStorage.setItem(SOP_CHECKLIST_KEY, JSON.stringify(sopChecklistState));
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function getActiveRecipe() {
+    for (var i = 0; i < RECIPES.length; i++) {
+      if (RECIPES[i].code === activeRecipeCode) return RECIPES[i];
+    }
+    return RECIPES[0] || null;
+  }
+
+  function syncSopModeButtons(lang) {
+    var l = lang || currentLang();
+    var publicBtn = document.getElementById('mode-public-btn');
+    var staffBtn = document.getElementById('mode-staff-btn');
+    var staffLabel = document.getElementById('mode-staff-label');
+    var lockIcon = document.getElementById('sop-lock-icon');
+    var relockBtn = document.getElementById('sop-relock-btn');
+    var pinPanel = document.getElementById('sop-pin-panel');
+    var pinInput = document.getElementById('sop-pin-input');
+
+    var isStaffActive = recipeViewMode === 'staff' && sopUnlocked;
+    if (publicBtn) publicBtn.classList.toggle('is-active', !isStaffActive);
+    if (staffBtn) {
+      staffBtn.classList.toggle('is-active', isStaffActive);
+      staffBtn.classList.toggle('is-staff-active', true);
+    }
+    if (staffLabel) {
+      staffLabel.textContent = l === 'bn'
+        ? (sopUnlocked ? 'স্টাফ SOP' : 'স্টাফ SOP')
+        : 'Staff SOP';
+    }
+    if (lockIcon) {
+      lockIcon.innerHTML = sopUnlocked
+        ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path>'
+        : '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>';
+    }
+    if (relockBtn) {
+      relockBtn.hidden = !sopUnlocked;
+    }
+    if (pinPanel && sopUnlocked) {
+      pinPanel.hidden = true;
+    }
+    if (pinInput) {
+      pinInput.placeholder = l === 'bn' ? '৪ সংখ্যার পিন' : '4-digit PIN';
+    }
+  }
+
+  function initRecipesTransparency() {
+    var publicBtn = document.getElementById('mode-public-btn');
+    var staffBtn = document.getElementById('mode-staff-btn');
+    var relockBtn = document.getElementById('sop-relock-btn');
+    var pinPanel = document.getElementById('sop-pin-panel');
+    var pinInput = document.getElementById('sop-pin-input');
+    var pinCancel = document.getElementById('sop-pin-cancel');
+    var pinError = document.getElementById('sop-pin-error');
+
+    if (publicBtn) {
+      publicBtn.addEventListener('click', function () {
+        recipeViewMode = 'public';
+        if (pinPanel) pinPanel.hidden = true;
+        renderRecipesSection(currentLang());
+      });
+    }
+
+    if (staffBtn) {
+      staffBtn.addEventListener('click', function () {
+        if (sopUnlocked) {
+          recipeViewMode = 'staff';
+          renderRecipesSection(currentLang());
+        } else if (pinPanel) {
+          pinPanel.hidden = false;
+          if (pinError) pinError.hidden = true;
+          if (pinInput) {
+            pinInput.value = '';
+            pinInput.focus();
+          }
+        }
+      });
+    }
+
+    if (pinCancel && pinPanel) {
+      pinCancel.addEventListener('click', function () {
+        pinPanel.hidden = true;
+        if (pinError) pinError.hidden = true;
+      });
+    }
+
+    if (relockBtn) {
+      relockBtn.addEventListener('click', function () {
+        saveSopUnlocked(false);
+        recipeViewMode = 'public';
+        if (pinPanel) pinPanel.hidden = true;
+        var l = currentLang();
+        renderRecipesSection(l);
+        showToast(l === 'bn' ? 'স্টাফ SOP লক করা হয়েছে' : 'Staff SOP locked', '🔒');
+      });
+    }
+
+    if (pinPanel) {
+      pinPanel.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var l = currentLang();
+        var entered = pinInput ? pinInput.value.trim() : '';
+        var expectedPin = String(STORE.staffSopPin || '2026').trim();
+
+        if (entered === expectedPin) {
+          saveSopUnlocked(true);
+          recipeViewMode = 'staff';
+          pinPanel.hidden = true;
+          if (pinError) pinError.hidden = true;
+          if (pinInput) pinInput.value = '';
+          renderRecipesSection(l);
+          showToast(l === 'bn' ? 'স্টাফ SOP আনলক হয়েছে' : 'Staff SOP unlocked', '✓');
+        } else {
+          if (pinError) {
+            pinError.textContent = l === 'bn'
+              ? 'সঠিক ৪ সংখ্যার কিচেন পিন দিন।'
+              : 'Incorrect 4-digit kitchen PIN.';
+            pinError.hidden = false;
+          }
+          if (pinInput) {
+            pinInput.focus();
+            pinInput.select();
+          }
+        }
+      });
+    }
+  }
+
+  function renderRecipesSection(lang) {
+    var tabsEl = document.getElementById('recipe-selector-tabs');
+    var stageEl = document.getElementById('recipe-profile-stage');
+    if (!tabsEl || !stageEl || !RECIPES.length) return;
+    var l = lang || currentLang();
+
+    syncSopModeButtons(l);
+
+    // Render selector tabs
+    tabsEl.innerHTML = '';
+    RECIPES.forEach(function (recipe) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-btn' + (activeRecipeCode === recipe.code ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', activeRecipeCode === recipe.code ? 'true' : 'false');
+      btn.textContent = recipe.code + ' · ' + (l === 'bn' ? recipe.nameBn : recipe.nameEn);
+      btn.addEventListener('click', function () {
+        if (activeRecipeCode === recipe.code) return;
+        activeRecipeCode = recipe.code;
+        renderRecipesSection(currentLang());
+      });
+      tabsEl.appendChild(btn);
+    });
+
+    var recipe = getActiveRecipe();
+    if (!recipe) return;
+
+    stageEl.innerHTML = '';
+    var panel = document.createElement('div');
+    panel.className = 'recipe-card-panel';
+
+    // Left column: Media & Order CTA
+    var mediaCol = document.createElement('div');
+    mediaCol.className = 'recipe-media-col';
+
+    var imgPh = document.createElement('div');
+    imgPh.className = 'img-ph aspect-43';
+    var img = document.createElement('img');
+    img.src = recipe.image;
+    img.alt = l === 'bn' ? recipe.nameBn : recipe.nameEn;
+    img.loading = 'lazy';
+    img.setAttribute('referrerpolicy', 'no-referrer');
+    img.onerror = function () { this.style.display = 'none'; };
+
+    var fallback = document.createElement('div');
+    fallback.className = 'ph-fallback';
+    fallback.innerHTML = '<div><div class="dot"></div><span class="ph-label1">' + recipe.code + '</span><span class="ph-label2"></span></div>';
+    fallback.querySelector('.ph-label2').textContent = l === 'bn' ? recipe.nameBn : recipe.nameEn;
+
+    imgPh.appendChild(img);
+    imgPh.appendChild(fallback);
+
+    var metaLine = document.createElement('div');
+    metaLine.className = 'recipe-media-meta';
+    metaLine.textContent = recipe.code + ' · ' + (l === 'bn' ? recipe.batchSizeBn : recipe.batchSizeEn);
+
+    var orderActions = document.createElement('div');
+    orderActions.className = 'recipe-order-actions';
+
+    var mappedMenuItem = recipe.menuCode ? getMenuItem(recipe.menuCode) : null;
+    var orderBtn = document.createElement('button');
+    orderBtn.type = 'button';
+    orderBtn.className = 'btn btn-primary btn-sm';
+    orderBtn.textContent = l === 'bn' ? 'এই ব্যাচ অর্ডার করুন' : 'Order This Batch';
+    orderBtn.addEventListener('click', function () {
+      var curL = currentLang();
+      if (mappedMenuItem && getRemainingForItem(mappedMenuItem) > 0) {
+        adjustCartQty(mappedMenuItem.code, 1, true);
+        openCartDrawer();
+      } else {
+        if (mappedMenuItem) activeMenuCategory = mappedMenuItem.category;
+        renderMissionsStrip(curL);
+        renderMenuTabs(curL);
+        renderMenuGrid(curL);
+        scrollToTargetId('menu');
+      }
+    });
+
+    var menuLinkBtn = document.createElement('button');
+    menuLinkBtn.type = 'button';
+    menuLinkBtn.className = 'btn btn-secondary btn-sm';
+    menuLinkBtn.textContent = l === 'bn' ? 'মেনুতে দেখুন' : 'View in Menu';
+    menuLinkBtn.addEventListener('click', function () {
+      var curL = currentLang();
+      if (mappedMenuItem) activeMenuCategory = mappedMenuItem.category;
+      renderMissionsStrip(curL);
+      renderMenuTabs(curL);
+      renderMenuGrid(curL);
+      scrollToTargetId('menu');
+    });
+
+    orderActions.appendChild(orderBtn);
+    orderActions.appendChild(menuLinkBtn);
+
+    mediaCol.appendChild(imgPh);
+    mediaCol.appendChild(metaLine);
+    mediaCol.appendChild(orderActions);
+
+    // Right column: Public View OR Staff SOP View
+    var detailCol = document.createElement('div');
+    detailCol.className = 'recipe-detail-col';
+
+    var printHeader = document.createElement('div');
+    printHeader.className = 'sop-print-header';
+    printHeader.textContent = 'HANDS & HEAD FOOD (MIRPUR) — INTERNAL BATCH SHEET · ' + recipe.code;
+    detailCol.appendChild(printHeader);
+
+    var h3 = document.createElement('h3');
+    h3.className = 'balance';
+    h3.textContent = recipe.code + ': ' + (l === 'bn' ? recipe.nameBn : recipe.nameEn);
+
+    var sub = document.createElement('p');
+    sub.className = 'recipe-subtitle';
+    sub.textContent = l === 'bn' ? recipe.subtitleBn : recipe.subtitleEn;
+
+    detailCol.appendChild(h3);
+    detailCol.appendChild(sub);
+
+    var showStaffSop = recipeViewMode === 'staff' && sopUnlocked && recipe.sopView && Array.isArray(recipe.sopView.batches) && recipe.sopView.batches.length;
+
+    if (!showStaffSop) {
+      // 1. PUBLIC CUSTOMER TRANSPARENCY VIEW (NO SECRET QUANTITIES)
+      var pub = recipe.publicView;
+
+      var story = document.createElement('p');
+      story.className = 'recipe-story';
+      story.textContent = l === 'bn' ? pub.storyBn : pub.storyEn;
+      detailCol.appendChild(story);
+
+      // Fresh Key Ingredients
+      var ingGroup = document.createElement('div');
+      ingGroup.className = 'recipe-spec-group';
+      var ingTitle = document.createElement('p');
+      ingTitle.className = 'recipe-spec-label';
+      ingTitle.textContent = l === 'bn' ? 'তাজা মূল উপকরণ (কোনো গোপন অনুপাত নয়)' : 'Fresh Key Ingredients (Transparent Listing)';
+      var ingList = document.createElement('div');
+      ingList.className = 'recipe-pill-list';
+      (l === 'bn' ? pub.keyIngredientsBn : pub.keyIngredientsEn).forEach(function (ing) {
+        var pill = document.createElement('span');
+        pill.className = 'recipe-ing-pill';
+        pill.textContent = ing;
+        ingList.appendChild(pill);
+      });
+      ingGroup.appendChild(ingTitle);
+      ingGroup.appendChild(ingList);
+      detailCol.appendChild(ingGroup);
+
+      // Allergens
+      var allGroup = document.createElement('div');
+      allGroup.className = 'recipe-spec-group';
+      var allTitle = document.createElement('p');
+      allTitle.className = 'recipe-spec-label';
+      allTitle.textContent = l === 'bn' ? 'অ্যালার্জেন সতর্কতা' : 'Allergens Present';
+      var allList = document.createElement('div');
+      allList.className = 'recipe-pill-list';
+      (l === 'bn' ? pub.allergensBn : pub.allergensEn).forEach(function (al) {
+        var pill = document.createElement('span');
+        pill.className = 'recipe-allergen-pill';
+        pill.textContent = al;
+        allList.appendChild(pill);
+      });
+      allGroup.appendChild(allTitle);
+      allGroup.appendChild(allList);
+      detailCol.appendChild(allGroup);
+
+      // Hygiene / Quality Badges
+      var hygGroup = document.createElement('div');
+      hygGroup.className = 'recipe-spec-group';
+      var hygTitle = document.createElement('p');
+      hygTitle.className = 'recipe-spec-label';
+      hygTitle.textContent = l === 'bn' ? 'কিচেন ও প্যাকেজিং মান' : 'Kitchen Hygiene & Handling';
+      var hygList = document.createElement('div');
+      hygList.className = 'recipe-pill-list';
+      (l === 'bn' ? pub.hygieneBadgesBn : pub.hygieneBadgesEn).forEach(function (hb) {
+        var pill = document.createElement('span');
+        pill.className = 'recipe-quality-pill';
+        pill.textContent = '✓ ' + hb;
+        hygList.appendChild(pill);
+      });
+      hygGroup.appendChild(hygTitle);
+      hygGroup.appendChild(hygList);
+      detailCol.appendChild(hygGroup);
+    } else {
+      // 2. PIN-LOCKED INTERNAL STAFF SOP VIEW
+      var batches = recipe.sopView.batches;
+      var selectedBatchId = activeSopBatchByRecipe[recipe.code] || batches[0].id;
+      var activeBatch = batches[0];
+      for (var bi = 0; bi < batches.length; bi++) {
+        if (batches[bi].id === selectedBatchId) {
+          activeBatch = batches[bi];
+          break;
+        }
+      }
+
+      var toolbar = document.createElement('div');
+      toolbar.className = 'sop-toolbar';
+
+      var batchTabsWrap = document.createElement('div');
+      batchTabsWrap.className = 'sop-batch-tabs';
+      batches.forEach(function (batch) {
+        var bBtn = document.createElement('button');
+        bBtn.type = 'button';
+        bBtn.className = 'filter-btn' + (batch.id === activeBatch.id ? ' active' : '');
+        bBtn.textContent = l === 'bn' ? batch.tabLabelBn : batch.tabLabelEn;
+        bBtn.addEventListener('click', function () {
+          activeSopBatchByRecipe[recipe.code] = batch.id;
+          renderRecipesSection(currentLang());
+        });
+        batchTabsWrap.appendChild(bBtn);
+      });
+
+      var toolbarActions = document.createElement('div');
+      toolbarActions.className = 'sop-toolbar-actions';
+
+      var printBtn = document.createElement('button');
+      printBtn.type = 'button';
+      printBtn.className = 'btn btn-secondary btn-sm';
+      printBtn.textContent = l === 'bn' ? 'প্রিন্ট ব্যাচ শিট' : 'Print Batch Sheet';
+      printBtn.addEventListener('click', function () {
+        document.body.classList.add('printing-sop');
+        window.print();
+        setTimeout(function () {
+          document.body.classList.remove('printing-sop');
+        }, 400);
+      });
+
+      toolbarActions.appendChild(printBtn);
+      toolbar.appendChild(batchTabsWrap);
+      toolbar.appendChild(toolbarActions);
+      detailCol.appendChild(toolbar);
+
+      var yieldBanner = document.createElement('p');
+      yieldBanner.className = 'sop-yield-banner';
+      yieldBanner.textContent = l === 'bn' ? activeBatch.yieldBn : activeBatch.yieldEn;
+      detailCol.appendChild(yieldBanner);
+
+      // Measured Ingredient Tables
+      var tablesStack = document.createElement('div');
+      tablesStack.className = 'sop-tables-stack';
+      activeBatch.tables.forEach(function (tbl) {
+        var box = document.createElement('div');
+        box.className = 'sop-table-box';
+
+        var tblTitle = document.createElement('h4');
+        tblTitle.className = 'sop-table-title';
+        tblTitle.textContent = l === 'bn' ? tbl.titleBn : tbl.titleEn;
+
+        var table = document.createElement('table');
+        table.className = 'sop-table';
+
+        var thead = document.createElement('thead');
+        thead.innerHTML = '<tr>' +
+          '<th>' + (l === 'bn' ? 'উপকরণ' : 'Ingredient') + '</th>' +
+          '<th>' + (l === 'bn' ? 'সঠিক পরিমাণ' : 'Measured Qty') + '</th>' +
+          '<th>' + (l === 'bn' ? 'নোট' : 'Prep Note') + '</th>' +
+        '</tr>';
+
+        var tbody = document.createElement('tbody');
+        tbl.rows.forEach(function (row) {
+          var tr = document.createElement('tr');
+          var tdItem = document.createElement('td');
+          tdItem.textContent = l === 'bn' ? row.itemBn : row.itemEn;
+          var tdQty = document.createElement('td');
+          tdQty.className = 'sop-qty-cell';
+          tdQty.textContent = l === 'bn' ? row.qtyBn : row.qtyEn;
+          var tdNote = document.createElement('td');
+          tdNote.className = 'sop-note-cell';
+          tdNote.textContent = l === 'bn' ? row.noteBn : row.noteEn;
+          tr.appendChild(tdItem);
+          tr.appendChild(tdQty);
+          tr.appendChild(tdNote);
+          tbody.appendChild(tr);
+        });
+
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        box.appendChild(tblTitle);
+        box.appendChild(table);
+        tablesStack.appendChild(box);
+      });
+      detailCol.appendChild(tablesStack);
+
+      // 3-Station Interactive Checklists
+      var stationsWrap = document.createElement('div');
+      stationsWrap.className = 'sop-stations-wrap';
+
+      var stationsHead = document.createElement('div');
+      stationsHead.className = 'sop-stations-head';
+      var stationsLabel = document.createElement('p');
+      stationsLabel.className = 'recipe-spec-label';
+      stationsLabel.style.marginBottom = '0';
+      stationsLabel.textContent = l === 'bn' ? 'স্টেশন-ভিত্তিক কাজের চেকলিস্ট' : 'Station-by-Station Execution Checklist';
+
+      var resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'sop-reset-btn';
+      resetBtn.textContent = l === 'bn' ? 'চেকলিস্ট রিসেট' : 'Reset Checklist';
+      resetBtn.addEventListener('click', function () {
+        activeBatch.stations.forEach(function (st) {
+          st.steps.forEach(function (step) {
+            delete sopChecklistState[activeBatch.id + ':' + step.id];
+          });
+        });
+        delete sopChecklistState[activeBatch.id + ':qc'];
+        saveSopChecklistState();
+        renderRecipesSection(currentLang());
+      });
+
+      stationsHead.appendChild(stationsLabel);
+      stationsHead.appendChild(resetBtn);
+      stationsWrap.appendChild(stationsHead);
+
+      activeBatch.stations.forEach(function (station) {
+        var card = document.createElement('div');
+        card.className = 'sop-station-card';
+
+        var stTitle = document.createElement('h4');
+        stTitle.className = 'sop-station-title';
+        stTitle.textContent = l === 'bn' ? station.titleBn : station.titleEn;
+
+        var list = document.createElement('div');
+        list.className = 'sop-checklist';
+
+        station.steps.forEach(function (step) {
+          var key = activeBatch.id + ':' + step.id;
+          var checked = !!sopChecklistState[key];
+
+          var label = document.createElement('label');
+          label.className = 'sop-step-label' + (checked ? ' is-checked' : '');
+
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.addEventListener('change', function () {
+            sopChecklistState[key] = cb.checked;
+            saveSopChecklistState();
+            label.classList.toggle('is-checked', cb.checked);
+          });
+
+          var txt = document.createElement('span');
+          txt.textContent = l === 'bn' ? step.bn : step.en;
+
+          label.appendChild(cb);
+          label.appendChild(txt);
+          list.appendChild(label);
+        });
+
+        card.appendChild(stTitle);
+        card.appendChild(list);
+        stationsWrap.appendChild(card);
+      });
+      detailCol.appendChild(stationsWrap);
+
+      // QC Sign-off Box
+      var qcKey = activeBatch.id + ':qc';
+      var qcChecked = !!sopChecklistState[qcKey];
+      var qcBox = document.createElement('div');
+      qcBox.className = 'sop-qc-box';
+
+      var qcLabel = document.createElement('label');
+      qcLabel.className = 'sop-qc-label';
+      var qcCb = document.createElement('input');
+      qcCb.type = 'checkbox';
+      qcCb.checked = qcChecked;
+      qcCb.addEventListener('change', function () {
+        sopChecklistState[qcKey] = qcCb.checked;
+        saveSopChecklistState();
+      });
+      var qcTxt = document.createElement('span');
+      qcTxt.textContent = (l === 'bn' ? 'QC সাইন-অফ: ' : 'QC Sign-off: ') + (l === 'bn' ? activeBatch.qcNoteBn : activeBatch.qcNoteEn);
+
+      qcLabel.appendChild(qcCb);
+      qcLabel.appendChild(qcTxt);
+      qcBox.appendChild(qcLabel);
+      detailCol.appendChild(qcBox);
+    }
+
+    panel.appendChild(mediaCol);
+    panel.appendChild(detailCol);
+    stageEl.appendChild(panel);
+  }
 })();
+
