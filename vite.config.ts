@@ -8,15 +8,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export default defineConfig({
+  root: path.resolve(__dirname, 'src/bts'),
+  base: '/bts/',
+  publicDir: false,
   plugins: [react(), tailwindcss()],
-  publicDir: 'public',
   build: {
-    outDir: 'dist',
+    outDir: path.resolve(__dirname, 'bts'),
     emptyOutDir: true,
-    rollupOptions: {
-      input: {
-        bts: path.resolve(__dirname, 'bts.html'),
-      },
-    },
   },
 });

@@ -17,7 +17,7 @@ async function startServer() {
     res.json({ status: 'ok' });
   });
 
-  // Serve public assets (e.g., /assets/aistudio/*)
+  // Serve static assets from root and public directories
   app.use(express.static(path.join(__dirname, 'public')));
 
   // Explicitly serve existing homepage at root before Vite middleware
@@ -25,19 +25,21 @@ async function startServer() {
     res.sendFile(path.join(__dirname, 'index.html'));
   });
 
+  const builtBtsHtml = path.join(__dirname, 'bts', 'index.html');
+
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
+      configFile: path.join(__dirname, 'vite.config.ts'),
       server: { middlewareMode: true },
       appType: 'custom',
     });
 
-    app.get(['/bts', '/bts/*'], async (req, res, next) => {
+    app.get(['/bts', '/bts/'], async (req, res, next) => {
       try {
-        const url = req.originalUrl;
-        const templatePath = path.join(__dirname, 'bts.html');
+        const templatePath = path.join(__dirname, 'src', 'bts', 'index.html');
         let template = await fs.promises.readFile(templatePath, 'utf-8');
-        template = await vite.transformIndexHtml(url, template);
+        template = await vite.transformIndexHtml('/bts/', template);
         res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
       } catch (err) {
         vite.ssrFixStacktrace(err);
@@ -47,15 +49,22 @@ async function startServer() {
 
     app.use(vite.middlewares);
   } else {
-    const distDir = path.join(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get(['/bts', '/bts/*'], (_req, res) => {
-      res.sendFile(path.join(distDir, 'bts.html'));
+    app.get(['/bts', '/bts/'], (_req, res) => {
+      res.sendFile(builtBtsHtml);
     });
   }
 
-  // Serve existing static assets from root directory
+  // Serve existing static assets from root directory (including prebuilt /bts/* in prod)
   app.use(express.static(__dirname));
+
+  // Fallback for nested /bts/* routes
+  app.get('/bts/*', (_req, res) => {
+    if (fs.existsSync(builtBtsHtml)) {
+      res.sendFile(builtBtsHtml);
+    } else {
+      res.redirect('/bts');
+    }
+  });
 
   // Fallback to main homepage
   app.get('*', (_req, res) => {
