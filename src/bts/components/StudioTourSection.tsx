@@ -12,8 +12,9 @@ export interface StudioZone {
   alt: string;
   alternateImage?: string;
   alternateAlt?: string;
-  alternateLabel?: string;
   mainLabel?: string;
+  alternateLabel?: string;
+  togglePromptBn?: string;
   facts: {
     labelEn: string;
     detailBn: string;
@@ -58,7 +59,7 @@ export const StudioTourSection: React.FC<StudioTourSectionProps> = ({ zones }) =
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#B54A30]">
             <div>
               <p className="font-condensed text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-[#B54A30]">
-                4-ZONE FLOORPLAN // STUDIO TOUR
+                STUDIO FLOORPLAN // 00–05 ZONES
               </p>
               <h2
                 id="studio-tour-heading"
@@ -68,7 +69,7 @@ export const StudioTourSection: React.FC<StudioTourSectionProps> = ({ zones }) =
               </h2>
             </div>
             <p className="font-bengali text-sm sm:text-base text-[#1E1A18]/75 max-w-md">
-              প্রতিটি জোন আলাদা কাজের জন্য নির্ধারিত—যাতে রান্না, থার্মাল কন্ট্রোল ও প্যাকিংয়ের মাঝে কোনো ক্রস-কন্টামিনেশন না হয়।
+              প্রতিটি জোন আলাদা কাজের জন্য নির্ধারিত—যাতে রান্না, থার্মাল কন্ট্রোল ও ডিরেক্ট ডিসপ্যাচের মাঝে কোনো ক্রস-কন্টামিনেশন না হয়।
             </p>
           </div>
         </motion.div>
@@ -102,16 +103,19 @@ export const StudioTourSection: React.FC<StudioTourSectionProps> = ({ zones }) =
 
         {/* Active Zone Showcase */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left: Zone Visual Stage */}
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#C6AA88] bg-[#EBE5D8]">
+          {/* Left: Zone Visual Stage Card */}
+          <div className="lg:col-span-7 flex flex-col border border-[#C6AA88] bg-[#F4F0E8]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EBE5D8]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${activeZone.id}-${showAltView ? 'alt' : 'main'}`}
                   initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 1.02 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: shouldReduceMotion ? 0.15 : 0.38, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.15 : 0.38,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className="w-full h-full"
                 >
                   <ResilientImage
@@ -125,8 +129,8 @@ export const StudioTourSection: React.FC<StudioTourSectionProps> = ({ zones }) =
                 </motion.div>
               </AnimatePresence>
 
-              {/* Subtle Corner Caption */}
-              <div className="pointer-events-none absolute bottom-3 left-3 bg-[#F4F0E8]/92 backdrop-blur-sm border border-[#C6AA88] px-2.5 py-1">
+              {/* Subtle Corner Badge: Studio Blueprint Concept */}
+              <div className="pointer-events-none absolute bottom-3 left-3 bg-[#F4F0E8]/94 backdrop-blur-sm border border-[#C6AA88] px-2.5 py-1">
                 <span className="font-condensed text-[11px] font-semibold tracking-[0.14em] uppercase text-[#1E1A18]/85">
                   Studio Blueprint Concept
                 </span>
@@ -140,34 +144,40 @@ export const StudioTourSection: React.FC<StudioTourSectionProps> = ({ zones }) =
               </div>
             </div>
 
-            {/* Alternate Detail View Switcher (when available, e.g., Zone 00) */}
+            {/* Dual-Angle Toggle Inside Card (Zone 00 & Zone 02) */}
             {activeZone.alternateImage && (
-              <div className="mt-3 flex items-center justify-between gap-4 border border-[#C6AA88]/70 px-4 py-2.5 bg-[#F4F0E8]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#C6AA88] px-4 py-3 bg-[#F4F0E8]">
                 <span className="font-bengali text-xs sm:text-sm text-[#1E1A18]/75">
-                  অতিরিক্ত ভিউ: এই জোনের প্যাকিং বেঞ্চ ও স্টোরেজ র‍্যাক
+                  {activeZone.togglePromptBn ?? 'এই জোনের বিকল্প অ্যাঙ্গেল দেখুন'}
                 </span>
-                <div className="flex items-center gap-2 shrink-0">
+                <div
+                  className="inline-flex items-center border border-[#C6AA88] p-0.5 bg-[#EBE5D8]/60 shrink-0"
+                  role="group"
+                  aria-label="Camera angle switcher"
+                >
                   <button
                     type="button"
+                    aria-pressed={!showAltView}
                     onClick={() => setShowAltView(false)}
-                    className={`min-h-[36px] px-3 py-1 font-condensed text-xs font-semibold uppercase tracking-[0.12em] border transition-colors ${
+                    className={`min-h-[36px] px-3 py-1 font-condensed text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap ${
                       !showAltView
-                        ? 'bg-[#B54A30] text-[#F4F0E8] border-[#B54A30]'
-                        : 'border-[#C6AA88] text-[#1E1A18] hover:border-[#1E1A18]'
+                        ? 'bg-[#B54A30] text-[#F4F0E8]'
+                        : 'text-[#1E1A18] hover:text-[#B54A30]'
                     }`}
                   >
-                    {activeZone.mainLabel ?? 'Hub View'}
+                    {activeZone.mainLabel ?? 'Angle A'}
                   </button>
                   <button
                     type="button"
+                    aria-pressed={showAltView}
                     onClick={() => setShowAltView(true)}
-                    className={`min-h-[36px] px-3 py-1 font-condensed text-xs font-semibold uppercase tracking-[0.12em] border transition-colors ${
+                    className={`min-h-[36px] px-3 py-1 font-condensed text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap ${
                       showAltView
-                        ? 'bg-[#B54A30] text-[#F4F0E8] border-[#B54A30]'
-                        : 'border-[#C6AA88] text-[#1E1A18] hover:border-[#1E1A18]'
+                        ? 'bg-[#B54A30] text-[#F4F0E8]'
+                        : 'text-[#1E1A18] hover:text-[#B54A30]'
                     }`}
                   >
-                    {activeZone.alternateLabel ?? 'Bench Detail'}
+                    {activeZone.alternateLabel ?? 'Angle B'}
                   </button>
                 </div>
               </div>

@@ -105,7 +105,7 @@ export const PackagingGallerySection: React.FC<PackagingGallerySectionProps> = (
     <section
       id="packaging-gallery"
       aria-labelledby="gallery-heading"
-      className="bg-[#F4F0E8] text-[#1E1A18] py-16 sm:py-24"
+      className="bg-[#F4F0E8] text-[#1E1A18] py-16 sm:py-24 border-b border-[#C6AA88]/60"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Header */}

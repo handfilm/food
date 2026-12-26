@@ -6,6 +6,7 @@ import { BrandManifesto } from './components/BrandManifesto';
 import { StudioTourSection, type StudioZone } from './components/StudioTourSection';
 import { OrderToBoxTimeline, type TimelineStep } from './components/OrderToBoxTimeline';
 import { PackagingGallerySection, type GalleryPhoto } from './components/PackagingGallerySection';
+import { RollCraftSection, type RollCraftCard } from './components/RollCraftSection';
 
 /**
  * =========================================================================
@@ -18,15 +19,24 @@ export const BTS_ASSETS = {
   // Studio Zones (Concept Renders -> Swappable with live renovation photos)
   dispatchHubOverview: '/assets/aistudio/1798313151488_6fcb2f7c.jpg', // 77630.jpg — Dispatch Hub // 00
   dispatchPackingBench: '/assets/aistudio/1798309616048_50a51cb6.jpg', // 77624.jpg — Mirpur Lab • 01 Packing Bench
-  thermalLab: '/assets/aistudio/1798313086515_3b19ca9d.jpg', // 77629.jpg / im_e6ada3e5ebd09916_4953b3f1.jpg — Thermal Lab 02
+  thermalLabAngleA: '/assets/aistudio/1798317546703_19f27284.jpg', // 77654.jpg — 100 sq ft Thermal & Bake Lab (Angle A)
+  thermalLabAngleB: '/assets/aistudio/1798313086515_3b19ca9d.jpg', // im_03aa8af034fb675a_50b3b330.jpg — Thermal Lab (Angle B)
   fireKitchen: '/assets/aistudio/1798313060390_68215b24.jpg', // 77628.jpg — Fire Kitchen 03
-  commandFilmLab: '/assets/aistudio/1798309624327_ff442ada.jpg', // 77626.jpg — Command & Film Lab // 04
+  commandAndBrandPress: '/assets/aistudio/1798317512427_818d70d2.jpg', // 77652.jpg — Brand Press 05 (DTF) + Command & Film Lab 04
+  commandFilmLabLegacy: '/assets/aistudio/1798309624327_ff442ada.jpg', // 77626.jpg — Command & Film Lab // 04 close angle
 
   // Hero Food & Kraft Packaging Batch Captures
   rollBoxFront: '/assets/aistudio/1798307116412_5590ad1c.jpg', // 78710a6b.jpeg — Egg + Keema + Roll & Kraft Stamp Box
   rollBoxFlatlay: '/assets/aistudio/1798307102523_f4d0ade7.jpg', // 5c38b42e.jpeg — Overhead Flatlay & Dual Chutney Cups
   singaraChaatBox: '/assets/aistudio/1798243634589_58d01e75.jpg', // 77615.jpg — Singara Chaat & Gable Kraft Box
-  kraftBoxStampMacro: '/assets/aistudio/1798306320893_66af52b0.jpg', // Close-up of Perforated Postage-Stamp Photo Seal
+  kraftBoxStampMacro: '/assets/aistudio/1798306320893_66af52b0.jpg', // Perforated Postage-Stamp Photo Seal close-up
+
+  // Roll Craft & Packaging Lab (Texture, Cross-section, Sauce Trio & Collector Concepts)
+  rollTextureStudy: '/assets/aistudio/kathi-roll-7637a9abae1a_311a9d93.webp', // 77531.webp — Layered Paratha & Chicken Crust
+  rollCrossSection: '/assets/aistudio/images__35__e7f8c0f9.jpeg', // 77532.jpg — Cross-Section & Green Chutney Pairing
+  sauceTrioStudy: '/assets/aistudio/morok-slide-03_aa3bc5c1.jpg', // 77533.avif — Dip, Chutney & Dhaka Rolls Pairing
+  rickshawCollectorBox: '/assets/aistudio/morok-slide-01_5ff4a401.jpg', // 77529.jpg — Rickshaw-Art Collector Box Concept
+  khichuriCollectorConcept: '/assets/aistudio/morok-slide-04_6ddae0cf.jpg', // Heritage Khichuri Collector Concept
 
   // WhatsApp Order Link (matches kitchenData.js store config)
   whatsappOrderUrl:
@@ -55,7 +65,7 @@ const HERO_SLIDES: HeroSlideItem[] = [
   },
   {
     id: 'slide-thermal',
-    image: BTS_ASSETS.thermalLab,
+    image: BTS_ASSETS.thermalLabAngleA,
     tag: 'THERMAL LAB // 02',
     title: 'ওভেন থেকে কোল্ড স্টোরেজ—মাপমতো তাপমাত্রা',
     subtitle: '১০০ স্কয়ার ফুটের কম্প্যাক্ট ও ক্লিন ওয়ার্কফ্লো।',
@@ -85,6 +95,7 @@ const STUDIO_ZONES: StudioZone[] = [
     alternateAlt: 'MOROK Mirpur Lab 01 close-up packing bench and spice jars',
     mainLabel: 'Hub Overview',
     alternateLabel: 'Packing Bench',
+    togglePromptBn: 'অতিরিক্ত ভিউ: এই জোনের প্যাকিং বেঞ্চ ও স্টোরেজ র‍্যাক',
     facts: [
       {
         labelEn: 'Digital Scale QC',
@@ -102,13 +113,18 @@ const STUDIO_ZONES: StudioZone[] = [
   },
   {
     id: 'zone-02',
-    tabLabel: '02 Thermal Lab',
+    tabLabel: '02 Thermal & Bake Lab',
     zoneCode: 'THERMAL LAB // 02',
     titleBn: 'বেকিং, টেম্পারেচার ও কোল্ড স্টোরেজ',
     roleBn:
-      '১০০ স্কয়ার ফুটের কম্প্যাক্ট থার্মাল জোনে দই কালচারিং, চিজকেক বেকিং এবং সোর্স করা মাংসের কন্ট্রোল্ড চিলিং আলাদাভাবে পরিচালিত হয়।',
-    image: BTS_ASSETS.thermalLab,
-    alt: 'MOROK Thermal Lab 02 with convection oven, cold storage fridge, and glass jar cabinet',
+      '১০০ স্কয়ার ফুটের কম্প্যাক্ট কর্নারে কোল্ড স্টোরেজ, ওভেন র‍্যাক ও বেকিংয়ের পুরো চেইন।',
+    image: BTS_ASSETS.thermalLabAngleA,
+    alt: 'MOROK 100 sq ft Thermal and Bake Lab Angle A with oven rack left and Walton cold storage right',
+    alternateImage: BTS_ASSETS.thermalLabAngleB,
+    alternateAlt: 'MOROK Thermal Lab Angle B showing compact bake and chill station layout',
+    mainLabel: 'Angle A',
+    alternateLabel: 'Angle B',
+    togglePromptBn: '১০০ স্কয়ার ফুটের ডুয়াল ভিউ টগল করুন',
     facts: [
       {
         labelEn: 'Dedicated 16A Oven Line',
@@ -149,26 +165,26 @@ const STUDIO_ZONES: StudioZone[] = [
     ],
   },
   {
-    id: 'zone-04',
-    tabLabel: '04 Command & Film Lab',
-    zoneCode: 'COMMAND & FILM LAB // 04',
-    titleBn: 'অর্ডার ডেস্ক ও ফুড ফিল্মমেকিং স্টুডিও',
+    id: 'zone-04-05',
+    tabLabel: '04–05 Command & Brand Press',
+    zoneCode: 'COMMAND & BRAND PRESS // 04–05',
+    titleBn: 'DTF প্যাকেজিং প্রেস, অর্ডার ডেস্ক ও ফিল্ম ল্যাব',
     roleBn:
-      'Hands & Head-এর শিকড় ফিল্মমেকিংয়ে। এই কোণ থেকেই bKash/Nagad প্রি-পেইড অর্ডার কনফার্মেশন, ব্যাচ ট্র্যাকিং এবং প্রতিটি খাবারের রিয়েল-ব্যাচ ভিডিওগ্রাফি করা হয়।',
-    image: BTS_ASSETS.commandFilmLab,
-    alt: 'MOROK Command and Film Lab 04 workstation with video editing monitor and packaging stack',
+      'এক রুমেই হাতে-বসানো DTF প্যাকেজিং প্রেস, ডাইরেক্ট অর্ডার ডেস্ক ও ফুড ফিল্ম এডিটিং।',
+    image: BTS_ASSETS.commandAndBrandPress,
+    alt: 'MOROK combined room with Brand Press 05 DTF heat press left and Command & Film Lab 04 desk right',
     facts: [
+      {
+        labelEn: 'In-House DTF Heat Press 05',
+        detailBn: 'ক্রাফট স্লিভ ও কাস্টম প্যাকেজিংয়ের ব্যাজ সরাসরি স্টুডিওতেই প্রিন্ট ও প্রেস',
+      },
       {
         labelEn: 'Direct bKash / Nagad Order Desk',
         detailBn: 'অ্যাগ্রিগেটর ছাড়াই সরাসরি WhatsApp ও TrxID ভেরিফিকেশন',
       },
       {
-        labelEn: 'In-House Food Cinematography',
-        detailBn: 'কোনো স্টক ফটো নয়—নিজের কিচেনের আসল ব্যাচের ছবি ও ফিল্ম',
-      },
-      {
-        labelEn: 'Batch Ledger & Recipe SOP',
-        detailBn: 'প্রতিটি ব্যাচের রেসিপি অনুপাত ও ডেলিভারি স্লটের ডিজিটাল লগ',
+        labelEn: 'Command & Film Editing Suite 04',
+        detailBn: 'নিজের কিচেনের আসল ব্যাচের ফুড ফিল্ম ও কালার গ্রেডিং স্টেশন',
       },
     ],
   },
@@ -246,10 +262,49 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
   },
 ];
 
+const ROLL_CRAFT_CARDS: RollCraftCard[] = [
+  {
+    id: 'craft-texture',
+    tag: 'TEXTURE STUDY',
+    titleBn: 'লেয়ার্ড পরোটা ও চিকেন ক্রাস্ট',
+    subtitleBn: 'ঘিয়ে ভাজা ফ্লেকি পরোটার ভেতরে গ্রিল্ড চিকেন, পেঁয়াজ আর মিন্ট লেয়ারের ব্যালেন্স।',
+    image: BTS_ASSETS.rollTextureStudy,
+    alt: 'Close-up texture study of layered paratha roll and seared chicken crust in parchment cone',
+  },
+  {
+    id: 'craft-cross-section',
+    tag: 'CROSS-SECTION',
+    titleBn: 'কাট ভিউ ও গ্রিন চাটনি পেয়ারিং',
+    subtitleBn: 'প্রতিটি কাটে সমান পুর আর ধনেপাতা-কাঁচামরিচের ফ্রেশ চাটনির জোড়।',
+    image: BTS_ASSETS.rollCrossSection,
+    alt: 'Cross-section of sliced Dhaka paratha rolls served with green chutney and lemon',
+  },
+  {
+    id: 'craft-sauce-trio',
+    tag: 'SAUCE TRIO',
+    titleBn: 'রেড চিলি, মিন্ট ডিপ ও গ্রিন চাটনি',
+    subtitleBn: 'ফয়েল-সিলড রোল আর হাতে বাঁধা ক্রাফট ব্যান্ডের সাথে তীব্র ঝাল ও টক ডিপ পেয়ারিং।',
+    image: BTS_ASSETS.sauceTrioStudy,
+    alt: 'MOROK Dhaka Rolls paired with signature dipping sauce bowl and collector box',
+  },
+  {
+    id: 'craft-collector-box',
+    tag: 'PACKAGING CONCEPT',
+    titleBn: 'রিকশা-আর্ট কালেক্টর বক্স আইডিয়া',
+    subtitleBn: 'ঢাকার ঐতিহ্যবাহী রিকশা পেইন্টিং ও ক্রাফট র‍্যাপারের সমন্বয়ে তৈরি স্পেশাল এডিশন বক্স কনসেপ্ট।',
+    badgeText: 'Future Concept Edition',
+    image: BTS_ASSETS.rickshawCollectorBox,
+    alt: 'MOROK Dhaka Rickshaw-Art Collector Box packaging concept with foil-wrapped roll',
+  },
+];
+
 export const BtsPage: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [galleryLightboxOpen, setGalleryLightboxOpen] = useState(false);
+  const [rollLightboxOpen, setRollLightboxOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+
+  const anyLightboxOpen = galleryLightboxOpen || rollLightboxOpen;
 
   return (
     <div className="min-h-screen bg-[#F4F0E8] text-[#1E1A18] flex flex-col">
@@ -362,12 +417,12 @@ export const BtsPage: React.FC = () => {
       {/* Main Content */}
       <main className="flex-1">
         {/* 0. Animated Full-Bleed Hero Slider */}
-        <HeroSlider slides={HERO_SLIDES} disableKeyboard={isLightboxOpen} />
+        <HeroSlider slides={HERO_SLIDES} disableKeyboard={anyLightboxOpen} />
 
         {/* 1. Brand Manifesto (Split Editorial Band) */}
         <BrandManifesto />
 
-        {/* 2. Interactive 4-Zone Studio Tour */}
+        {/* 2. Interactive Studio Tour (with Zone 02 Dual-Angle & Zone 04-05 Brand Press) */}
         <StudioTourSection zones={STUDIO_ZONES} />
 
         {/* 3. From Order to Box (5-Step Horizontal Animated Timeline) */}
@@ -376,10 +431,23 @@ export const BtsPage: React.FC = () => {
         {/* 4. Packaging & Real Batch Gallery + Lightbox */}
         <PackagingGallerySection
           photos={GALLERY_PHOTOS}
-          onLightboxChange={setIsLightboxOpen}
+          onLightboxChange={setGalleryLightboxOpen}
         />
 
-        {/* 5. Closing CTA Band */}
+        {/* 5. Roll Craft & Packaging Lab (Swipeable Carousel + Lightbox) */}
+        <RollCraftSection
+          cards={ROLL_CRAFT_CARDS}
+          onLightboxChange={setRollLightboxOpen}
+        />
+
+        {/* Honesty & Transparency Guardrail Note under Galleries */}
+        <div className="bg-[#F4F0E8] py-6 px-5 sm:px-8">
+          <p className="max-w-6xl mx-auto text-center font-bengali text-xs sm:text-sm text-[#1E1A18]/75 leading-relaxed">
+            স্টুডিও রিনোভেশন রেন্ডার ও প্যাকেজিং কনসেপ্ট ছবিগুলো পরিকল্পনার অংশ; লাইভ অর্ডারের খাবার সবসময় রিয়েল ব্যাচের ছবিতেই দেখানো হয়।
+          </p>
+        </div>
+
+        {/* 6. Closing CTA Band */}
         <section
           aria-labelledby="closing-cta-heading"
           className="bg-[#F4F0E8] text-[#1E1A18] border-t-2 border-[#B54A30] py-16 sm:py-24"
