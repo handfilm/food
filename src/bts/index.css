@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-bengali: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F4F0E8;
+    color: #1E1A18;
+    font-family: var(--font-bengali);
+    overflow-x: clip;
+  }
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

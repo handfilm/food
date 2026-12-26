@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -6,22 +7,64 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
+const isProd = process.env.NODE_ENV === 'production';
 
-// API health endpoint
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
-});
+async function startServer() {
+  // API health endpoint
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok' });
+  });
 
-// Serve static assets from root directory
-app.use(express.static(__dirname));
+  // Serve public assets (e.g., /assets/aistudio/*)
+  app.use(express.static(path.join(__dirname, 'public')));
 
-// Fallback to index.html
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
+  // Explicitly serve existing homepage at root before Vite middleware
+  app.get('/', (_req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+  });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Hands & Head Food server listening on http://${HOST}:${PORT}`);
-});
+  if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: 'custom',
+    });
+
+    app.get(['/bts', '/bts/*'], async (req, res, next) => {
+      try {
+        const url = req.originalUrl;
+        const templatePath = path.join(__dirname, 'bts.html');
+        let template = await fs.promises.readFile(templatePath, 'utf-8');
+        template = await vite.transformIndexHtml(url, template);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
+      } catch (err) {
+        vite.ssrFixStacktrace(err);
+        next(err);
+      }
+    });
+
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.join(__dirname, 'dist');
+    app.use(express.static(distDir));
+    app.get(['/bts', '/bts/*'], (_req, res) => {
+      res.sendFile(path.join(distDir, 'bts.html'));
+    });
+  }
+
+  // Serve existing static assets from root directory
+  app.use(express.static(__dirname));
+
+  // Fallback to main homepage
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+  });
+
+  app.listen(PORT, HOST, () => {
+    console.log(`Hands & Head Food server listening on http://${HOST}:${PORT}`);
+  });
+}
+
+startServer();
