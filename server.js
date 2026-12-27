@@ -17,7 +17,7 @@ async function startServer() {
     res.json({ status: 'ok' });
   });
 
-  // Serve static assets from root and public directories
+  // Serve static assets from public and root assets directories
   app.use(express.static(path.join(__dirname, 'public')));
 
   // Explicitly serve existing homepage at root before Vite middleware
@@ -26,6 +26,9 @@ async function startServer() {
   });
 
   const builtBtsHtml = path.join(__dirname, 'bts', 'index.html');
+
+  // Serve prebuilt /bts/assets directly if requested
+  app.use('/bts/assets', express.static(path.join(__dirname, 'bts', 'assets')));
 
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
@@ -39,7 +42,7 @@ async function startServer() {
       try {
         const templatePath = path.join(__dirname, 'src', 'bts', 'index.html');
         let template = await fs.promises.readFile(templatePath, 'utf-8');
-        template = await vite.transformIndexHtml('/bts/', template);
+        template = await vite.transformIndexHtml(req.originalUrl, template);
         res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
       } catch (err) {
         vite.ssrFixStacktrace(err);
