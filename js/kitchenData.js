@@ -346,6 +346,7 @@ window.KITCHEN_DATA = {
   menuCategories: [
     { id: 'all', labelEn: 'All', labelBn: 'সব পদ' },
     { id: 'pasta-noodles', labelEn: 'Pasta & Noodles', labelBn: 'পাস্তা ও নুডলস' },
+    { id: 'butter-melts', labelEn: 'Butter-Toasted Melts', labelBn: 'বাটার-টোস্টেড স্যান্ডউইচ' },
     { id: 'main-course', labelEn: 'Main Course', labelBn: 'মেইন কোর্স' },
     { id: 'dhaka-rolls', labelEn: 'Dhaka Rolls', labelBn: 'ঢাকা রোল' },
     { id: 'craving-night', labelEn: 'Craving & Night', labelBn: 'ক্রেভিং ও রাত' },
@@ -354,6 +355,46 @@ window.KITCHEN_DATA = {
     { id: 'doi-jars', labelEn: 'Doi 400g Jars', labelBn: 'দই ৪০০ গ্রাম জার' },
     { id: 'desserts', labelEn: 'Desserts', labelBn: 'ডেজার্ট' },
     { id: 'fish-archive', labelEn: 'Fish Archive', labelBn: 'মাছের আর্কাইভ' }
+  ],
+
+  sandwichSection: {
+    eyebrowEn: 'Butter-Toasted Melts · Mirpur',
+    eyebrowBn: 'বাটার-টোস্টেড স্যান্ডউইচ · মিরপুর',
+    titleEn: 'Butter-Toasted Melts',
+    titleBn: 'বাটার-টোস্টেড স্যান্ডউইচ',
+    conceptTagEn: 'Concept & Packaging Preview — Real batch photos replace concepts at launch.',
+    conceptTagBn: 'কনসেপ্ট ও প্যাকেজিং প্রিভিউ — লঞ্চের সময় আসল ব্যাচের ছবি যুক্ত হবে।',
+    descEn: 'Thick-cut milk bread pan-toasted in real butter, pressed around hot MOROK fillings, and delivered in custom kraft wraps & vented boxes.',
+    descBn: 'খাঁটি বাটারে টোস্ট করা মোটা মিল্ক ব্রেড, ভেতরে গরম মোড়ক ফিলিং ও ব্র্যান্ডেড ক্রাফট প্যাকেজিংয়ে ডেলিভারি।',
+    packagingHeadingEn: 'How It Arrives',
+    packagingHeadingBn: 'যেভাবে পৌঁছে দেওয়া হয়',
+    packagingSubEn: 'Every melt leaves our Mirpur kitchen sealed in parchment or a vented kraft box locked with our MOROK belt.',
+    packagingSubBn: 'প্রতিটি মেল্ট মিরপুর কিচেন থেকে পার্চমেন্ট র‍্যাপ বা ভেন্টেড ক্রাফট বক্স ও মোড়ক ব্র্যান্ডিং বেল্টে সিল হয়ে যায়।'
+  },
+
+  sandwichPackaging: [
+    {
+      id: 'sw-pkg-parchment',
+      tagEn: 'QUICK WRAP',
+      tagBn: 'কুইক র‍্যাপ',
+      titleEn: 'Parchment Wrap + Branding Belt',
+      titleBn: 'পার্চমেন্ট র‍্যাপ + ব্র্যান্ডিং বেল্ট',
+      captionEn: 'Greased-proof kraft parchment sleeve cinched tight with our printed MOROK / মোড়ক belly belt, SKU pill, and green mint chutney cup.',
+      captionBn: 'গ্রিজ-প্রুফ ক্রাফট পার্চমেন্ট স্লিভ, প্রিন্টেড মোড়ক ব্র্যান্ডিং বেল্ট ও পুদিনা চাটনি কাপ।',
+      image: '/images/sandwiches/sw-packaging-parchment-belt.jpg',
+      alt: 'MOROK Butter-Toasted Melt in grease-proof parchment wrap cinched with branding belt and mint chutney'
+    },
+    {
+      id: 'sw-pkg-kraft-box',
+      tagEn: 'BOXED FRESH',
+      tagBn: 'বক্সড ফ্রেশ',
+      titleEn: 'Vented Kraft Box + Branding Belt',
+      titleBn: 'ভেন্টেড ক্রাফট বক্স + ব্র্যান্ডিং বেল্ট',
+      captionEn: 'Vented corrugated kraft box wrapped in our MOROK / মোড়ক sleeve and finished with a perforated postage-stamp SKU food sticker.',
+      captionBn: 'ভেন্টেড ক্রাফট বক্সের উপর মোড়ক ব্র্যান্ডিং বেল্ট ও পোস্টস্ট্যাম্প ফুড স্টিকার।',
+      image: '/images/sandwiches/sw-packaging-kraft-box.jpg',
+      alt: 'MOROK Butter-Toasted Melt inside vented kraft box with MOROK branding belt and SW-01 postage-stamp food sticker'
+    }
   ],
 
   pastaSubFilters: [
@@ -538,6 +579,92 @@ window.KITCHEN_DATA = {
       descBn: 'বাটার ও ঘিতে ভাজা রসুন-কাঁচামরিচে লোডেড টুনা ক্রিম পাস্তা, উপরে ব্রয়েলড মোজারেলা।',
       image: '/images/pasta/np-01-tuna-cream-pasta.jpg',
       alt: 'Garlic-Chili Tuna Cream Pasta baked with broiled mozzarella crust in an oven-broiled foil tray',
+      preOrderOnly: false
+    },
+
+    // BUTTER-TOASTED MELTS (SW-01 to SW-04)
+    {
+      code: 'SW-01',
+      category: 'butter-melts',
+      badgeEn: 'Signature',
+      badgeBn: 'সিগনেচার',
+      badgeTone: 'red',
+      price: 260,
+      batchCap: 12,
+      remaining: 6,
+      packagingEn: 'Kraft Box + Branding Belt',
+      packagingBn: 'ক্রাফট বক্স + ব্র্যান্ডিং বেল্ট',
+      portionEn: 'Kraft Box + Branding Belt',
+      portionBn: 'ক্রাফট বক্স + ব্র্যান্ডিং বেল্ট',
+      nameEn: 'Garlic-Chili Tuna Cream Melt',
+      nameBn: 'গার্লিক-চিলি টুনা ক্রিম মেল্ট',
+      descEn: 'Thick-cut butter-toasted milk bread packed with velvety butter-ghee tuna cream, roasted garlic, green chili, and melted mozzarella.',
+      descBn: 'মোটা বাটার-টোস্টেড রুটিতে বাটার-ঘি রসুন-কাঁচামরিচ টুনা ক্রিম ও গলানো মোজারেলা।',
+      image: '/images/sandwiches/sw-01-tuna-cream-melt.jpg',
+      alt: 'Garlic-Chili Tuna Cream Melt butter-toasted sandwich with melted mozzarella and green chili',
+      preOrderOnly: false
+    },
+    {
+      code: 'SW-02',
+      category: 'butter-melts',
+      badgeEn: 'Best Seller',
+      badgeBn: 'বেস্ট সেলার',
+      badgeTone: 'red',
+      price: 195,
+      batchCap: 16,
+      remaining: 8,
+      packagingEn: 'Parchment Wrap + Branding Belt',
+      packagingBn: 'পার্চমেন্ট র‍্যাপ + ব্র্যান্ডিং বেল্ট',
+      portionEn: 'Parchment Wrap + Branding Belt',
+      portionBn: 'পার্চমেন্ট র‍্যাপ + ব্র্যান্ডিং বেল্ট',
+      nameEn: 'Keema + Masala Egg Melt',
+      nameBn: 'কিমা ও মশলা ডিম মেল্ট',
+      descEn: 'Our signature roll filling pressed inside buttered toast — spiced chicken keema, fluffy masala omelette, red onion, green chili, and melted mozzarella. Served with mint chutney.',
+      descBn: 'রোলের মশলা কিমা, ফ্লাফি ডিম অমলেট, পেঁয়াজ-কাঁচামরিচ ও মোজারেলা দিয়ে বাটার-টোস্ট। সাথে পুদিনা চাটনি।',
+      image: '/images/sandwiches/sw-02-keema-egg-melt.jpg',
+      alt: 'Keema and Masala Egg Melt butter-toasted sandwich served with fresh green mint chutney',
+      preOrderOnly: false
+    },
+    {
+      code: 'SW-03',
+      category: 'butter-melts',
+      badgeEn: 'Popular',
+      badgeBn: 'পপুলার',
+      badgeTone: 'green',
+      price: 215,
+      batchCap: 14,
+      remaining: 7,
+      packagingEn: 'Kraft Box + Branding Belt',
+      packagingBn: 'ক্রাফট বক্স + ব্র্যান্ডিং বেল্ট',
+      portionEn: 'Kraft Box + Branding Belt',
+      portionBn: 'ক্রাফট বক্স + ব্র্যান্ডিং বেল্ট',
+      nameEn: 'Sausage & Tawa Chicken White-Sauce Melt',
+      nameBn: 'সসেজ ও তাওয়া চিকেন হোয়াইট-সস মেল্ট',
+      descEn: 'Seared chicken sausage slices, smoky tawa chicken chunks, creamy white butter sauce, chili oil drizzle, and bubbling mozzarella on thick butter toast.',
+      descBn: 'সিয়ার্ড চিকেন সসেজ, তাওয়া চিকেন, ক্রিমি হোয়াইট সস, চিলি অয়েল ও মোজারেলা।',
+      image: '/images/sandwiches/sw-03-sausage-chicken-melt.jpg',
+      alt: 'Sausage and Tawa Chicken White-Sauce Melt on thick butter-toasted bread',
+      preOrderOnly: false
+    },
+    {
+      code: 'SW-04',
+      category: 'butter-melts',
+      badgeEn: 'Fusion',
+      badgeBn: 'ফিউশন',
+      badgeTone: 'green',
+      price: 205,
+      batchCap: 14,
+      remaining: 6,
+      packagingEn: 'Parchment Wrap + Branding Belt',
+      packagingBn: 'পার্চমেন্ট র‍্যাপ + ব্র্যান্ডিং বেল্ট',
+      portionEn: 'Parchment Wrap + Branding Belt',
+      portionBn: 'পার্চমেন্ট র‍্যাপ + ব্র্যান্ডিং বেল্ট',
+      nameEn: 'Cheesy Maggi & Chowmein Melt Toast',
+      nameBn: 'চিজি ম্যাগি-চাওমিন মেল্ট টোস্ট',
+      descEn: 'Dry-tossed masala noodles, fluffy omelette, scallions & melted mozzarella pressed between crisp butter-toasted slices.',
+      descBn: 'ড্রাই-টসড মশলা নুডলস, ফ্লাফি অমলেট, স্প্রিং অনিয়ন ও গলানো মোজারেলা বাটার-টোস্টে।',
+      image: '/images/sandwiches/sw-04-cheesy-maggi-toast.jpg',
+      alt: 'Cheesy Maggi and Chowmein Melt Toast stuffed with masala noodles, egg and mozzarella',
       preOrderOnly: false
     },
 
@@ -1013,8 +1140,8 @@ window.KITCHEN_DATA = {
     {
       qEn: 'How far in advance should I place an order?',
       qBn: 'কতক্ষণ আগে অর্ডার করা উচিত?',
-      aEn: 'Daily batch items (Pasta & Noodles, Khichuri, Dhaka Rolls, Singara-Chaat, Bhorta, Doi 400g & Cheesecake) dispatch in Lunch (1:00–2:00 PM) or Evening (6:30–8:00 PM) slots — reserve at least 2 hours before sell-out. Regional Drops & Fish Archive dishes require 24h pre-order.',
-      aBn: 'দৈনিক ব্যাচের খাবার (পাস্তা ও নুডলস, খিচুড়ি, ঢাকা রোল, সিঙ্গারা চাট, ভর্তা, দই ও চিজকেক) দুপুর ১–২টা ও সন্ধ্যা ৬:৩০–৮টা স্লটে যায়—কমপক্ষে ২ ঘণ্টা আগে বুক করুন। রিজিওনাল ড্রপস ও ফিশ আর্কাইভের জন্য ২৪ ঘণ্টা আগে প্রি-অর্ডার করতে হয়।'
+      aEn: 'Daily batch items (Pasta & Noodles, Butter-Toasted Melts, Khichuri, Dhaka Rolls, Singara-Chaat, Bhorta, Doi 400g & Cheesecake) dispatch in Lunch (1:00–2:00 PM) or Evening (6:30–8:00 PM) slots — reserve at least 2 hours before sell-out. Regional Drops & Fish Archive dishes require 24h pre-order.',
+      aBn: 'দৈনিক ব্যাচের খাবার (পাস্তা ও নুডলস, বাটার-টোস্টেড স্যান্ডউইচ, খিচুড়ি, ঢাকা রোল, সিঙ্গারা চাট, ভর্তা, দই ও চিজকেক) দুপুর ১–২টা ও সন্ধ্যা ৬:৩০–৮টা স্লটে যায়—কমপক্ষে ২ ঘণ্টা আগে বুক করুন। রিজিওনাল ড্রপস ও ফিশ আর্কাইভের জন্য ২৪ ঘণ্টা আগে প্রি-অর্ডার করতে হয়।'
     },
     {
       qEn: 'Which Mirpur areas do you deliver to?',

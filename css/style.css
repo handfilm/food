@@ -3852,6 +3852,7 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
   body.printing-sop #cart-drawer,
   body.printing-sop #cart-backdrop,
   body.printing-sop #gallery-lightbox,
+  body.printing-sop #melts-lightbox,
   body.printing-sop .recipes-header-bar,
   body.printing-sop #sop-pin-panel,
   body.printing-sop #recipe-selector-tabs,
@@ -3896,5 +3897,451 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
     border: 1px solid #ccc !important;
     background: #fff !important;
     break-inside: avoid;
+  }
+}
+
+/* ---------------------------------------------------------
+   Butter-Toasted Melts Section (#butter-toasted-melts)
+   --------------------------------------------------------- */
+.melts-section {
+  padding: 56px 0 36px;
+  background: var(--clay-bg);
+}
+
+.melts-head-copy {
+  max-width: 780px;
+}
+
+.melts-concept-row {
+  margin-bottom: 14px;
+}
+
+.melts-concept-tag {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--brand-kraft);
+  background: rgba(198, 170, 136, 0.22);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.melts-head-copy h2 {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+}
+
+.melts-title-sub {
+  font-family: var(--font-bn);
+  font-size: 0.68em;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.melts-grid {
+  margin-top: 28px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .melts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1120px) {
+  .melts-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+.melt-card,
+.melt-pkg-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--brand-kraft);
+  border-radius: var(--r-md);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-sm);
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.melt-card:hover,
+.melt-pkg-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--clay-shadow-md);
+}
+
+.melt-img-trigger {
+  appearance: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  display: block;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+  background: var(--clay-surface);
+  border-radius: 0;
+}
+
+.melt-img-trigger img,
+.melt-pkg-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.melt-card:hover .melt-img-trigger img,
+.melt-pkg-card:hover .melt-pkg-media img {
+  transform: scale(1.04);
+}
+
+.melt-zoom-hint {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(244, 240, 232, 0.92);
+  border: 1px solid var(--brand-kraft);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.86;
+  transition: opacity 0.18s ease, transform 0.18s ease, color 0.18s ease;
+}
+
+.melt-card:hover .melt-zoom-hint,
+.melt-pkg-card:hover .melt-zoom-hint {
+  opacity: 1;
+  color: var(--accent);
+  transform: scale(1.06);
+}
+
+.melt-card .card-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.melt-desc {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Packaging Showcase ("How It Arrives") below 4 sandwich cards */
+.melts-packaging-wrap {
+  margin-top: 44px;
+  padding-top: 34px;
+  border-top: 1px dashed var(--brand-kraft);
+}
+
+.melts-packaging-head {
+  max-width: 720px;
+}
+
+.melts-packaging-head h3 {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .melts-packaging-head h3 {
+    font-size: 30px;
+  }
+}
+
+.melts-packaging-head .desc {
+  margin-top: 8px;
+}
+
+.melts-packaging-grid {
+  margin-top: 22px;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .melts-packaging-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+.melt-pkg-card {
+  cursor: zoom-in;
+}
+
+.melt-pkg-card:focus-visible,
+.melt-img-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.melt-pkg-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.melt-pkg-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.melt-pkg-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #F4F0E8;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.melt-pkg-zoom-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.melt-pkg-body h4 {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.melt-pkg-caption {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+/* Butter-Toasted Melts Lightbox Modal */
+.melts-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background: rgba(30, 26, 24, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.melts-lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.melts-lightbox-dialog {
+  position: relative;
+  max-width: 980px;
+  width: 100%;
+  max-height: 92vh;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--brand-kraft);
+  background: var(--clay-bg);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 840px) {
+  .melts-lightbox-dialog {
+    flex-direction: row;
+    max-height: 85vh;
+  }
+}
+
+.melts-lightbox.active .melts-lightbox-dialog {
+  transform: scale(1) translateY(0);
+}
+
+.melts-lightbox-media {
+  flex: 1.4;
+  position: relative;
+  background: #1E1A18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  overflow: auto;
+}
+
+.melts-lightbox-media img {
+  max-width: 100%;
+  max-height: 60vh;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 840px) {
+  .melts-lightbox-media img {
+    max-height: 85vh;
+  }
+}
+
+.melts-lightbox-media.is-zoomed img {
+  transform: scale(1.45);
+  transform-origin: center center;
+  cursor: zoom-out;
+}
+
+.melts-lightbox-zoom-btn {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 4;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--brand-kraft);
+  background: rgba(244, 240, 232, 0.94);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.melts-lightbox-zoom-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.melts-lightbox-content {
+  flex: 1;
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.melts-lightbox-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.melts-lightbox-meta h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.melts-lightbox-subtitle {
+  margin-top: 4px;
+  font-family: var(--font-bn);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.melts-lightbox-desc {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.melts-lightbox-pkg-row {
+  margin-top: 14px;
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--brand-kraft);
+  background: rgba(198, 170, 136, 0.2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.melts-lightbox-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.melts-lightbox-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--brand-kraft);
+}
+
+.melts-lightbox-order-row[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .melt-card,
+  .melt-pkg-card,
+  .melt-img-trigger img,
+  .melt-pkg-media img,
+  .melts-lightbox,
+  .melts-lightbox-dialog,
+  .melts-lightbox-media img {
+    transition: none !important;
   }
 }
