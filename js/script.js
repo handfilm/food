@@ -97,6 +97,91 @@
   var currentPantryLightboxIndex = -1;
   var pantryLightboxItems = [];
   var pantryLightboxZoomed = false;
+  var currentStoryLightboxIndex = -1;
+  var storyLightboxZoomed = false;
+
+  var EDITORIAL_STORY_ITEMS = [
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_3__d9eb909a.jpeg',
+      alt: 'Commuter holding a kraft-belted MOROK butter-toasted Keema-Egg Melt on the Dhaka Metro Rail platform',
+      tagEn: 'ON THE GO • DHAKA',
+      tagBn: 'অন দ্য গো • ঢাকা',
+      titleEn: 'Metro Ready. Zero Mess.',
+      titleBn: 'মেট্রো পথেও, মোড়কে গরম স্বাদ।',
+      descEn: 'Butter-toasted Keema-Egg Melt cinched tight for real commutes.',
+      descBn: 'ব্যস্ত যাতায়াতের জন্য শক্ত করে মোড়ানো গরম বাটার-টোস্টেড কিমা-ডিম মেল্ট।'
+    },
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_2__2243d501.jpeg',
+      alt: 'Developer enjoying a MOROK ghee-fried chicken roll with fresh green mint dip at a dual-monitor workstation desk',
+      tagEn: 'WFH • LATE NIGHT',
+      tagBn: 'ওয়ার্ক ফ্রম হোম • রাতের খাবার',
+      titleEn: 'Built for Late-Night Deadlines.',
+      titleBn: 'রাতের ডেডলাইন, এক হাতে চিকেন রোল।',
+      descEn: 'Ghee-fried chicken roll + fresh mint dip beside your keyboard.',
+      descBn: 'কীবোর্ডের পাশেই ঘিয়ে ভাজা চিকেন রোল ও ফ্রেশ পুদিনা চাটনি।'
+    },
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_6__4ab9c33c.jpeg',
+      alt: 'Smiling home cloud kitchen cook sealing a MOROK kraft box with a printed belly band beside fresh 30ml dip cups',
+      tagEn: 'MIRPUR CLOUD KITCHEN',
+      tagBn: 'মিরপুর ক্লাউড কিচেন',
+      titleEn: 'Small Batch. Honest Hands.',
+      titleBn: 'ঘরের আঁচে, আন্তরিক হাতে প্রতিটি মোড়ক।',
+      descEn: 'No heavy factory lines. Every box is belted, sealed, and paired with house-made chutney right before dispatch.',
+      descBn: 'ভারী ফ্যাক্টরি লাইন নয়—প্রতিটি বক্স হাতে বেল্ট দিয়ে সিল করে এবং হাউস-মেড চাটনির সাথে সাজিয়ে তবেই ডেলিভারিতে পাঠানো হয়।'
+    },
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_7__9bd11301.jpeg',
+      alt: 'Smiling customer unboxing a warm MOROK butter-toasted melt with green chutney dip at a sunlit Dhaka dining table',
+      tagEn: 'LUNCH BREAK',
+      tagBn: 'লাঞ্চ ব্রেক',
+      titleEn: 'First Bite Happiness.',
+      titleBn: 'বক্স খুললেই গরম বাটার-মেল্টের ঘ্রাণ।',
+      descEn: 'Freshly toasted butter melt unboxed warm with cool green herb chutney.',
+      descBn: 'দুপুরের বিরতিতে সদ্য টোস্ট করা বাটার মেল্ট ও ঠান্ডা পুদিনা চাটনি।'
+    },
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_4__a22b87c9.jpeg',
+      alt: 'Steaming MOROK kraft bowl of roasted chili-garlic noodles topped with egg on a Dhaka street',
+      tagEn: 'STREET FUSION',
+      tagBn: 'স্ট্রিট ফিউশন',
+      titleEn: 'Fork Ready Anywhere.',
+      titleBn: 'রাস্তার মোড়েই গরম চিলি-গার্লিক নুডলস।',
+      descEn: 'Hot roasted chili-garlic noodles packed in sturdy leak-resistant kraft bowls.',
+      descBn: 'লিক-প্রুফ ক্রাফট বোলে গরম রোস্টেড চিলি-গার্লিক নুডলস।'
+    },
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_5__b8319810.jpeg',
+      alt: 'Chilled MOROK CC-01 ruby nut cheesecake slice in hinged clear box beside a late-night workstation keyboard',
+      tagEn: 'AFTER HOURS',
+      tagBn: 'রাতের বিরতি',
+      titleEn: 'Reward the Grind.',
+      titleBn: 'কাজের শেষে এক চামচ চিজকেক বিরতি।',
+      descEn: 'Chilled CC-01 ruby nut cheesecake slice sealed in a clear hinged wedge box.',
+      descBn: 'কাজের শেষে ক্লিয়ার হিঞ্জড ওয়েজ বক্সে চিলড চিজকেক স্লাইস।'
+    },
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_8__d54ab76d.jpeg',
+      alt: 'Two friends laughing and sharing MOROK cheesecake slices and shor-cream doi on a sunny Dhaka rooftop',
+      tagEn: 'DESSERT LIBRARY • SHARE A SLICE',
+      tagBn: 'ডেজার্ট লাইব্রেরি • প্রিয় স্লাইস ভাগাভাগি',
+      titleEn: 'Golden Hour. Sweetest Company.',
+      titleBn: 'পড়ন্ত বিকেল, ছাদের আড্ডায় প্রিয় স্লাইস।',
+      descEn: '8 mirror-glazed cheesecake slices and 4 shor-cream doi bowls chilled and packed for rooftop adda.',
+      descBn: 'ছাদের আড্ডার জন্য ৮টি মিরর-গ্লেজ চিজকেক স্লাইস ও ৪টি ঘন সর-ক্রিম দই বোল।'
+    },
+    {
+      image: '/assets/aistudio/Gemini_Generated_Image_9__1c273f63.jpeg',
+      alt: 'MOROK rider in bottle-green polo handing a kraft bag to a smiling customer at a Mirpur apartment door',
+      tagEn: 'DIRECT MIRPUR DELIVERY',
+      tagBn: 'সরাসরি মিরপুর ডেলিভারি',
+      titleEn: 'Straight From Our Kitchen to Your Door.',
+      titleBn: 'কিচেন থেকে সরাসরি আপনার দরজায়।',
+      descEn: 'Zero aggregator commissions — handled carefully in kraft carry bags across Mirpur.',
+      descBn: 'কোনো থার্ড-পার্টি কমিশন ছাড়াই মিরপুরে যত্নসহকারে ডেলিভারি।'
+    }
+  ];
 
   var orderState = loadOrderState();
 
@@ -336,6 +421,10 @@
       renderPantryLightbox(normalized);
     }
 
+    if (currentStoryLightboxIndex >= 0 && EDITORIAL_STORY_ITEMS[currentStoryLightboxIndex]) {
+      renderStoryLightbox(normalized);
+    }
+
     renderMissionsStrip(normalized);
     renderMenuTabs(normalized);
     renderMenuSubFilters(normalized);
@@ -387,6 +476,7 @@
     initMeltsLightbox();
     initDessertsLightbox();
     initPantryLightbox();
+    initStoryLightbox();
     initDoiShowcaseControls();
     initRecipesTransparency();
     initDeliveryAndFaq();
@@ -786,6 +876,7 @@
       var meltsLightbox = document.getElementById('melts-lightbox');
       var dessertsLightbox = document.getElementById('desserts-lightbox');
       var pantryLightbox = document.getElementById('pantry-lightbox');
+      var storyLightbox = document.getElementById('story-lightbox');
       var dessertSlider = document.getElementById('dessert-hero-slider');
       var pantrySlider = document.getElementById('pantry-hero-slider');
       var drawer = document.getElementById('cart-drawer');
@@ -793,6 +884,7 @@
           (meltsLightbox && meltsLightbox.classList.contains('active')) ||
           (dessertsLightbox && dessertsLightbox.classList.contains('active')) ||
           (pantryLightbox && pantryLightbox.classList.contains('active')) ||
+          (storyLightbox && storyLightbox.classList.contains('active')) ||
           (drawer && drawer.classList.contains('active'))) {
         return;
       }
@@ -2020,12 +2112,14 @@
       var meltsLightbox = document.getElementById('melts-lightbox');
       var dessertsLightbox = document.getElementById('desserts-lightbox');
       var pantryLightbox = document.getElementById('pantry-lightbox');
+      var storyLightbox = document.getElementById('story-lightbox');
       var pantrySlider = document.getElementById('pantry-hero-slider');
       var drawer = document.getElementById('cart-drawer');
       if ((lightbox && lightbox.classList.contains('active')) ||
           (meltsLightbox && meltsLightbox.classList.contains('active')) ||
           (dessertsLightbox && dessertsLightbox.classList.contains('active')) ||
           (pantryLightbox && pantryLightbox.classList.contains('active')) ||
+          (storyLightbox && storyLightbox.classList.contains('active')) ||
           (drawer && drawer.classList.contains('active'))) {
         return;
       }
@@ -2795,11 +2889,13 @@
       var meltsLightbox = document.getElementById('melts-lightbox');
       var dessertsLightbox = document.getElementById('desserts-lightbox');
       var pantryLightbox = document.getElementById('pantry-lightbox');
+      var storyLightbox = document.getElementById('story-lightbox');
       var drawer = document.getElementById('cart-drawer');
       if ((lightbox && lightbox.classList.contains('active')) ||
           (meltsLightbox && meltsLightbox.classList.contains('active')) ||
           (dessertsLightbox && dessertsLightbox.classList.contains('active')) ||
           (pantryLightbox && pantryLightbox.classList.contains('active')) ||
+          (storyLightbox && storyLightbox.classList.contains('active')) ||
           (drawer && drawer.classList.contains('active'))) {
         return;
       }
@@ -3436,6 +3532,146 @@
     });
 
     applyTiltToElements(gridEl.querySelectorAll('.scale-card'));
+  }
+
+  // ---------------------------------------------------------
+  // Editorial Lifestyle & Story Lightbox (#story-lightbox)
+  // ---------------------------------------------------------
+  function setStoryZoomState(zoomed) {
+    storyLightboxZoomed = !!zoomed;
+    var mediaEl = document.getElementById('story-lightbox-media');
+    var viewportEl = document.getElementById('story-lightbox-viewport');
+    var zoomBtn = document.getElementById('story-lightbox-zoom');
+    var l = currentLang();
+    if (mediaEl) mediaEl.classList.toggle('is-zoomed', storyLightboxZoomed);
+    if (viewportEl && !storyLightboxZoomed) {
+      viewportEl.scrollTop = 0;
+      viewportEl.scrollLeft = 0;
+    }
+    if (zoomBtn) {
+      zoomBtn.setAttribute('aria-pressed', storyLightboxZoomed ? 'true' : 'false');
+      zoomBtn.textContent = storyLightboxZoomed
+        ? (l === 'bn' ? 'রিসেট জুম' : 'Reset Zoom')
+        : (l === 'bn' ? 'জুম' : 'Zoom');
+    }
+  }
+
+  function renderStoryLightbox(lang) {
+    var entry = EDITORIAL_STORY_ITEMS[currentStoryLightboxIndex];
+    if (!entry) return;
+    var l = lang || currentLang();
+
+    var imgEl = document.getElementById('story-lightbox-img');
+    var fbTagEl = document.getElementById('story-lightbox-fb-tag');
+    var fbTitleEl = document.getElementById('story-lightbox-fb-title');
+    var tagEl = document.getElementById('story-lightbox-tag');
+    var titleEl = document.getElementById('story-lightbox-title');
+    var subEl = document.getElementById('story-lightbox-subtitle');
+    var descEl = document.getElementById('story-lightbox-desc');
+    var counterEl = document.getElementById('story-lightbox-counter');
+
+    var primaryTitle = l === 'bn' ? entry.titleBn : entry.titleEn;
+    var secondaryTitle = l === 'bn' ? entry.titleEn : entry.titleBn;
+    var tagText = l === 'bn' ? entry.tagBn : entry.tagEn;
+    var descText = l === 'bn' ? entry.descBn : entry.descEn;
+
+    if (imgEl) {
+      imgEl.style.display = '';
+      imgEl.src = entry.image;
+      imgEl.alt = entry.alt;
+    }
+    if (fbTagEl) fbTagEl.textContent = tagText;
+    if (fbTitleEl) fbTitleEl.textContent = primaryTitle;
+    if (tagEl) tagEl.textContent = tagText;
+    if (titleEl) titleEl.textContent = primaryTitle;
+    if (subEl) subEl.textContent = secondaryTitle;
+    if (descEl) descEl.textContent = descText;
+    if (counterEl) {
+      counterEl.textContent = formatNum(currentStoryLightboxIndex + 1, l) + ' / ' + formatNum(EDITORIAL_STORY_ITEMS.length, l);
+    }
+
+    setStoryZoomState(storyLightboxZoomed);
+  }
+
+  function openStoryLightbox(index) {
+    var lightbox = document.getElementById('story-lightbox');
+    if (!lightbox || !EDITORIAL_STORY_ITEMS.length) return;
+    var safeIdx = Math.max(0, Math.min(EDITORIAL_STORY_ITEMS.length - 1, index));
+    currentStoryLightboxIndex = safeIdx;
+    storyLightboxZoomed = false;
+    renderStoryLightbox(currentLang());
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = document.getElementById('story-lightbox-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeStoryLightbox() {
+    var lightbox = document.getElementById('story-lightbox');
+    if (!lightbox) return;
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    currentStoryLightboxIndex = -1;
+    setStoryZoomState(false);
+  }
+
+  function initStoryLightbox() {
+    var lightbox = document.getElementById('story-lightbox');
+    var closeBtn = document.getElementById('story-lightbox-close');
+    var prevBtn = document.getElementById('story-lightbox-prev');
+    var nextBtn = document.getElementById('story-lightbox-next');
+    var zoomBtn = document.getElementById('story-lightbox-zoom');
+    var imgEl = document.getElementById('story-lightbox-img');
+
+    var triggers = document.querySelectorAll('[data-story-idx]');
+    triggers.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(btn.getAttribute('data-story-idx'), 10);
+        if (!isNaN(idx)) openStoryLightbox(idx);
+      });
+    });
+
+    function showPrev() {
+      if (!EDITORIAL_STORY_ITEMS.length) return;
+      currentStoryLightboxIndex = (currentStoryLightboxIndex - 1 + EDITORIAL_STORY_ITEMS.length) % EDITORIAL_STORY_ITEMS.length;
+      storyLightboxZoomed = false;
+      renderStoryLightbox(currentLang());
+    }
+
+    function showNext() {
+      if (!EDITORIAL_STORY_ITEMS.length) return;
+      currentStoryLightboxIndex = (currentStoryLightboxIndex + 1) % EDITORIAL_STORY_ITEMS.length;
+      storyLightboxZoomed = false;
+      renderStoryLightbox(currentLang());
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeStoryLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', showPrev);
+    if (nextBtn) nextBtn.addEventListener('click', showNext);
+    if (zoomBtn) {
+      zoomBtn.addEventListener('click', function () {
+        setStoryZoomState(!storyLightboxZoomed);
+      });
+    }
+    if (imgEl) {
+      imgEl.addEventListener('click', function () {
+        setStoryZoomState(!storyLightboxZoomed);
+      });
+    }
+    if (lightbox) {
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeStoryLightbox();
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!lightbox || !lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeStoryLightbox();
+      else if (e.key === 'ArrowLeft') showPrev();
+      else if (e.key === 'ArrowRight') showNext();
+    });
   }
 
   // ---------------------------------------------------------

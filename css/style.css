@@ -3855,6 +3855,7 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
   body.printing-sop #melts-lightbox,
   body.printing-sop #desserts-lightbox,
   body.printing-sop #pantry-lightbox,
+  body.printing-sop #story-lightbox,
   body.printing-sop .recipes-header-bar,
   body.printing-sop #sop-pin-panel,
   body.printing-sop #recipe-selector-tabs,
@@ -5690,4 +5691,457 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
     transform: scale(1) !important;
   }
 }
+
+/* ---------------------------------------------------------
+   MOROK / মোড়ক Editorial Lifestyle Placements (Home Page)
+   --------------------------------------------------------- */
+.editorial-section,
+.human-hands-section,
+.moments-section,
+.community-banner-section {
+  background: var(--clay-bg);
+}
+
+.editorial-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-bottom: 24px;
+}
+
+.editorial-head h2 {
+  font-size: clamp(26px, 3.3vw, 38px);
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.editorial-sub {
+  max-width: 400px;
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-dim);
+}
+
+.lifestyle-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lifestyle-tag-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(30, 26, 24, 0.84);
+  border: 1px solid rgba(198, 170, 136, 0.72);
+  color: #F4F0E8;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lifestyle-title-alt {
+  margin: 3px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Placement 1: "Dhaka Moves. Flavor Follows." 2-Column Split */
+.dhaka-moves-section {
+  padding: 46px 0 38px;
+  border-bottom: 1px dashed rgba(198, 170, 136, 0.65);
+}
+
+.dhaka-moves-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 768px) {
+  .dhaka-moves-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+.lifestyle-split-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--brand-kraft);
+  border-radius: var(--r-md);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-sm);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.lifestyle-split-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--clay-shadow-md);
+  border-color: var(--accent);
+}
+
+.lifestyle-media-trigger {
+  appearance: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--clay-surface);
+  border-radius: 0;
+}
+
+.lifestyle-split-card:hover .lifestyle-img,
+.human-hands-band:hover .human-hands-media .lifestyle-img,
+.moment-card:hover .lifestyle-img,
+.community-banner-card:hover .community-banner-media .lifestyle-img,
+.delivery-handover-trigger:hover .lifestyle-img {
+  transform: scale(1.02);
+}
+
+.lifestyle-split-card:hover .melt-zoom-hint,
+.human-hands-band:hover .melt-zoom-hint,
+.moment-card:hover .melt-zoom-hint,
+.community-banner-card:hover .melt-zoom-hint,
+.delivery-handover-trigger:hover .melt-zoom-hint {
+  opacity: 1;
+  color: var(--accent);
+  transform: scale(1.06);
+}
+
+.lifestyle-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lifestyle-card-body h3 {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.lifestyle-note {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+/* Placement 2: "Packed With Human Hands" Horizontal Trust Strip */
+.human-hands-section {
+  padding: 20px 0 42px;
+}
+
+.human-hands-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--brand-kraft);
+  border-radius: var(--r-lg);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-md);
+  overflow: hidden;
+}
+
+@media (min-width: 860px) {
+  .human-hands-band {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+  }
+}
+
+.human-hands-media {
+  appearance: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--clay-surface);
+  border-radius: 0;
+}
+
+@media (min-width: 860px) {
+  .human-hands-media {
+    aspect-ratio: auto;
+    min-height: 310px;
+  }
+}
+
+.human-hands-copy {
+  padding: 26px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (min-width: 860px) {
+  .human-hands-copy {
+    padding: 34px 36px;
+  }
+}
+
+.human-hands-copy h2 {
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.18;
+  margin: 4px 0 0;
+}
+
+.human-hands-alt {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.human-hands-desc {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.human-hands-pills {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.human-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(15, 90, 66, 0.28);
+  background: rgba(15, 90, 66, 0.08);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* Placement 3: "Moments in Dhaka" 3-Column Story Strip */
+.moments-section {
+  padding: 52px 0 38px;
+  border-top: 1px dashed rgba(198, 170, 136, 0.7);
+}
+
+.moments-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .moments-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .moments-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+}
+
+.moment-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--brand-kraft);
+  border-radius: var(--r-md);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-sm);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+}
+
+.moment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--clay-shadow-md);
+  border-color: var(--accent);
+}
+
+.moment-media-trigger {
+  appearance: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--clay-surface);
+  border-radius: 0;
+}
+
+.moment-card-body {
+  padding: 15px 18px 18px;
+}
+
+.moment-card-body h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.moments-footnote {
+  margin: 18px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  text-align: center;
+}
+
+/* Placement 4: Wide Community Banner leading into Desserts */
+.community-banner-section {
+  padding: 18px 0 54px;
+}
+
+.community-banner-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--brand-kraft);
+  border-radius: var(--r-lg);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-md);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .community-banner-card {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: stretch;
+  }
+}
+
+.community-banner-media {
+  appearance: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--clay-surface);
+  border-radius: 0;
+}
+
+@media (min-width: 900px) {
+  .community-banner-media {
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+}
+
+.community-banner-copy {
+  padding: 26px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+  border-top: 1px dashed rgba(198, 170, 136, 0.7);
+}
+
+@media (min-width: 900px) {
+  .community-banner-copy {
+    padding: 36px 38px;
+    border-top: none;
+    border-left: 1px dashed rgba(198, 170, 136, 0.7);
+  }
+}
+
+.community-banner-copy h2 {
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.community-banner-alt {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.community-banner-desc {
+  margin: 4px 0 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.community-banner-cta {
+  text-decoration: none;
+}
+
+/* Mirpur Delivery Handover Photo Frame */
+.delivery-handover-frame {
+  margin-top: 22px;
+  border: 1px solid var(--brand-kraft);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  box-shadow: var(--clay-shadow-sm);
+  background: var(--clay-fill);
+}
+
+.delivery-handover-trigger {
+  appearance: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: var(--clay-surface);
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lifestyle-img,
+  .lifestyle-split-card,
+  .moment-card {
+    transition: none !important;
+  }
+}
+
 
