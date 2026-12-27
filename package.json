@@ -7,7 +7,7 @@
     "dev": "node server.js",
     "start": "node server.js",
     "build": "vite build",
-    "lint": "tsc --noEmit && node -c server.js js/kitchenData.js js/recipes.js js/desserts.js js/script.js"
+    "lint": "tsc --noEmit && node -c server.js js/kitchenData.js js/recipes.js js/desserts.js js/pantry.js js/script.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
