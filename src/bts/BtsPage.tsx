@@ -7,6 +7,7 @@ import { StudioTourSection, type StudioZone } from './components/StudioTourSecti
 import { OrderToBoxTimeline, type TimelineStep } from './components/OrderToBoxTimeline';
 import { PackagingGallerySection, type GalleryPhoto } from './components/PackagingGallerySection';
 import { RollCraftSection, type RollCraftCard } from './components/RollCraftSection';
+import { PastaNoodlesLabSection } from './components/PastaNoodlesLabSection';
 
 /**
  * =========================================================================
@@ -302,9 +303,10 @@ export const BtsPage: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [galleryLightboxOpen, setGalleryLightboxOpen] = useState(false);
   const [rollLightboxOpen, setRollLightboxOpen] = useState(false);
+  const [pastaLabLightboxOpen, setPastaLabLightboxOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  const anyLightboxOpen = galleryLightboxOpen || rollLightboxOpen;
+  const anyLightboxOpen = galleryLightboxOpen || rollLightboxOpen || pastaLabLightboxOpen;
 
   return (
     <div className="min-h-screen bg-[#F4F0E8] text-[#1E1A18] flex flex-col">
@@ -327,30 +329,36 @@ export const BtsPage: React.FC = () => {
           {/* Zone 2: Primary Nav Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-7 font-condensed text-sm font-semibold tracking-[0.14em] uppercase"
+            className="hidden md:flex items-center gap-6 font-condensed text-sm font-semibold tracking-[0.14em] uppercase"
           >
             <a
               href="/"
-              className="text-[#1E1A18]/75 hover:text-[#B54A30] transition-colors whitespace-nowrap shrink-0"
+              className="text-[#1E1A18]/75 hover:text-[#0F5A42] transition-colors whitespace-nowrap shrink-0"
             >
               Menu
             </a>
             <a
+              href="#pasta-noodles-lab"
+              className="text-[#1E1A18]/75 hover:text-[#0F5A42] transition-colors whitespace-nowrap shrink-0"
+            >
+              Pasta Lab
+            </a>
+            <a
               href="/#regional-drops"
-              className="text-[#1E1A18]/75 hover:text-[#B54A30] transition-colors whitespace-nowrap shrink-0"
+              className="text-[#1E1A18]/75 hover:text-[#0F5A42] transition-colors whitespace-nowrap shrink-0"
             >
               Regional Drops
             </a>
             <a
               href="/#doi-400g"
-              className="text-[#1E1A18]/75 hover:text-[#B54A30] transition-colors whitespace-nowrap shrink-0"
+              className="text-[#1E1A18]/75 hover:text-[#0F5A42] transition-colors whitespace-nowrap shrink-0"
             >
               Doi 400g
             </a>
             <a
               href="/bts"
               aria-current="page"
-              className="text-[#B54A30] border-b-2 border-[#B54A30] pb-0.5 whitespace-nowrap shrink-0"
+              className="text-[#0F5A42] border-b-2 border-[#0F5A42] pb-0.5 whitespace-nowrap shrink-0"
             >
               BTS
             </a>
@@ -389,6 +397,13 @@ export const BtsPage: React.FC = () => {
               Menu / Home
             </a>
             <a
+              href="#pasta-noodles-lab"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2 font-condensed text-base font-semibold tracking-[0.14em] uppercase text-[#0F5A42] border-b border-[#C6AA88]/50"
+            >
+              Pasta &amp; Noodles Lab
+            </a>
+            <a
               href="/#regional-drops"
               onClick={() => setMobileMenuOpen(false)}
               className="py-2 font-condensed text-base font-semibold tracking-[0.14em] uppercase text-[#1E1A18] border-b border-[#C6AA88]/50"
@@ -424,6 +439,9 @@ export const BtsPage: React.FC = () => {
 
         {/* 2. Interactive Studio Tour (with Zone 02 Dual-Angle & Zone 04-05 Brand Press) */}
         <StudioTourSection zones={STUDIO_ZONES} />
+
+        {/* 2B. Pasta & Noodles Lab — Packaging & Branding System */}
+        <PastaNoodlesLabSection onLightboxChange={setPastaLabLightboxOpen} />
 
         {/* 3. From Order to Box (5-Step Horizontal Animated Timeline) */}
         <OrderToBoxTimeline steps={TIMELINE_STEPS} />

@@ -305,6 +305,15 @@
       yearEl.textContent = new Date().getFullYear();
     }
 
+    try {
+      var urlCategory = new URLSearchParams(window.location.search).get('category');
+      if (urlCategory && MENU_CATEGORIES.some(function (cat) { return cat.id === urlCategory; })) {
+        activeMenuCategory = urlCategory;
+      }
+    } catch (e) {
+      /* ignore URL parsing issues */
+    }
+
     initHeroCarousel();
     initMenuAndCart();
     initDoiShowcaseControls();
