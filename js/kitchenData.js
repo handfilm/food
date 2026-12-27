@@ -79,9 +79,9 @@ window.KITCHEN_DATA = {
       tagBn: 'মিশন ০১ · মিলস',
       titleEn: 'Lunch & Dinner Comfort',
       titleBn: 'দুপুর ও রাতের কমফোর্ট মিল',
-      descEn: 'Goaland-style Khichuri, Bhorta & House Achar packed hot.',
-      descBn: 'গোয়ালন্দ স্টাইলের খিচুড়ি, ভর্তা ও নিজস্ব আমের আচার।',
-      image: 'src/assets/images/hero_khichuri_1798227983252.jpg'
+      descEn: 'Fluffy Jhorjhore Bhuna Khichuri, Bhorta & House Achar packed fresh.',
+      descBn: 'ঝরঝরে ভুনা খিচুড়ি, ভর্তা ও নিজস্ব আমের আচার—আলাদা প্যাকিংয়ে।',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_6_611fee8a.jpeg'
     },
     {
       id: 'mission-rolls',
@@ -92,7 +92,7 @@ window.KITCHEN_DATA = {
       titleBn: 'অন-দ্য-গো ঢাকা রোল',
       descEn: 'Mess-free Keema Rolls built for Mirpur commutes.',
       descBn: 'এক হাতে ঝামেলামুক্ত খাওয়ার জন্য নিখুঁত কিমা রোল।',
-      image: 'src/assets/images/hero_keema_roll_1798227983680.jpg'
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_3_1ab04291.jpeg'
     },
     {
       id: 'mission-pasta',
@@ -677,12 +677,12 @@ window.KITCHEN_DATA = {
       remaining: 6,
       portionEn: '350g',
       portionBn: '৩৫০ গ্রাম',
-      nameEn: 'Heritage Comfort Khichuri',
-      nameBn: 'হেরিটেজ কমফোর্ট খিচুড়ি',
-      descEn: 'Desi rice & cholar dal with Egg Bhuna, seasonal bhorta, and house mango achar.',
-      descBn: 'দেশি চাল ও ছোলার ডালের খিচুড়ি, সাথে ডিম ভুনা, ভর্তা ও নিজস্ব আমের আচার।',
-      image: 'src/assets/images/hero_khichuri_1798227983252.jpg',
-      alt: 'Heritage Comfort Khichuri served with egg bhuna, bhorta and achar',
+      nameEn: 'Egg Bhuna Jhorjhore Khichuri',
+      nameBn: 'ডিম ভুনা ঝরঝরে খিচুড়ি',
+      descEn: 'Fluffy separate-grain Jhorjhore Bhuna Khichuri with roasted cholar dal, whole spices & beresta, served with spiced Egg Bhuna separated on the side.',
+      descBn: 'ঝরঝরে ভুনা খিচুড়ি—আস্ত গোটা মসলা, ছোলার ডাল ও বেরেস্তাসহ রান্না, পাশে আলাদা করে পরিবেশন করা মশলাদার ডিম ভুনা।',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_5_dbc8e192.jpeg',
+      alt: 'Fluffy separate-grain Jhorjhore Bhuna Khichuri served with halved Egg Bhuna separated on the side',
       preOrderOnly: false
     },
     {
@@ -693,12 +693,12 @@ window.KITCHEN_DATA = {
       remaining: 5,
       portionEn: '420g',
       portionBn: '৪২০ গ্রাম',
-      nameEn: 'Chicken Kosha Heritage Khichuri',
-      nameBn: 'চিকেন কষা হেরিটেজ খিচুড়ি',
-      descEn: 'Slow-cooked Goaland-style khichuri paired with 2 pcs Chicken Kosha and achar.',
-      descBn: 'গোয়ালন্দ স্টাইলের ঝরঝরে খিচুড়ি, সাথে ২ পিস কষা চিকেন ও সিগনেচার আচার।',
-      image: 'src/assets/images/hero_khichuri_1798227983252.jpg',
-      alt: 'Chicken Kosha Heritage Khichuri 420g bowl',
+      nameEn: 'Chicken Kosha Jhorjhore Khichuri',
+      nameBn: 'চিকেন কষা ঝরঝরে খিচুড়ি',
+      descEn: 'Fluffy separate-grain Jhorjhore Bhuna Khichuri infused with whole aromatics, served with 2 pcs slow-braised Chicken Kosha separated on the side.',
+      descBn: 'সুগন্ধি ঝরঝরে ভুনা খিচুড়ি, সাথে আলাদা করে পরিবেশন করা ২ পিস ধীমে আঁচে রান্না চিকেন কষা।',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_6_611fee8a.jpeg',
+      alt: 'Fluffy separate-grain Jhorjhore Bhuna Khichuri served with Chicken Kosha separated on the side',
       preOrderOnly: false
     },
     {
@@ -709,12 +709,28 @@ window.KITCHEN_DATA = {
       remaining: 4,
       portionEn: '420g',
       portionBn: '৪২০ গ্রাম',
-      nameEn: 'Beef Bhuna Heritage Khichuri',
-      nameBn: 'বিফ ভুনা হেরিটেজ খিচুড়ি',
-      descEn: '100g+ slow-braised beef bhuna over aromatic ghee-kissed khichuri with house achar.',
-      descBn: '১০০ গ্রাম+ নরম গরুর মাংস ভুনা, ঘি-সুবাসিত দেশি খিচুড়ি ও নিজস্ব আচারসহ।',
-      image: 'src/assets/images/khichuri_beef_bhuna_1798228654497.jpg',
-      alt: 'Beef Bhuna Heritage Khichuri in dark ceramic bowl',
+      nameEn: 'Beef Bhuna Jhorjhore Khichuri',
+      nameBn: 'বিফ ভুনা ঝরঝরে খিচুড়ি',
+      descEn: 'Fluffy separate-grain ghee-kissed Jhorjhore Bhuna Khichuri served with 100g+ slow-braised Beef Bhuna separated on the side.',
+      descBn: 'ঘি-সুবাসিত ঝরঝরে ভুনা খিচুড়ি, সাথে আলাদা করে পরিবেশন করা ১০০ গ্রাম+ নরম গরুর মাংস ভুনা।',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_7_6eddf90d.jpeg',
+      alt: 'Fluffy separate-grain Jhorjhore Bhuna Khichuri served with Beef Bhuna cubes separated on the side',
+      preOrderOnly: false
+    },
+    {
+      code: 'HH-K04',
+      category: 'main-course',
+      price: 320,
+      batchCap: 10,
+      remaining: 4,
+      portionEn: '420g',
+      portionBn: '৪২০ গ্রাম',
+      nameEn: 'Fish Bhuna Jhorjhore Khichuri',
+      nameBn: 'মাছ ভুনা ঝরঝরে খিচুড়ি',
+      descEn: 'Fluffy separate-grain Jhorjhore Bhuna Khichuri served with golden crisp-fried river fish steak & caramelized onion bhuna separated on the side.',
+      descBn: 'ঝরঝরে ভুনা খিচুড়ি, সাথে আলাদা করে পরিবেশন করা সোনালি মচমচে ভাজা মাছ ভুনা ও বেরেস্তা।',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_4_89445118.jpeg',
+      alt: 'Fluffy separate-grain Jhorjhore Bhuna Khichuri served with golden fried Fish Bhuna steak separated on the side',
       preOrderOnly: false
     },
 
@@ -731,8 +747,8 @@ window.KITCHEN_DATA = {
       nameBn: 'এগ-চিকেন কিমা ঢাকা রোল',
       descEn: 'Spiced chicken keema, flaky egg paratha, onion-chilli crunch & tamarind–mustard chutney.',
       descBn: 'মশলাদার চিকেন কিমা, ডিম পরোটা, পেঁয়াজ-মরিচের ক্রাঞ্চ ও তেঁতুল-সরিষার চাটনি।',
-      image: 'src/assets/images/hero_keema_roll_1798227983680.jpg',
-      alt: 'Egg-Chicken Keema Dhaka Roll wrapped neatly in kraft sleeve',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_3_1ab04291.jpeg',
+      alt: 'MOROK Egg + Keema + Roll HH-R01 wrapped in branded parchment beside kraft box and green chutney',
       preOrderOnly: false
     },
     {
@@ -747,8 +763,8 @@ window.KITCHEN_DATA = {
       nameBn: 'বিফ কিমা + চিজ ঢাকা রোল',
       descEn: 'Rich spiced beef keema & melted cheese wrapped tight with optional garlic chapri shell.',
       descBn: 'মশলাদার বিফ কিমা ও মেল্টেড চিজ—অপশনাল গার্লিক চাপড়ি শেলসহ।',
-      image: 'src/assets/images/roll_beef_cheese_1798228654804.jpg',
-      alt: 'Beef Keema and melted Cheese Dhaka Roll with garlic chapri option',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_2_c199aba6.jpeg',
+      alt: 'MOROK Beef Keema + Cheese Roll HH-R02 in ghee-fried laccha porata beside custom stamped box and chutney cup',
       preOrderOnly: false
     },
     {
@@ -763,8 +779,8 @@ window.KITCHEN_DATA = {
       nameBn: 'টুইন ঢাকা রোল কম্বো',
       descEn: 'Two full Dhaka Rolls packed mess-free with extra house achar & chutney dip.',
       descBn: '২টি পূর্ণ ঢাকা রোল সাথে বাড়তি সিগনেচার আচার ও চাটনি ডিপ।',
-      image: 'src/assets/images/roll_beef_cheese_1798228654804.jpg',
-      alt: 'Twin Dhaka Roll Combo with extra achar dip',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_1_89bcc98f.jpeg',
+      alt: 'MOROK Twin Dhaka Roll Combo HH-R03 with twin sealed wraps inside branded kraft box and dual chutney cups',
       preOrderOnly: false
     },
 
@@ -847,8 +863,8 @@ window.KITCHEN_DATA = {
       nameBn: 'হাউস আচার ও চাটনি ডিপ ডুও',
       descEn: 'Pair of tangy mango-mustard achar & tamarind-date chutney cups to upgrade any roll or rice.',
       descBn: 'রোল বা খিচুড়ির স্বাদ বাড়াতে টক-ঝাল আমের আচার ও তেঁতুল-খেজুরের চাটনি কাপ।',
-      image: 'src/assets/images/bhorta_achar_trio_1798229652871.jpg',
-      alt: 'House Achar and Chutney Dip Duo',
+      image: '/assets/aistudio/1798243744115_2ca0fd81.jpg',
+      alt: 'House Achar and Chutney Dip Duo in sealed portion cups',
       preOrderOnly: false
     },
     {
@@ -863,8 +879,8 @@ window.KITCHEN_DATA = {
       nameBn: 'সিগনেচার হেরিটেজ আচার জার',
       descEn: 'Sun-cured green mango & Panch Phoron slow-infused in cold-pressed mustard oil. Shelf-stable.',
       descBn: 'রোদে শুকানো আম, পাঁচফোড়ন ও খাঁটি সরিষার তেলে তৈরি দীর্ঘদিন সংরক্ষণযোগ্য আচার জার।',
-      image: 'src/assets/images/bhorta_achar_trio_1798229652871.jpg',
-      alt: 'Signature Heritage Achar 250g shelf-stable glass jar',
+      image: '/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_65ad1e17.jpeg',
+      alt: 'MOROK Heritage Achar 250g glass jar HH-A02 with sun-dried mango pieces',
       preOrderOnly: false
     },
 

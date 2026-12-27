@@ -3853,6 +3853,7 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
   body.printing-sop #cart-backdrop,
   body.printing-sop #gallery-lightbox,
   body.printing-sop #melts-lightbox,
+  body.printing-sop #desserts-lightbox,
   body.printing-sop .recipes-header-bar,
   body.printing-sop #sop-pin-panel,
   body.printing-sop #recipe-selector-tabs,
@@ -4009,6 +4010,12 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
 .melt-card:hover .melt-img-trigger img,
 .melt-pkg-card:hover .melt-pkg-media img {
   transform: scale(1.04);
+}
+
+.melt-img-trigger .melt-stock-pill {
+  top: 12px;
+  left: 12px;
+  right: auto;
 }
 
 .melt-zoom-hint {
@@ -4211,32 +4218,93 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
   position: relative;
   background: #1E1A18;
   display: flex;
-  align-items: center;
-  justify-content: center;
   min-height: 260px;
-  overflow: auto;
+  max-height: 60vh;
+  overflow: hidden;
 }
 
-.melts-lightbox-media img {
+@media (min-width: 840px) {
+  .melts-lightbox-media {
+    max-height: 85vh;
+  }
+}
+
+.melts-lightbox-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.melts-lightbox-viewport img {
+  position: relative;
+  z-index: 2;
   max-width: 100%;
   max-height: 60vh;
   width: 100%;
   height: auto;
   object-fit: contain;
   cursor: zoom-in;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
 }
 
 @media (min-width: 840px) {
-  .melts-lightbox-media img {
+  .melts-lightbox-viewport img {
     max-height: 85vh;
   }
 }
 
-.melts-lightbox-media.is-zoomed img {
-  transform: scale(1.45);
-  transform-origin: center center;
+.melts-lightbox-media.is-zoomed .melts-lightbox-viewport {
+  display: block;
+}
+
+.melts-lightbox-media.is-zoomed .melts-lightbox-viewport img {
+  width: 155%;
+  max-width: none;
+  max-height: none;
+  height: auto;
   cursor: zoom-out;
+}
+
+.melts-lightbox-viewport .ph-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #F4F0E8;
+}
+
+.melts-lightbox-viewport .ph-fallback .dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  background: linear-gradient(150deg, var(--accent-bright) 0%, var(--accent) 70%);
+}
+
+.melts-lightbox-viewport .ph-fallback .ph-label1 {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--brand-kraft);
+  display: block;
+}
+
+.melts-lightbox-viewport .ph-fallback .ph-label2 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #F4F0E8;
+  display: block;
+  margin-top: 8px;
 }
 
 .melts-lightbox-zoom-btn {
@@ -4343,5 +4411,535 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
   .melts-lightbox-dialog,
   .melts-lightbox-media img {
     transition: none !important;
+  }
+}
+
+/* ---------------------------------------------------------
+   MOROK / মোড়ক Dessert Section (#desserts)
+   PART 1: Panoramic 4-Slide Ken-Burns Hero Slider
+   PART 2: Filterable 12-Item 2-Base Dessert Grid & Lightbox
+   --------------------------------------------------------- */
+.desserts-section {
+  padding: 56px 0 64px;
+  background: var(--clay-bg);
+  border-top: 1px dashed rgba(198, 170, 136, 0.55);
+}
+
+.desserts-head-copy {
+  max-width: 820px;
+}
+
+.desserts-head-copy h2 {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+}
+
+/* PART 1: Panoramic Hero Slider */
+.dessert-hero-slider {
+  margin-top: 28px;
+  position: relative;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--brand-kraft);
+  background: var(--ink);
+  box-shadow: var(--clay-shadow-lg);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.dessert-hero-slider:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.dessert-hero-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+@media (min-width: 640px) {
+  .dessert-hero-viewport {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dessert-hero-viewport {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+.dessert-slider-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.dessert-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 700ms ease-in-out;
+  will-change: opacity;
+}
+
+.dessert-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.dessert-slide-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes dessertKenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.07);
+  }
+}
+
+.dessert-slide.is-active .dessert-slide-img {
+  animation: dessertKenBurns 6s ease-out forwards;
+}
+
+.dessert-hero-slider.is-paused .dessert-slide.is-active .dessert-slide-img {
+  animation-play-state: paused;
+}
+
+.dessert-slide-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, #2D2622 0%, #1E1A18 75%);
+  color: var(--clay-bg);
+}
+
+.dessert-slide-fallback-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-kraft);
+}
+
+.dessert-slide-fallback-alt {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--clay-bg);
+  max-width: 480px;
+}
+
+/* Minimal Prev / Next Chevrons */
+.dessert-slider-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 240, 232, 0.34);
+  background: rgba(30, 26, 24, 0.56);
+  color: #F4F0E8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dessert-slider-nav.is-prev {
+  left: 14px;
+}
+
+.dessert-slider-nav.is-next {
+  right: 14px;
+}
+
+@media (min-width: 768px) {
+  .dessert-slider-nav.is-prev {
+    left: 20px;
+  }
+  .dessert-slider-nav.is-next {
+    right: 20px;
+  }
+}
+
+.dessert-slider-nav:hover {
+  background: var(--accent);
+  border-color: var(--brand-kraft);
+  color: #F4F0E8;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.dessert-slider-nav:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.dessert-slider-nav:focus-visible {
+  outline: 2px solid #F4F0E8;
+  outline-offset: 2px;
+}
+
+/* Minimal Bottom Controls Strip + Subtle Bottom-Right CTA */
+.dessert-slider-overlay-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  z-index: 5;
+  padding: 28px 16px 12px;
+  background: linear-gradient(to top, rgba(30, 26, 24, 0.72) 0%, rgba(30, 26, 24, 0.28) 58%, transparent 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .dessert-slider-overlay-bar {
+    padding: 32px 20px 14px;
+  }
+}
+
+.dessert-slider-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.dessert-slider-counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: var(--r-pill);
+  background: rgba(30, 26, 24, 0.65);
+  border: 1px solid rgba(198, 170, 136, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #F4F0E8;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.dessert-slider-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
+  background: rgba(30, 26, 24, 0.62);
+  border: 1px solid rgba(198, 170, 136, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.dessert-slider-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: var(--r-pill);
+  background: rgba(244, 240, 232, 0.42);
+  cursor: pointer;
+  position: relative;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease;
+}
+
+.dessert-slider-dot::after {
+  content: '';
+  position: absolute;
+  inset: -10px -4px;
+}
+
+.dessert-slider-dot:hover {
+  background: var(--brand-kraft);
+}
+
+.dessert-slider-dot.is-active {
+  width: 24px;
+  background: var(--brand-red);
+}
+
+.dessert-explore-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  min-height: 36px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(198, 170, 136, 0.65);
+  background: rgba(15, 90, 66, 0.92);
+  color: #F4F0E8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 16px rgba(15, 90, 66, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.dessert-explore-pill:hover {
+  background: var(--accent-bright);
+  border-color: #F4F0E8;
+  transform: translateY(-2px);
+}
+
+.dessert-explore-pill:active {
+  transform: translateY(0);
+}
+
+/* Thin Bottom Animated Progress Bar */
+.dessert-slider-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 6;
+  background: rgba(244, 240, 232, 0.2);
+  overflow: hidden;
+}
+
+.dessert-slider-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-bright) 55%, var(--brand-red) 100%);
+}
+
+@keyframes dessertProgressFill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.dessert-slider-progress-fill.is-animating {
+  animation: dessertProgressFill 5500ms linear forwards;
+}
+
+.dessert-hero-slider.is-paused .dessert-slider-progress-fill.is-animating {
+  animation-play-state: paused;
+}
+
+/* PART 2: Filter Tabs & 12-Item Dessert Grid */
+.desserts-filter-bar {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.desserts-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.desserts-grid-status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.desserts-grid {
+  margin-top: 24px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .desserts-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desserts-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+}
+
+.dessert-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--brand-kraft);
+  border-radius: var(--r-md);
+  background: var(--clay-fill);
+  box-shadow: var(--clay-shadow-sm);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dessert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--clay-shadow-md);
+  border-color: var(--accent);
+}
+
+.dessert-img-trigger {
+  appearance: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+  background: var(--clay-surface);
+  border-radius: 0;
+}
+
+.dessert-img-trigger img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dessert-card:hover .dessert-img-trigger img {
+  transform: scale(1.045);
+}
+
+.dessert-img-trigger .melt-stock-pill {
+  top: 10px;
+  left: 10px;
+  right: auto;
+}
+
+.dessert-img-trigger .melt-zoom-hint {
+  top: 10px;
+  right: 10px;
+}
+
+.dessert-card .card-body {
+  padding: 16px 17px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
+.dessert-card-meta-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.dessert-flavor-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(198, 170, 136, 0.85);
+  background: rgba(198, 170, 136, 0.22);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.dessert-card .menu-title-block h3 {
+  font-size: 17.5px;
+  line-height: 1.25;
+}
+
+.dessert-card .menu-title-secondary {
+  font-size: 13px;
+}
+
+.dessert-desc-oneline {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dessert-card .menu-price {
+  font-variant-numeric: tabular-nums;
+}
+
+#desserts-lightbox-add-wrap {
+  display: flex;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dessert-slide,
+  .dessert-slide-img,
+  .dessert-slider-dot,
+  .dessert-slider-progress-fill,
+  .dessert-card,
+  .dessert-img-trigger img {
+    transition: none !important;
+    animation: none !important;
+  }
+  .dessert-slide.is-active .dessert-slide-img {
+    transform: scale(1) !important;
   }
 }

@@ -109,11 +109,12 @@
         },
         {
           "@type": "MenuSection",
-          "name": "Main Course — Heritage Khichuri",
+          "name": "Main Course — Jhorjhore Bhuna Khichuri",
           "hasMenuItem": [
-            { "@type": "MenuItem", "name": "Heritage Comfort Khichuri (350g)", "offers": { "@type": "Offer", "price": "240", "priceCurrency": "BDT" } },
-            { "@type": "MenuItem", "name": "Chicken Kosha Heritage Khichuri (420g)", "offers": { "@type": "Offer", "price": "290", "priceCurrency": "BDT" } },
-            { "@type": "MenuItem", "name": "Beef Bhuna Heritage Khichuri (420g)", "offers": { "@type": "Offer", "price": "350", "priceCurrency": "BDT" } }
+            { "@type": "MenuItem", "name": "Egg Bhuna Jhorjhore Khichuri (350g)", "offers": { "@type": "Offer", "price": "240", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Chicken Kosha Jhorjhore Khichuri (420g)", "offers": { "@type": "Offer", "price": "290", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Beef Bhuna Jhorjhore Khichuri (420g)", "offers": { "@type": "Offer", "price": "350", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Fish Bhuna Jhorjhore Khichuri (420g)", "offers": { "@type": "Offer", "price": "320", "priceCurrency": "BDT" } }
           ]
         },
         {
@@ -239,6 +240,7 @@
       <a href="#menu" data-en="Menu" data-bn="মেনু">Menu</a>
       <a href="#regional-drops" data-en="Regional Drops" data-bn="রিজিওনাল ড্রপস">Regional Drops</a>
       <a href="#doi-400g" data-en="Doi 400g" data-bn="দই ৪০০ গ্রাম">Doi 400g</a>
+      <a href="#desserts" data-en="Desserts" data-bn="ডেজার্ট">Desserts</a>
       <a href="#recipes" data-en="Recipes" data-bn="রেসিপি">Recipes</a>
       <a href="#food-of-bengal" class="nav-stories" data-en="Story" data-bn="গল্প">Story</a>
       <a href="#delivery" data-en="Delivery" data-bn="ডেলিভারি">Delivery</a>
@@ -406,6 +408,67 @@
         </div>
         <div id="melts-packaging-grid" class="melts-packaging-grid" aria-label="Butter-Toasted Melts Packaging Showcase"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- MOROK / মোড়ক DESSERT SHOWCASE (2-BASE SYSTEM: 8 CHEESECAKE SLICES + 4 SHOR-CREAM DOI BOWLS) -->
+  <section id="desserts" class="desserts-section">
+    <div class="wrap">
+      <div class="desserts-head">
+        <div class="desserts-head-copy">
+          <div class="melts-concept-row desserts-concept-row">
+            <span class="melts-concept-tag"
+                  data-en="Concept &amp; Packaging Preview — Real batch photos replace concepts at launch."
+                  data-bn="কনসেপ্ট ও প্যাকেজিং প্রিভিউ — লঞ্চের সময় আসল ব্যাচের ছবি যুক্ত হবে।">Concept &amp; Packaging Preview — Real batch photos replace concepts at launch.</span>
+          </div>
+          <p class="eyebrow" data-en="MOROK / মোড়ক · স্বাদে জড়ানো জীবন" data-bn="মোড়ক / MOROK · স্বাদে জড়ানো জীবন">MOROK / মোড়ক · স্বাদে জড়ানো জীবন</p>
+          <h2 class="balance">
+            <span data-en="MOROK Dessert Library" data-bn="মোড়ক ডেজার্ট লাইব্রেরি">MOROK Dessert Library</span>
+            <span class="melts-title-sub" data-en="৮টি চিজকেক স্লাইস · ৪টি সর-ক্রিম দই" data-bn="8 Cheesecake Slices · 4 Shor-Cream Doi">৮টি চিজকেক স্লাইস · ৪টি সর-ক্রিম দই</span>
+          </h2>
+          <p class="desc"
+             data-en="Built on two disciplined house bases — slow-baked cream cheese slices finished with eight mirror glazes in clear hinged wedge boxes, and rich shor-malai doi bowls in clear snap-lid cups."
+             data-bn="দুটি নিখুঁত হাউস বেসের ওপর তৈরি — ৮টি মিরর গ্লেজের চিজকেক স্লাইস (ক্লিয়ার হিঞ্জড ওয়েজ বক্সে) এবং ৪টি ঘন সর-মালাই দই বোল (ক্লিয়ার স্ন্যাপ-লিড বোলে)।">Built on two disciplined house bases — slow-baked cream cheese slices finished with eight mirror glazes in clear hinged wedge boxes, and rich shor-malai doi bowls in clear snap-lid cups.</p>
+        </div>
+      </div>
+
+      <!-- PART 1: ANIMATED 4-SLIDE PANORAMIC HERO SLIDER -->
+      <div id="dessert-hero-slider" class="dessert-hero-slider" role="region" aria-roledescription="carousel" aria-label="MOROK Dessert Showcase Slider" tabindex="0">
+        <div class="dessert-hero-viewport">
+          <div id="dessert-slider-stage" class="dessert-slider-stage"></div>
+
+          <!-- Minimal Prev / Next Chevrons -->
+          <button id="dessert-slider-prev" class="dessert-slider-nav is-prev" type="button" aria-label="Previous dessert slide" data-aria-en="Previous dessert slide" data-aria-bn="পূর্ববর্তী ডেজার্ট স্লাইড">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="dessert-slider-next" class="dessert-slider-nav is-next" type="button" aria-label="Next dessert slide" data-aria-en="Next dessert slide" data-aria-bn="পরবর্তী ডেজার্ট স্লাইড">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <!-- Minimal Bottom Bar & Subtle Explore CTA -->
+          <div class="dessert-slider-overlay-bar">
+            <div class="dessert-slider-hud">
+              <span id="dessert-slider-counter" class="dessert-slider-counter" aria-live="polite">01 / 04</span>
+              <div id="dessert-slider-dots" class="dessert-slider-dots" role="tablist" aria-label="Select dessert showcase slide"></div>
+            </div>
+
+            <button id="dessert-explore-btn" class="dessert-explore-pill" type="button" data-en="Explore Desserts ↓" data-bn="ডেজার্ট দেখুন ↓">Explore Desserts ↓</button>
+          </div>
+
+          <!-- Bottom Thin Animated Progress Track -->
+          <div class="dessert-slider-progress-track" aria-hidden="true">
+            <div id="dessert-slider-progress" class="dessert-slider-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PART 2: FILTERABLE 2-BASE DESSERT GRID -->
+      <div id="desserts-menu-bar" class="desserts-filter-bar">
+        <div id="desserts-filter-tabs" class="desserts-filters" role="tablist" aria-label="Filter desserts by base"></div>
+        <p id="desserts-grid-status" class="desserts-grid-status" aria-live="polite"></p>
+      </div>
+
+      <div id="desserts-grid" class="desserts-grid" aria-label="MOROK Dessert Menu Grid"></div>
     </div>
   </section>
 
@@ -616,27 +679,27 @@
           </div>
         </article>
 
-        <!-- HH-B01: Signature Bhorta Trio & Achar (Current) -->
+        <!-- HH-B01: Signature Bhorta Trio Box (Current) -->
         <article class="gallery-card"
                  data-category="current"
                  data-img="src/assets/images/bhorta_achar_trio_1798229652871.jpg"
-                 data-badge-en="HH-B01 &amp; HH-A02 · Bhorta &amp; Achar" data-badge-bn="HH-B01 ও HH-A02 · ভর্তা ও আচার"
-                 data-title-en="Signature Bhorta Trio &amp; House Achar" data-title-bn="সিগনেচার ভর্তা ট্রায়ো ও আচার"
-                 data-desc-en="Hand-smashed Burnt Garlic-Chilli, Black Til, and Chingri/Shutki bhortas in mustard oil paired with sun-cured mango achar."
-                 data-desc-bn="পোড়া রসুন-মরিচ, কালো তিল ও চিংড়ি/শুঁটকি ভর্তা এবং রোদে শুকানো খাঁটি আমের আচার।"
+                 data-badge-en="HH-B01 · Signature Bhorta" data-badge-bn="HH-B01 · সিগনেচার ভর্তা"
+                 data-title-en="Signature Bhorta Trio Box" data-title-bn="সিগনেচার ভর্তা ট্রায়ো বক্স"
+                 data-desc-en="Hand-smashed Burnt Garlic-Chilli, Black Til, and Chingri/Shutki bhortas in cold-pressed mustard oil."
+                 data-desc-bn="পোড়া রসুন-মরিচ, কালো তিল ও চিংড়ি/শুঁটকি ভর্তা—খাঁটি সরিষার তেলে হাতে মাখা।"
                  data-spec1-k-en="Box Size" data-spec1-k-bn="পরিমাণ" data-spec1-v-en="3 bhorta cups" data-spec1-v-bn="৩ কাপ ভর্তা"
-                 data-spec2-k-en="Price" data-spec2-k-bn="দাম" data-spec2-v-en="৳140 / Jar ৳290" data-spec2-v-bn="৳১৪০ / জার ৳২৯০"
+                 data-spec2-k-en="Price" data-spec2-k-bn="দাম" data-spec2-v-en="৳140" data-spec2-v-bn="৳১৪০"
                  data-spec3-k-en="Base" data-spec3-k-bn="উপকরণ" data-spec3-v-en="Pure mustard oil" data-spec3-v-bn="খাঁটি সরিষার তেল">
           <div class="gallery-img-wrap aspect-43">
             <span class="gallery-badge" data-en="HH-B01 · Bhorta" data-bn="HH-B01 · ভর্তা">HH-B01 · Bhorta</span>
             <div class="gallery-zoom-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             </div>
-            <img src="src/assets/images/bhorta_achar_trio_1798229652871.jpg" alt="Signature Bhorta Trio Box and Heritage Achar" loading="lazy" onerror="this.style.display='none';">
-            <div class="ph-fallback"><div><div class="dot"></div><span class="ph-label1">HH-B01</span><span class="ph-label2" data-en="Bhorta Trio &amp; Achar" data-bn="ভর্তা ট্রায়ো ও আচার">Bhorta Trio &amp; Achar</span></div></div>
+            <img src="src/assets/images/bhorta_achar_trio_1798229652871.jpg" alt="Signature Bangladeshi Bhorta Trio Box with burnt garlic, til and chingri bhorta" loading="lazy" onerror="this.style.display='none';">
+            <div class="ph-fallback"><div><div class="dot"></div><span class="ph-label1">HH-B01</span><span class="ph-label2" data-en="Signature Bhorta Trio" data-bn="সিগনেচার ভর্তা ট্রায়ো">Signature Bhorta Trio</span></div></div>
           </div>
           <div class="gallery-info">
-            <h3 data-en="Bhorta Trio &amp; House Achar" data-bn="ভর্তা ট্রায়ো ও হাউস আচার">Bhorta Trio &amp; House Achar</h3>
+            <h3 data-en="Signature Bhorta Trio Box" data-bn="সিগনেচার ভর্তা ট্রায়ো বক্স">Signature Bhorta Trio Box</h3>
             <p class="note" data-en="Burnt garlic, black til &amp; chingri bhortas smashed in pure mustard oil." data-bn="পোড়া রসুন, কালো তিল ও চিংড়ি ভর্তা—খাঁটি সরিষার তেলে তৈরি।">Burnt garlic, black til &amp; chingri bhortas smashed in pure mustard oil.</p>
             <div class="gallery-meta">
               <span data-en="Bhorta &amp; Achar" data-bn="ভর্তা ও আচার">Bhorta &amp; Achar</span>
@@ -645,28 +708,28 @@
           </div>
         </article>
 
-        <!-- 00A: Beef Bhuna Heritage Khichuri (Current) -->
+        <!-- 00A: Beef Bhuna Jhorjhore Khichuri (Current) -->
         <article class="gallery-card"
                  data-category="current"
-                 data-img="src/assets/images/khichuri_beef_bhuna_1798228654497.jpg"
+                 data-img="/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_7_6eddf90d.jpeg"
                  data-badge-en="HH-K03 · Main Course" data-badge-bn="HH-K03 · মেইন কোর্স"
-                 data-title-en="Beef Bhuna Heritage Khichuri" data-title-bn="বিফ ভুনা হেরিটেজ খিচুড়ি"
-                 data-desc-en="Aromatic desi rice and cholar dal finished in Goaland–Rajbari style topped with 100g+ slow-braised beef bhuna and signature achar."
-                 data-desc-bn="গোয়ালন্দ-রাজবাড়ী স্টাইলের দেশি চাল ও ছোলার ডালের খিচুড়ি, সাথে ১০০ গ্রাম+ গরুর মাংস ভুনা ও নিজস্ব আচার।"
+                 data-title-en="Beef Bhuna Jhorjhore Khichuri" data-title-bn="বিফ ভুনা ঝরঝরে খিচুড়ি"
+                 data-desc-en="Fluffy separate-grain Jhorjhore Bhuna Khichuri finished in Goaland–Rajbari style served with 100g+ slow-braised beef bhuna separated on the side."
+                 data-desc-bn="গোয়ালন্দ-রাজবাড়ী স্টাইলের ঝরঝরে ভুনা খিচুড়ি, সাথে আলাদা করে পরিবেশন করা ১০০ গ্রাম+ গরুর মাংস ভুনা।"
                  data-spec1-k-en="Portion" data-spec1-k-bn="পরিমাণ" data-spec1-v-en="420g bowl" data-spec1-v-bn="৪২০ গ্রাম বোল"
                  data-spec2-k-en="Price" data-spec2-k-bn="দাম" data-spec2-v-en="৳350" data-spec2-v-bn="৳৩৫০"
-                 data-spec3-k-en="Serving" data-spec3-k-bn="পরিবেশন" data-spec3-v-en="With Bhorta & Achar" data-spec3-v-bn="ভর্তা ও আচারসহ">
+                 data-spec3-k-en="Serving" data-spec3-k-bn="পরিবেশন" data-spec3-v-en="Protein separated on side" data-spec3-v-bn="মাংস আলাদা পরিবেশন">
           <div class="gallery-img-wrap aspect-43">
             <span class="gallery-badge" data-en="HH-K03 · Khichuri" data-bn="HH-K03 · খিচুড়ি">HH-K03 · Khichuri</span>
             <div class="gallery-zoom-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             </div>
-            <img src="src/assets/images/khichuri_beef_bhuna_1798228654497.jpg" alt="Beef Bhuna Heritage Khichuri" loading="lazy" onerror="this.style.display='none';">
+            <img src="/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_7_6eddf90d.jpeg" alt="Fluffy separate-grain Jhorjhore Bhuna Khichuri served with Beef Bhuna separated on the side" loading="lazy" onerror="this.style.display='none';">
             <div class="ph-fallback"><div><div class="dot"></div><span class="ph-label1">HH-K03</span><span class="ph-label2" data-en="Beef Bhuna Khichuri" data-bn="বিফ ভুনা খিচুড়ি">Beef Bhuna Khichuri</span></div></div>
           </div>
           <div class="gallery-info">
-            <h3 data-en="Beef Bhuna Heritage Khichuri" data-bn="বিফ ভুনা হেরিটেজ খিচুড়ি">Beef Bhuna Heritage Khichuri</h3>
-            <p class="note" data-en="Desi rice &amp; cholar dal topped with rich slow-braised beef bhuna and house achar." data-bn="দেশি চাল, ছোলার ডাল ও নরম গরুর মাংস ভুনার সাথে নিজস্ব আচার।">Desi rice &amp; cholar dal topped with rich slow-braised beef bhuna and house achar.</p>
+            <h3 data-en="Beef Bhuna Jhorjhore Khichuri" data-bn="বিফ ভুনা ঝরঝরে খিচুড়ি">Beef Bhuna Jhorjhore Khichuri</h3>
+            <p class="note" data-en="Fluffy separate-grain Jhorjhore Bhuna Khichuri served with Beef Bhuna separated on the side." data-bn="ঝরঝরে ভুনা খিচুড়ি, সাথে আলাদা করে পরিবেশন করা নরম গরুর মাংস ভুনা।">Fluffy separate-grain Jhorjhore Bhuna Khichuri served with Beef Bhuna separated on the side.</p>
             <div class="gallery-meta">
               <span data-en="Main Course" data-bn="মেইন কোর্স">Main Course</span>
               <span class="action-text" data-en="View Detail →" data-bn="বিস্তারিত দেখুন →">View Detail →</span>
@@ -677,7 +740,7 @@
         <!-- 00B: Dhaka Keema Roll (Current) -->
         <article class="gallery-card"
                  data-category="current"
-                 data-img="src/assets/images/roll_beef_cheese_1798228654804.jpg"
+                 data-img="/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_2_c199aba6.jpeg"
                  data-badge-en="HH-R02 · Dhaka Roll" data-badge-bn="HH-R02 · ঢাকা রোল"
                  data-title-en="Beef Keema + Cheese Dhaka Roll" data-title-bn="বিফ কিমা + চিজ ঢাকা রোল"
                  data-desc-en="Tightly rolled spiced beef keema, melted cheese, egg wash, onion-chilli crunch, and tamarind–mustard chutney built to travel mess-free."
@@ -690,7 +753,7 @@
             <div class="gallery-zoom-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             </div>
-            <img src="src/assets/images/roll_beef_cheese_1798228654804.jpg" alt="Beef Keema Cheese Dhaka Roll" loading="lazy" onerror="this.style.display='none';">
+            <img src="/assets/aistudio/Gemini_Generated_Image_37f08c5d1f22dece_2_c199aba6.jpeg" alt="MOROK Beef Keema + Cheese Roll HH-R02 beside custom kraft box" loading="lazy" onerror="this.style.display='none';">
             <div class="ph-fallback"><div><div class="dot"></div><span class="ph-label1">HH-R02</span><span class="ph-label2" data-en="Dhaka Keema Roll" data-bn="ঢাকা কিমা রোল">Dhaka Keema Roll</span></div></div>
           </div>
           <div class="gallery-info">
@@ -2034,7 +2097,16 @@
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
       <div class="melts-lightbox-media" id="melts-lightbox-media">
-        <img id="melts-lightbox-img" src="" alt="Butter-Toasted Melt preview">
+        <div class="melts-lightbox-viewport" id="melts-lightbox-viewport">
+          <img id="melts-lightbox-img" src="" alt="Butter-Toasted Melt preview" referrerpolicy="no-referrer" onerror="this.style.display='none';">
+          <div class="ph-fallback" aria-hidden="true">
+            <div>
+              <div class="dot"></div>
+              <span class="ph-label1" id="melts-lightbox-fb-code">SW-01</span>
+              <span class="ph-label2" id="melts-lightbox-fb-title">Butter-Toasted Melts</span>
+            </div>
+          </div>
+        </div>
         <button id="melts-lightbox-zoom" class="melts-lightbox-zoom-btn" type="button" aria-pressed="false" data-en="Zoom" data-bn="জুম">Zoom</button>
       </div>
       <div class="melts-lightbox-content">
@@ -2061,6 +2133,59 @@
             </button>
             <span id="melts-lightbox-counter" class="lightbox-counter">1 / 6</span>
             <button id="melts-lightbox-next" class="lightbox-btn" type="button" aria-label="Next melt image / পরবর্তী ছবি">
+              <span data-en="Next" data-bn="পরবর্তী">Next</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOROK DESSERTS HIGH-RES LIGHTBOX ZOOM MODAL -->
+  <div id="desserts-lightbox" class="melts-lightbox desserts-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="desserts-lightbox-title">
+    <div class="melts-lightbox-dialog">
+      <button id="desserts-lightbox-close" class="lightbox-close" type="button" aria-label="Close dessert zoom preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="desserts-lightbox-media" class="melts-lightbox-media">
+        <div id="desserts-lightbox-viewport" class="melts-lightbox-viewport">
+          <img id="desserts-lightbox-img" src="" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';">
+          <div class="ph-fallback">
+            <div>
+              <div class="dot"></div>
+              <span class="ph-label1" id="desserts-lightbox-fb-code">CC-01</span>
+              <span class="ph-label2" id="desserts-lightbox-fb-title">MOROK Dessert</span>
+            </div>
+          </div>
+        </div>
+        <button id="desserts-lightbox-zoom" class="melts-lightbox-zoom-btn" type="button" aria-pressed="false" data-en="Zoom" data-bn="জুম">Zoom</button>
+      </div>
+      <div class="melts-lightbox-content">
+        <div class="melts-lightbox-meta">
+          <div class="melts-lightbox-badges">
+            <span id="desserts-lightbox-code" class="menu-sku-badge">CC-01</span>
+            <span id="desserts-lightbox-flavor" class="dessert-flavor-tag">Ruby Nut Glaze</span>
+            <span id="desserts-lightbox-tag" class="menu-tag-badge is-red">Signature</span>
+          </div>
+          <h2 id="desserts-lightbox-title">Royal Nut &amp; Pomegranate Crown Slice</h2>
+          <p id="desserts-lightbox-subtitle" class="melts-lightbox-subtitle">রয়্যাল নাট ও ডালিম চিজকেক স্লাইস</p>
+          <p id="desserts-lightbox-desc" class="melts-lightbox-desc"></p>
+          <div id="desserts-lightbox-pkg-row" class="melts-lightbox-pkg-row"></div>
+        </div>
+
+        <div class="melts-lightbox-bottom">
+          <div id="desserts-lightbox-order-row" class="melts-lightbox-order-row">
+            <span id="desserts-lightbox-price" class="menu-price">৳280</span>
+            <div id="desserts-lightbox-add-wrap"></div>
+          </div>
+          <div class="lightbox-nav">
+            <button id="desserts-lightbox-prev" class="lightbox-btn" type="button" aria-label="Previous dessert item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              <span data-en="Prev" data-bn="পূর্ববর্তী">Prev</span>
+            </button>
+            <span id="desserts-lightbox-counter" class="lightbox-counter">1 / 12</span>
+            <button id="desserts-lightbox-next" class="lightbox-btn" type="button" aria-label="Next dessert item">
               <span data-en="Next" data-bn="পরবর্তী">Next</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
@@ -2209,6 +2334,7 @@
 
 <script src="js/kitchenData.js"></script>
 <script src="js/recipes.js"></script>
+<script src="js/desserts.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>
