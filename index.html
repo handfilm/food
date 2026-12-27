@@ -266,77 +266,178 @@
 
 <main>
 
-  <!-- FULL-BLEED 8-SLIDE WIDESCREEN MOROK HERO CAROUSEL -->
+  <!-- SECTION 1 — FULL-BLEED 5-SLIDE COLORFUL CAMPAIGN HERO SLIDER (SET A) -->
   <section id="top"
-           class="hero hero-widescreen"
-           style="padding:0;"
+           class="hero morok-hero-slider"
+           style="padding:0; --hero-accent:#D62828;"
            aria-roledescription="carousel"
-           aria-label="MOROK featured small-batch dishes">
-    <div id="hero-media-stage" class="hero-bg-stage">
-      <div class="hero-bg-slide is-active" data-slide-index="0">
-        <img class="hero-bg-img"
-             src="/images/morok-slide-01.jpg"
-             alt="MOROK by Hands and Head Food aluminum foil wrap, kraft paper sleeve and colorful Dhaka-heritage box in Mirpur, Dhaka"
-             referrerpolicy="no-referrer"
-             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='src/assets/images/morok_brand_showcase_1798232761048.jpg';}else{this.style.display='none';}">
+           aria-label="MOROK featured campaign dishes">
+    <div id="hero-media-stage" class="hero-bg-stage morok-hero-media">
+      <div class="hero-bg-slide is-active" data-slide-index="0" aria-hidden="false">
+        <img class="hero-bg-img morok-hero-img"
+             style="object-position: 50% 18%;"
+             src="/assets/aistudio/Gemini_Generated_Image_28__1999484f.jpeg"
+             alt="Smiling woman holding crisp Dhaka Chicken Roll in signature মোড়ক wrap"
+             loading="eager"
+             fetchpriority="high"
+             referrerpolicy="no-referrer">
         <div class="hero-bg-fallback" aria-hidden="true"></div>
       </div>
     </div>
 
-    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="morok-hero-scrim" aria-hidden="true"></div>
 
-    <div class="hero-content-wrap">
-      <div id="hero-text-stage" class="hero-text-stage" aria-live="polite">
-        <div class="hero-meta-row">
-          <div class="morok-lockup">
-            <span class="morok-wordmark" data-en="MOROK · মোড়ক" data-bn="মোড়ক · MOROK">MOROK · মোড়ক</span>
-            <span class="morok-sub" data-en="by HANDS &amp; HEAD FOOD" data-bn="by HANDS &amp; HEAD ফুড">by HANDS &amp; HEAD FOOD</span>
+    <span class="morok-concept-pill morok-hero-concept"
+          data-en="Concept Preview"
+          data-bn="কনসেপ্ট প্রিভিউ">Concept Preview</span>
+
+    <div class="morok-hero-inner">
+      <div class="morok-hero-panel" role="region" aria-live="polite">
+        <div id="hero-text-stage" class="morok-hero-text">
+          <div class="morok-hero-meta">
+            <span id="hero-eyebrow" class="morok-hero-sku">HH-R01 · Roll</span>
+            <span class="morok-hero-dot-sep" aria-hidden="true">·</span>
+            <span id="hero-price-chip" class="morok-hero-price">৳195</span>
           </div>
-          <span class="hero-meta-sep" aria-hidden="true">/</span>
-          <span id="hero-eyebrow" class="hero-badge-text">MIRPUR, DHAKA — CLOUD KITCHEN</span>
-          <span id="hero-price-chip" class="hero-price-chip">3-Layer Sealed • Zero Aggregator</span>
+          <h1 id="hero-title" class="morok-hero-title">Crisp. Flaky. Wrapped.</h1>
+          <p id="hero-subtitle" class="morok-hero-subtitle">Slim natural Dhaka chicken roll in signature মোড়ক wrap.</p>
         </div>
 
-        <h1 id="hero-title" class="balance">MOROK — Wrapped Right, Sealed Hot.</h1>
-        <p id="hero-subtitle" class="lead">Aluminum foil inner wrap, branded kraft paper sleeve, and colorful Dhaka-heritage outer box crafted for Mirpur direct delivery.</p>
+        <div class="morok-hero-actions">
+          <button id="hero-order-btn" class="morok-hero-btn-primary" type="button">Order Now</button>
+          <a id="hero-secondary-btn" class="morok-hero-btn-secondary" href="#quick-order-classics">View Menu</a>
+        </div>
       </div>
 
-      <div class="hero-bottom-bar">
-        <div class="hero-ctas">
-          <button id="hero-order-btn" class="btn btn-primary hero-primary-cta" type="button">Explore Full Menu</button>
-          <button id="hero-secondary-btn" class="btn hero-glass-cta" type="button">View Process</button>
+      <div class="morok-hero-controls" aria-label="Hero slide controls">
+        <div class="morok-hero-arrows">
+          <button id="hero-prev"
+                  class="morok-hero-arrow"
+                  type="button"
+                  aria-label="Previous slide"
+                  data-aria-en="Previous slide"
+                  data-aria-bn="পূর্ববর্তী স্লাইড">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button id="hero-next"
+                  class="morok-hero-arrow"
+                  type="button"
+                  aria-label="Next slide"
+                  data-aria-en="Next slide"
+                  data-aria-bn="পরবর্তী স্লাইড">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         </div>
 
-        <div class="hero-controls" aria-label="Carousel controls">
-          <div class="hero-nav-group">
-            <button id="hero-prev"
-                    class="hero-nav-btn hero-nav-btn-dark"
-                    type="button"
-                    aria-label="Previous slide"
-                    data-aria-en="Previous slide"
-                    data-aria-bn="পূর্ববর্তী স্লাইড">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"></polyline>
-              </svg>
-            </button>
+        <div id="hero-dots" class="morok-hero-progress" role="tablist" aria-label="Choose a campaign slide"></div>
+        <span id="hero-counter" class="morok-hero-counter" aria-label="Slide 1 of 5">01 / 05</span>
+      </div>
+    </div>
+  </section>
 
-            <div id="hero-dots" class="hero-dots hero-dots-dark" role="tablist" aria-label="Choose a hero slide"></div>
-
-            <button id="hero-next"
-                    class="hero-nav-btn hero-nav-btn-dark"
-                    type="button"
-                    aria-label="Next slide"
-                    data-aria-en="Next slide"
-                    data-aria-bn="পরবর্তী স্লাইড">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </button>
+  <!-- SECTION 2 — "SHOT FROM EVERY ANGLE" EXTREME MACRO SLIDER (SET B) -->
+  <section id="every-angle" class="morok-angle-section" aria-labelledby="every-angle-heading">
+    <div class="morok-angle-wrap">
+      <div class="morok-angle-head">
+        <div class="morok-angle-head-copy">
+          <div class="morok-kicker-row">
+            <p class="morok-angle-eyebrow"
+               data-en="MOROK / মোড়ক · স্বাদে জড়ানো জীবন"
+               data-bn="মোড়ক / MOROK · স্বাদে জড়ানো জীবন">MOROK / মোড়ক · স্বাদে জড়ানো জীবন</p>
+            <span class="morok-concept-pill morok-concept-dark"
+                  data-en="Concept Preview"
+                  data-bn="কনসেপ্ট প্রিভিউ">Concept Preview</span>
           </div>
+          <h2 id="every-angle-heading"
+              class="morok-angle-title"
+              data-en="Shot From Every Angle"
+              data-bn="প্রতিটি কোণে স্বাদের গল্প">Shot From Every Angle</h2>
+          <p class="morok-angle-sub"
+             data-en="Five signature perspectives — tap any frame for full-resolution detail and instant bag add."
+             data-bn="পাঁচটি বিশেষ কোণ—যেকোনো ছবিতে ট্যাপ করে বড় করে দেখুন ও সরাসরি ব্যাগে যোগ করুন।">Five signature perspectives — tap any frame for full-resolution detail and instant bag add.</p>
+        </div>
 
-          <span id="hero-counter" class="hero-counter hero-counter-light" aria-label="Slide 1 of 8">01 / 08</span>
+        <div class="morok-angle-nav" aria-label="Macro gallery controls">
+          <button id="angle-prev-btn"
+                  class="morok-angle-arrow"
+                  type="button"
+                  aria-label="Scroll macro slider left"
+                  data-aria-en="Scroll macro slider left"
+                  data-aria-bn="ম্যাক্রো স্লাইডার বামে সরান">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button id="angle-next-btn"
+                  class="morok-angle-arrow"
+                  type="button"
+                  aria-label="Scroll macro slider right"
+                  data-aria-en="Scroll macro slider right"
+                  data-aria-bn="ম্যাক্রো স্লাইডার ডানে সরান">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         </div>
       </div>
+
+      <div id="angle-track"
+           class="morok-angle-track"
+           tabindex="0"
+           role="region"
+           aria-label="Extreme macro product angles carousel"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 — DYNAMIC RESPONSIVE SHOP CATALOG GRID (SET C) -->
+  <section id="quick-order-classics" class="morok-catalog-section" aria-labelledby="catalog-heading">
+    <div class="morok-catalog-wrap">
+      <div class="morok-catalog-head">
+        <div class="morok-catalog-head-copy">
+          <div class="morok-kicker-row">
+            <p class="morok-catalog-eyebrow"
+               data-en="Wrap Your Life · স্বাদে জড়ানো জীবন"
+               data-bn="স্বাদে জড়ানো জীবন · Wrap Your Life">Wrap Your Life · স্বাদে জড়ানো জীবন</p>
+            <span class="morok-concept-pill morok-concept-light"
+                  data-en="Concept Preview"
+                  data-bn="কনসেপ্ট প্রিভিউ">Concept Preview</span>
+          </div>
+          <h2 id="catalog-heading"
+              class="morok-catalog-title"
+              data-en="Quick Order Classics"
+              data-bn="সরাসরি অর্ডার করুন">Quick Order Classics</h2>
+          <p class="morok-catalog-sub"
+             data-en="Tap any dish to preview up close or add straight to your Mirpur bag."
+             data-bn="যেকোনো পদ বড় করে দেখুন অথবা সরাসরি আপনার মিরপুর ব্যাগে যোগ করুন।">Tap any dish to preview up close or add straight to your Mirpur bag.</p>
+        </div>
+      </div>
+
+      <div class="morok-catalog-toolbar">
+        <div id="catalog-filter-bar"
+             class="morok-filter-bar"
+             role="tablist"
+             aria-label="Filter quick order classics"></div>
+
+        <button id="catalog-sort-btn"
+                class="morok-sort-btn"
+                type="button"
+                aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="16" y2="6"></line>
+            <line x1="4" y1="12" x2="12" y2="12"></line>
+            <line x1="4" y1="18" x2="8" y2="18"></line>
+            <polyline points="15 15 18 18 21 15"></polyline>
+            <line x1="18" y1="9" x2="18" y2="18"></line>
+          </svg>
+          <span id="catalog-sort-label">Featured</span>
+        </button>
+      </div>
+
+      <div id="catalog-grid" class="morok-catalog-grid" aria-live="polite"></div>
     </div>
   </section>
 
@@ -2759,6 +2860,73 @@
     </button>
   </div>
 </aside>
+
+<!-- CAMPAIGN LIGHTBOX MODAL (Shared by Every Angle Slider & Quick Order Catalog Quick-View) -->
+<div id="campaign-lightbox"
+     class="morok-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="campaign-lightbox-title"
+     hidden>
+  <div id="campaign-lightbox-backdrop" class="morok-lightbox-backdrop"></div>
+  <div class="morok-lightbox-dialog">
+    <button id="campaign-lightbox-close"
+            class="morok-lightbox-close"
+            type="button"
+            aria-label="Close preview"
+            data-aria-en="Close preview"
+            data-aria-bn="প্রিভিউ বন্ধ করুন">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="morok-lightbox-media">
+      <img id="campaign-lightbox-img"
+           class="morok-lightbox-img"
+           alt=""
+           referrerpolicy="no-referrer">
+      <button id="campaign-lightbox-prev"
+              class="morok-lightbox-nav morok-lightbox-prev"
+              type="button"
+              aria-label="Previous image"
+              data-aria-en="Previous image"
+              data-aria-bn="পূর্ববর্তী ছবি">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button id="campaign-lightbox-next"
+              class="morok-lightbox-nav morok-lightbox-next"
+              type="button"
+              aria-label="Next image"
+              data-aria-en="Next image"
+              data-aria-bn="পরবর্তী ছবি">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="morok-lightbox-body">
+      <div class="morok-lightbox-meta">
+        <span id="campaign-lightbox-sku" class="morok-sku-chip">HH-R01</span>
+        <span id="campaign-lightbox-badge" class="morok-lightbox-badge">TOP-DOWN 90°</span>
+        <span class="morok-concept-pill morok-concept-dark"
+              data-en="Concept Preview"
+              data-bn="কনসেপ্ট প্রিভিউ">Concept Preview</span>
+      </div>
+      <h3 id="campaign-lightbox-title" class="morok-lightbox-title">Flake &amp; Foil</h3>
+      <p id="campaign-lightbox-product" class="morok-lightbox-product">Dhaka Chicken Roll</p>
+      <p id="campaign-lightbox-desc" class="morok-lightbox-desc"></p>
+      <div class="morok-lightbox-footer">
+        <span id="campaign-lightbox-price" class="morok-lightbox-price">৳195</span>
+        <div id="campaign-lightbox-cart-control" class="morok-lightbox-cart-control"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap footer-grid">

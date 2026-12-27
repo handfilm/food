@@ -100,6 +100,245 @@
   var currentStoryLightboxIndex = -1;
   var storyLightboxZoomed = false;
 
+  // =========================================================
+  // MOROK 15-PHOTO CAMPAIGN SHOWCASE (ZERO REPEATED IMAGES)
+  // Set A (Hero): 28, 29, 30, 31, 32
+  // Set B (Every Angle Macro): 27, 26, 25, 24, 23
+  // Set C (Quick Order Catalog): 22, 20, 19, 18, 17
+  // =========================================================
+  var CAMPAIGN_HERO_SLIDES = [
+    {
+      sku: 'HH-R01',
+      categoryLabelEn: 'Roll',
+      categoryLabelBn: 'রোল',
+      image: '/assets/aistudio/Gemini_Generated_Image_28__1999484f.jpeg',
+      objectPosition: '50% 18%',
+      accent: '#D62828',
+      fallbackPrice: 195,
+      alt: 'Smiling woman holding crisp Dhaka Chicken Roll in signature মোড়ক wrap',
+      titleEn: 'Crisp. Flaky. Wrapped.',
+      titleBn: 'মচমচে ঢাকা রোল',
+      subtitleEn: 'Slim natural Dhaka chicken roll in signature মোড়ক wrap.',
+      subtitleBn: 'সিগনেচার মোড়ক র‍্যাপে মচমচে ঢাকা চিকেন রোল।'
+    },
+    {
+      sku: 'MP-03',
+      categoryLabelEn: 'Noodles',
+      categoryLabelBn: 'নুডলস',
+      image: '/assets/aistudio/Gemini_Generated_Image_29__4fdb3a83.jpeg',
+      objectPosition: '50% 18%',
+      accent: '#0F5A42',
+      fallbackPrice: 270,
+      alt: 'Smiling woman lifting steaming Chili-Garlic Street Noodles from kraft মোড়ক bowl',
+      titleEn: 'Street Heat, Bowl Ready.',
+      titleBn: 'চিলি-গার্লিক নুডলস',
+      subtitleEn: 'Chili-Garlic Street Noodles • ৳270',
+      subtitleBn: 'চিলি-গার্লিক স্ট্রিট নুডলস • ৳২৭০'
+    },
+    {
+      sku: 'SW-02',
+      categoryLabelEn: 'Sandwich',
+      categoryLabelBn: 'স্যান্ডউইচ',
+      image: '/assets/aistudio/Gemini_Generated_Image_30__e8f43c02.jpeg',
+      objectPosition: '50% 16%',
+      accent: '#C6AA88',
+      fallbackPrice: 195,
+      alt: 'Smiling woman enjoying butter-toasted Keema-Egg Melt in মোড়ক belt',
+      titleEn: 'Melted to the Edge.',
+      titleBn: 'কিমা-এগ বাটার মেল্ট',
+      subtitleEn: 'Butter-toasted Keema-Egg Melt • ৳195',
+      subtitleBn: 'বাটার-টোস্টেড কিমা-এগ মেল্ট • ৳১৯৫'
+    },
+    {
+      sku: 'HH-K03',
+      categoryLabelEn: 'Khichuri',
+      categoryLabelBn: 'খিচুড়ি',
+      image: '/assets/aistudio/Gemini_Generated_Image_31__2e3b1f65.jpeg',
+      objectPosition: '50% 18%',
+      accent: '#B54A30',
+      fallbackPrice: 350,
+      alt: 'Smiling woman holding white plate of Jhorjhore Khichuri and Beef Bhuna with মোড়ক card',
+      titleEn: 'Jhorjhore, Never Mushy.',
+      titleBn: 'ঝরঝরে ভুনা খিচুড়ি',
+      subtitleEn: 'Separate-grain Khichuri & Beef Bhuna on a clean white plate.',
+      subtitleBn: 'সাদা প্লেটে ঝরঝরে খিচুড়ি ও ধীমে আঁচে রান্না বিফ ভুনা।'
+    },
+    {
+      sku: 'CC-01',
+      categoryLabelEn: 'Dessert',
+      categoryLabelBn: 'ডেজার্ট',
+      image: '/assets/aistudio/Gemini_Generated_Image_32__05b3a937.jpeg',
+      objectPosition: '50% 16%',
+      accent: '#1E1A18',
+      fallbackPrice: 280,
+      alt: 'Smiling woman holding spoonful of Royal Nut Cheesecake with মোড়ক box',
+      titleEn: 'Ruby. Creamy. Royal.',
+      titleBn: 'রয়্যাল নাট চিজকেক',
+      subtitleEn: 'Royal Nut Cheesecake Slice • ৳280',
+      subtitleBn: 'রয়্যাল নাট চিজকেক স্লাইস • ৳২৮০'
+    }
+  ];
+
+  var CAMPAIGN_ANGLE_CARDS = [
+    {
+      sku: 'HH-R01',
+      fallbackPrice: 195,
+      image: '/assets/aistudio/Gemini_Generated_Image_27__23166f6e.jpeg',
+      objectPosition: '50% 50%',
+      badgeEn: 'TOP-DOWN 90°',
+      badgeBn: 'টপ-ডাউন ৯০°',
+      titleEn: 'Flake & Foil',
+      titleBn: 'ফ্লেক ও ফয়েল',
+      productEn: 'Dhaka Chicken Roll',
+      productBn: 'ঢাকা চিকেন রোল',
+      descEn: 'Overhead 90° study of crisp flaky paratha tucked inside signature মোড়ক parchment wrap.',
+      descBn: 'সিগনেচার মোড়ক পার্চমেন্ট র‍্যাপে মচমচে পরোটার ৯০° ওভারহেড ভিউ।'
+    },
+    {
+      sku: 'MP-03',
+      fallbackPrice: 270,
+      image: '/assets/aistudio/Gemini_Generated_Image_26__db5c7be4.jpeg',
+      objectPosition: '50% 42%',
+      badgeEn: 'LOW RIM VIEW',
+      badgeBn: 'লো রিম ভিউ',
+      titleEn: 'Steam & Spice',
+      titleBn: 'স্টিম ও স্পাইস',
+      productEn: 'Chili-Garlic Street Noodles',
+      productBn: 'চিলি-গার্লিক স্ট্রিট নুডলস',
+      descEn: 'Worm’s-eye rim perspective capturing rising steam, chili oil sheen, and toasted sesame.',
+      descBn: 'ক্রাফট বোলের ধার থেকে ধোঁয়া ওঠা চিলি-গার্লিক নুডলস ও তিলের ঘ্রাণ।'
+    },
+    {
+      sku: 'SW-02',
+      fallbackPrice: 195,
+      image: '/assets/aistudio/Gemini_Generated_Image_25__3b82d1f5.jpeg',
+      objectPosition: '50% 50%',
+      badgeEn: 'DUTCH TILT',
+      badgeBn: 'ডাচ টিল্ট',
+      titleEn: 'Cheese Pull Layers',
+      titleBn: 'চিজ পুল লেয়ারস',
+      productEn: 'Keema-Egg Melt',
+      productBn: 'কিমা-এগ মেল্ট',
+      descEn: 'Diagonal cross-section revealing golden sourdough, spiced keema, fluffy egg, and melted cheese.',
+      descBn: 'সোনালি টোস্টের ভেতর মশলা কিমা, ডিম, কাঁচামরিচ ও গলানো চিজের স্তর।'
+    },
+    {
+      sku: 'HH-K03',
+      fallbackPrice: 350,
+      image: '/assets/aistudio/Gemini_Generated_Image_24__1121f307.jpeg',
+      objectPosition: '50% 48%',
+      badgeEn: '45° REVERSE',
+      badgeBn: '৪৫° রিভার্স',
+      titleEn: 'Grain & Bhuna',
+      titleBn: 'ঝরঝরে চাল ও ভুনা',
+      productEn: 'Jhorjhore Khichuri & Beef Bhuna',
+      productBn: 'ঝরঝরে খিচুড়ি ও বিফ ভুনা',
+      descEn: 'Over-the-shoulder view of separate-grain golden khichuri paired beside slow-braised beef bhuna.',
+      descBn: 'সাদা প্লেটে প্রতিটি আলাদা দানা ঝরঝরে খিচুড়ি ও কষানো বিফ ভুনা।'
+    },
+    {
+      sku: 'CC-01',
+      fallbackPrice: 280,
+      image: '/assets/aistudio/Gemini_Generated_Image_23__2c31b983.jpeg',
+      objectPosition: '50% 50%',
+      badgeEn: 'BACKLIT MACRO',
+      badgeBn: 'ব্যাকলিট ম্যাক্রো',
+      titleEn: 'Ruby Glaze Glow',
+      titleBn: 'রুবি গ্লেজ গ্লো',
+      productEn: 'Royal Nut Cheesecake',
+      productBn: 'রয়্যাল নাট চিজকেক',
+      descEn: 'Low backlit close-up catching translucent ruby pomegranate glaze, pistachios, and almonds.',
+      descBn: 'ব্যাকলিট ক্লোজ-আপে ঝকঝকে ডালিমের রুবি গ্লেজ, পেস্তা ও কাঠবাদাম।'
+    }
+  ];
+
+  var CAMPAIGN_CATALOG_FILTERS = [
+    { id: 'all', labelEn: 'All', labelBn: 'সব' },
+    { id: 'rolls', labelEn: 'Rolls', labelBn: 'রোল' },
+    { id: 'noodles', labelEn: 'Noodles', labelBn: 'নুডলস' },
+    { id: 'sandwich', labelEn: 'Sandwich', labelBn: 'স্যান্ডউইচ' },
+    { id: 'khichuri', labelEn: 'Khichuri', labelBn: 'খিচুড়ি' },
+    { id: 'dessert', labelEn: 'Dessert', labelBn: 'ডেজার্ট' }
+  ];
+
+  var CAMPAIGN_CATALOG_ITEMS = [
+    {
+      sku: 'HH-R01',
+      filter: 'rolls',
+      categoryLabelEn: 'Rolls',
+      categoryLabelBn: 'রোল',
+      fallbackPrice: 195,
+      image: '/assets/aistudio/Gemini_Generated_Image_22__ed2ef1fe.jpeg',
+      objectPosition: '50% 30%',
+      nameEn: 'Dhaka Chicken Roll',
+      nameBn: 'ঢাকা চিকেন রোল',
+      descEn: 'Slim flaky paratha wrapped with spiced roasted chicken in মোড়ক parchment.',
+      descBn: 'মোড়ক পার্চমেন্টে মশলাদার রোস্টেড চিকেন ও মচমচে পরোটা রোল।'
+    },
+    {
+      sku: 'MP-03',
+      filter: 'noodles',
+      categoryLabelEn: 'Noodles',
+      categoryLabelBn: 'নুডলস',
+      fallbackPrice: 270,
+      image: '/assets/aistudio/Gemini_Generated_Image_20__48383665.jpeg',
+      objectPosition: '50% 25%',
+      nameEn: 'Chili-Garlic Street Noodles',
+      nameBn: 'চিলি-গার্লিক স্ট্রিট নুডলস',
+      descEn: 'Fiery garlic chili oil, toasted sesame, and scallions in vented kraft bowl.',
+      descBn: 'ভেন্টেড ক্রাফট বোলে চিলি-গার্লিক অয়েল, তিল ও স্প্রিং অনিয়ন নুডলস।'
+    },
+    {
+      sku: 'SW-02',
+      filter: 'sandwich',
+      categoryLabelEn: 'Sandwich',
+      categoryLabelBn: 'স্যান্ডউইচ',
+      fallbackPrice: 195,
+      image: '/assets/aistudio/Gemini_Generated_Image_19__9eea11ab.jpeg',
+      objectPosition: '50% 14%',
+      nameEn: 'Keema-Egg Butter Melt',
+      nameBn: 'কিমা-এগ বাটার মেল্ট',
+      descEn: 'Golden butter-toasted sourdough melt with spiced keema, egg, and green chili.',
+      descBn: 'সোনালি বাটার-টোস্টেড সাওয়ারডোতে মশলা কিমা, ডিম ও কাঁচামরিচ মেল্ট।'
+    },
+    {
+      sku: 'HH-K03',
+      filter: 'khichuri',
+      categoryLabelEn: 'Khichuri',
+      categoryLabelBn: 'খিচুড়ি',
+      fallbackPrice: 350,
+      image: '/assets/aistudio/Gemini_Generated_Image_18__11ce3cf6.jpeg',
+      objectPosition: '50% 35%',
+      nameEn: 'Jhorjhore Khichuri & Beef Bhuna',
+      nameBn: 'ঝরঝরে ভুনা খিচুড়ি ও বিফ',
+      descEn: 'Dry separate-grain golden khichuri plated cleanly beside slow-cooked beef bhuna.',
+      descBn: 'সাদা প্লেটে ঝরঝরে সোনালি খিচুড়ি ও ধীমে আঁচে রান্না বিফ ভুনা।'
+    },
+    {
+      sku: 'CC-01',
+      filter: 'dessert',
+      categoryLabelEn: 'Dessert',
+      categoryLabelBn: 'ডেজার্ট',
+      fallbackPrice: 280,
+      image: '/assets/aistudio/Gemini_Generated_Image_17__42256384.jpeg',
+      objectPosition: '50% 25%',
+      nameEn: 'Royal Nut Cheesecake',
+      nameBn: 'রয়্যাল নাট চিজকেক',
+      descEn: 'Velvety cheesecake slice crowned with ruby pomegranate glaze and pistachios.',
+      descBn: 'ডালিমের রুবি গ্লেজ ও পেস্তায় সাজানো ভেলভেটি চিজকেক স্লাইস।'
+    }
+  ];
+
+  var activeCatalogFilter = 'all';
+  var catalogSortMode = 'featured'; // 'featured' | 'price-asc'
+  var campaignLightboxState = { open: false, items: [], index: 0 };
+
+  function getCampaignPrice(sku, fallbackPrice) {
+    var item = getMenuItem(sku);
+    return item && typeof item.price === 'number' ? item.price : (fallbackPrice || 0);
+  }
+
+
   var EDITORIAL_STORY_ITEMS = [
     {
       image: '/assets/aistudio/Gemini_Generated_Image_3__d9eb909a.jpeg',
@@ -425,6 +664,12 @@
       renderStoryLightbox(normalized);
     }
 
+    renderEveryAngleSlider(normalized);
+    renderQuickOrderCatalog(normalized);
+    if (campaignLightboxState.open) {
+      renderCampaignLightbox(normalized);
+    }
+
     renderMissionsStrip(normalized);
     renderMenuTabs(normalized);
     renderMenuSubFilters(normalized);
@@ -470,6 +715,9 @@
     }
 
     initHeroCarousel();
+    initEveryAngleSlider();
+    initQuickOrderCatalog();
+    initCampaignLightbox();
     initDessertHeroSlider();
     initPantryHeroSlider();
     initMenuAndCart();
@@ -495,7 +743,7 @@
   });
 
   // ---------------------------------------------------------
-  // Interactive 8-Slide Full-Bleed MOROK Hero Carousel
+  // SECTION 1 — Full-Bleed 5-Slide Colorful Campaign Hero (Set A)
   // ---------------------------------------------------------
   function initHeroCarousel() {
     var heroSection = document.getElementById('top');
@@ -512,9 +760,11 @@
     var primaryBtn = document.getElementById('hero-order-btn');
     var secondaryBtn = document.getElementById('hero-secondary-btn');
 
-    if (!heroSection || !textStage || !eyebrowEl || !titleEl || !subtitleEl || !mediaStage || !HERO_SLIDES.length) return;
+    var slides = CAMPAIGN_HERO_SLIDES;
+    if (!heroSection || !textStage || !eyebrowEl || !titleEl || !subtitleEl || !mediaStage || !slides.length) return;
 
-    var totalSlides = HERO_SLIDES.length;
+    heroActiveIndex = 0;
+    var totalSlides = slides.length;
     var AUTOPLAY_INTERVAL = 5500;
     var autoPlayTimer = null;
     var textSwapTimer = null;
@@ -532,34 +782,30 @@
     function formatCounter(index, lang) {
       var cur = pad2(index + 1);
       var tot = pad2(totalSlides);
-      if (lang === 'bn') {
-        return toBengaliDigits(cur) + ' / ' + toBengaliDigits(tot);
-      }
-      return cur + ' / ' + tot;
+      return lang === 'bn' ? toBengaliDigits(cur) + ' / ' + toBengaliDigits(tot) : cur + ' / ' + tot;
     }
 
     mediaStage.innerHTML = '';
-    var mediaSlides = HERO_SLIDES.map(function (slide, idx) {
+    var mediaSlides = slides.map(function (slide, idx) {
       var frame = document.createElement('div');
-      frame.className = 'hero-bg-slide' + (idx === heroActiveIndex ? ' is-active' : '');
+      frame.className = 'hero-bg-slide morok-hero-slide' + (idx === heroActiveIndex ? ' is-active' : '');
       frame.setAttribute('data-slide-index', String(idx));
       frame.setAttribute('aria-hidden', idx === heroActiveIndex ? 'false' : 'true');
 
       var img = document.createElement('img');
-      img.className = 'hero-bg-img';
+      img.className = 'hero-bg-img morok-hero-img';
+      img.style.objectPosition = slide.objectPosition || '50% 18%';
       img.src = slide.image;
-      img.alt = slide.alt || slide.en.title;
+      img.alt = slide.alt || slide.titleEn;
       img.setAttribute('referrerpolicy', 'no-referrer');
-      if (idx > 1) {
+      if (idx === 0) {
+        img.loading = 'eager';
+        img.setAttribute('fetchpriority', 'high');
+      } else {
         img.loading = 'lazy';
       }
       img.onerror = function () {
-        if (slide.fallbackImage && !this.dataset.fbUsed) {
-          this.dataset.fbUsed = '1';
-          this.src = slide.fallbackImage;
-        } else {
-          this.style.display = 'none';
-        }
+        this.style.display = 'none';
       };
 
       var fallback = document.createElement('div');
@@ -575,14 +821,20 @@
     var dotButtons = [];
     if (dotsContainer) {
       dotsContainer.innerHTML = '';
-      HERO_SLIDES.forEach(function (slide, idx) {
+      slides.forEach(function (slide, idx) {
         var btn = document.createElement('button');
-        btn.className = 'hero-dot' + (idx === heroActiveIndex ? ' is-active' : '');
+        btn.className = 'morok-progress-bar' + (idx === heroActiveIndex ? ' is-active' : '');
         btn.type = 'button';
         btn.setAttribute('role', 'tab');
         btn.setAttribute('aria-selected', idx === heroActiveIndex ? 'true' : 'false');
         btn.setAttribute('data-slide-index', String(idx));
-        btn.setAttribute('aria-label', 'Slide ' + (idx + 1) + ': ' + slide.en.title);
+        btn.setAttribute('aria-label', 'Slide ' + (idx + 1) + ': ' + slide.titleEn);
+
+        var fill = document.createElement('span');
+        fill.className = 'morok-progress-fill';
+        fill.setAttribute('aria-hidden', 'true');
+        btn.appendChild(fill);
+
         btn.addEventListener('click', function () {
           if (idx === heroActiveIndex) return;
           var dir = idx > heroActiveIndex ? 'next' : 'prev';
@@ -593,83 +845,51 @@
       });
     }
 
-    function executeSlideAction(action) {
-      if (!action) return;
-      var l = currentLang();
-      var ui = getUi(l);
-
-      if (action.type === 'addSku' && action.sku) {
-        var item = getMenuItem(action.sku);
-        if (!item) {
-          scrollToTargetId('menu');
-          return;
-        }
-        if (action.slotId) {
-          orderState.slotId = action.slotId;
-          saveOrderState();
-        }
-        if (getRemainingForItem(item) > 0) {
+    if (primaryBtn) {
+      primaryBtn.addEventListener('click', function () {
+        var slide = slides[heroActiveIndex];
+        if (!slide) return;
+        var item = getMenuItem(slide.sku);
+        var l = currentLang();
+        if (item && getRemainingForItem(item) > 0) {
           adjustCartQty(item.code, 1, true);
           openCartDrawer();
         } else {
-          selectMenuCategory(item.category || 'all', l);
-          scrollToTargetId('menu');
-          showToast(ui.soldOut || 'Batch Full', '!');
+          scrollToTargetId('quick-order-classics');
+          if (item && getRemainingForItem(item) === 0) {
+            var ui = getUi(l);
+            showToast(ui.soldOut || 'Batch Full', '!');
+          }
         }
-        return;
-      }
-
-      if (action.type === 'filterMenu') {
-        selectMenuCategory(action.category || 'all', l);
-        scrollToTargetId('menu');
-        return;
-      }
-
-      if (action.type === 'viewRecipe') {
-        if (action.recipeCode) {
-          activeRecipeCode = action.recipeCode;
-        }
-        renderRecipesSection(l);
-        scrollToTargetId('recipes');
-        return;
-      }
-
-      if (action.type === 'scroll') {
-        scrollToTargetId(action.targetId || 'menu');
-      }
-    }
-
-    if (primaryBtn) {
-      primaryBtn.addEventListener('click', function () {
-        var slide = HERO_SLIDES[heroActiveIndex];
-        if (slide) executeSlideAction(slide.primaryAction);
       });
     }
 
     if (secondaryBtn) {
-      secondaryBtn.addEventListener('click', function () {
-        var slide = HERO_SLIDES[heroActiveIndex];
-        if (slide) executeSlideAction(slide.secondaryAction);
+      secondaryBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        scrollToTargetId('quick-order-classics');
       });
     }
 
     function applySlideText(index, lang) {
-      var slide = HERO_SLIDES[index];
+      var slide = slides[index];
       if (!slide) return;
-      var copy = lang === 'bn' ? slide.bn : slide.en;
+      var price = getCampaignPrice(slide.sku, slide.fallbackPrice);
+      var cat = lang === 'bn' ? slide.categoryLabelBn : slide.categoryLabelEn;
 
-      eyebrowEl.textContent = lang === 'bn' ? (slide.badgeBn || slide.badgeEn) : (slide.badgeEn || slide.badgeBn);
+      heroSection.style.setProperty('--hero-accent', slide.accent || '#D62828');
+      eyebrowEl.textContent = slide.sku + ' · ' + cat;
       if (priceChipEl) {
-        priceChipEl.textContent = lang === 'bn' ? (slide.priceChipBn || slide.priceChipEn || '') : (slide.priceChipEn || slide.priceChipBn || '');
+        priceChipEl.textContent = formatBdt(price, lang);
       }
-      titleEl.textContent = copy.title;
-      subtitleEl.textContent = copy.subtitle;
+      titleEl.textContent = lang === 'bn' ? slide.titleBn : slide.titleEn;
+      subtitleEl.textContent = lang === 'bn' ? slide.subtitleBn : slide.subtitleEn;
 
-      if (primaryBtn && copy.primaryLabel) {
-        primaryBtn.textContent = copy.primaryLabel;
+      if (primaryBtn) {
+        primaryBtn.textContent = lang === 'bn' ? 'অর্ডার করুন' : 'Order Now';
       }
-      if (secondaryBtn && copy.secondaryLabel) {
-        secondaryBtn.textContent = copy.secondaryLabel;
+      if (secondaryBtn) {
+        secondaryBtn.textContent = lang === 'bn' ? 'মেনু দেখুন' : 'View Menu';
       }
 
       if (counterEl) {
@@ -692,8 +912,8 @@
       }
 
       dotButtons.forEach(function (dot, i) {
-        var s = HERO_SLIDES[i];
-        var slideTitle = lang === 'bn' ? s.bn.title : s.en.title;
+        var s = slides[i];
+        var slideTitle = lang === 'bn' ? s.titleBn : s.titleEn;
         dot.setAttribute(
           'aria-label',
           lang === 'bn'
@@ -706,9 +926,20 @@
     function updateIndicators(index) {
       dotButtons.forEach(function (dot, i) {
         var active = i === index;
+        var fill = dot.querySelector('.morok-progress-fill');
+        dot.classList.remove('is-active');
+        if (fill) {
+          fill.style.animation = 'none';
+          void fill.offsetWidth;
+          fill.style.animation = '';
+        }
         dot.classList.toggle('is-active', active);
         dot.setAttribute('aria-selected', active ? 'true' : 'false');
       });
+    }
+
+    function syncPausedState() {
+      heroSection.classList.toggle('is-paused', isHovered || isFocused || document.hidden);
     }
 
     function goToSlide(targetIndex, direction, userTriggered) {
@@ -716,9 +947,7 @@
       if (nextIndex === heroActiveIndex) return;
 
       var prevIndex = heroActiveIndex;
-      var dir = direction || 'next';
       var lang = currentLang();
-
       heroActiveIndex = nextIndex;
       updateIndicators(nextIndex);
 
@@ -726,52 +955,38 @@
         restartAutoPlay();
       }
 
-      if (prefersReducedMotion) {
-        mediaSlides[prevIndex].classList.remove('is-active', 'is-leaving-next', 'is-leaving-prev');
-        mediaSlides[prevIndex].setAttribute('aria-hidden', 'true');
-        mediaSlides[nextIndex].classList.add('is-active');
-        mediaSlides[nextIndex].setAttribute('aria-hidden', 'false');
-        applySlideText(nextIndex, lang);
-        return;
-      }
-
       var oldSlide = mediaSlides[prevIndex];
       var newSlide = mediaSlides[nextIndex];
 
       mediaSlides.forEach(function (el, idx) {
         if (idx !== prevIndex && idx !== nextIndex) {
-          el.classList.remove('is-active', 'is-leaving-next', 'is-leaving-prev', 'is-entering-next', 'is-entering-prev');
+          el.classList.remove('is-active');
           el.setAttribute('aria-hidden', 'true');
         }
       });
 
-      newSlide.classList.remove('is-active', 'is-leaving-next', 'is-leaving-prev');
-      newSlide.classList.add(dir === 'prev' ? 'is-entering-prev' : 'is-entering-next');
-      void newSlide.offsetWidth;
-
-      oldSlide.classList.remove('is-active', 'is-entering-next', 'is-entering-prev');
-      oldSlide.classList.add(dir === 'prev' ? 'is-leaving-prev' : 'is-leaving-next');
-      oldSlide.setAttribute('aria-hidden', 'true');
-
-      newSlide.classList.remove('is-entering-next', 'is-entering-prev');
-      newSlide.classList.add('is-active');
-      newSlide.setAttribute('aria-hidden', 'false');
-
-      if (textSwapTimer) {
-        clearTimeout(textSwapTimer);
+      if (oldSlide) {
+        oldSlide.classList.remove('is-active');
+        oldSlide.setAttribute('aria-hidden', 'true');
       }
-      textStage.classList.remove('is-entering-next', 'is-entering-prev', 'is-leaving-next', 'is-leaving-prev');
-      textStage.classList.add(dir === 'prev' ? 'is-leaving-prev' : 'is-leaving-next');
+      if (newSlide) {
+        newSlide.classList.add('is-active');
+        newSlide.setAttribute('aria-hidden', 'false');
+      }
 
+      if (prefersReducedMotion) {
+        applySlideText(nextIndex, lang);
+        return;
+      }
+
+      if (textSwapTimer) clearTimeout(textSwapTimer);
+      textStage.classList.add('is-swapping');
       isTransitioning = true;
       textSwapTimer = setTimeout(function () {
         applySlideText(nextIndex, currentLang());
-        textStage.classList.remove('is-leaving-next', 'is-leaving-prev');
-        textStage.classList.add(dir === 'prev' ? 'is-entering-prev' : 'is-entering-next');
-        void textStage.offsetWidth;
-        textStage.classList.remove('is-entering-next', 'is-entering-prev');
+        textStage.classList.remove('is-swapping');
         isTransitioning = false;
-      }, 170);
+      }, 160);
     }
 
     function nextSlide(userTriggered) {
@@ -783,6 +998,7 @@
     }
 
     function startAutoPlay() {
+      syncPausedState();
       if (prefersReducedMotion || autoPlayTimer || isHovered || isFocused || document.hidden) return;
       autoPlayTimer = setInterval(function () {
         if (!isHovered && !isFocused && !document.hidden && !isTransitioning) {
@@ -792,6 +1008,7 @@
     }
 
     function stopAutoPlay() {
+      syncPausedState();
       if (autoPlayTimer) {
         clearInterval(autoPlayTimer);
         autoPlayTimer = null;
@@ -803,16 +1020,8 @@
       startAutoPlay();
     }
 
-    if (prevBtn) {
-      prevBtn.addEventListener('click', function () {
-        prevSlide(true);
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        nextSlide(true);
-      });
-    }
+    if (prevBtn) prevBtn.addEventListener('click', function () { prevSlide(true); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { nextSlide(true); });
 
     heroSection.addEventListener('mouseenter', function () {
       isHovered = true;
@@ -834,37 +1043,31 @@
     });
 
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        stopAutoPlay();
-      } else {
-        startAutoPlay();
-      }
+      if (document.hidden) stopAutoPlay();
+      else startAutoPlay();
     });
 
     var touchStartX = 0;
     var touchStartY = 0;
-
     heroSection.addEventListener('touchstart', function (e) {
       if (!e.touches || e.touches.length !== 1) return;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
+      isHovered = true;
       stopAutoPlay();
     }, { passive: true });
 
     heroSection.addEventListener('touchend', function (e) {
+      isHovered = false;
       if (!e.changedTouches || !e.changedTouches.length) {
         startAutoPlay();
         return;
       }
       var dx = e.changedTouches[0].clientX - touchStartX;
       var dy = e.changedTouches[0].clientY - touchStartY;
-
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.15) {
-        if (dx < 0) {
-          nextSlide(true);
-        } else {
-          prevSlide(true);
-        }
+        if (dx < 0) nextSlide(true);
+        else prevSlide(true);
       } else {
         startAutoPlay();
       }
@@ -872,13 +1075,12 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (campaignLightboxState.open) return;
       var lightbox = document.getElementById('gallery-lightbox');
       var meltsLightbox = document.getElementById('melts-lightbox');
       var dessertsLightbox = document.getElementById('desserts-lightbox');
       var pantryLightbox = document.getElementById('pantry-lightbox');
       var storyLightbox = document.getElementById('story-lightbox');
-      var dessertSlider = document.getElementById('dessert-hero-slider');
-      var pantrySlider = document.getElementById('pantry-hero-slider');
       var drawer = document.getElementById('cart-drawer');
       if ((lightbox && lightbox.classList.contains('active')) ||
           (meltsLightbox && meltsLightbox.classList.contains('active')) ||
@@ -888,18 +1090,13 @@
           (drawer && drawer.classList.contains('active'))) {
         return;
       }
-
-      if ((dessertSlider && dessertSlider.contains(document.activeElement)) ||
-          (pantrySlider && pantrySlider.contains(document.activeElement))) {
-        return;
-      }
-
+      var angleTrack = document.getElementById('angle-track');
+      if (angleTrack && angleTrack.contains(document.activeElement)) return;
       var activeTag = document.activeElement ? document.activeElement.tagName : '';
       if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT' ||
           (document.activeElement && document.activeElement.isContentEditable)) {
         return;
       }
-
       var rect = heroSection.getBoundingClientRect();
       var heroInView = rect.bottom > 140 && rect.top < window.innerHeight * 0.65;
       var focusInHero = heroSection.contains(document.activeElement);
@@ -1321,6 +1518,10 @@
 
     saveOrderState();
     var l = currentLang();
+    renderQuickOrderCatalog(l);
+    if (campaignLightboxState.open) {
+      renderCampaignLightbox(l);
+    }
     renderMenuGrid(l);
     renderButterMeltsSection(l);
     renderDessertsSection(l);
@@ -5504,6 +5705,499 @@
     panel.appendChild(mediaCol);
     panel.appendChild(detailCol);
     stageEl.appendChild(panel);
+  }
+
+  // ---------------------------------------------------------
+  // SECTION 2 — "Shot From Every Angle" Extreme Macro Slider (Set B)
+  // ---------------------------------------------------------
+  function renderEveryAngleSlider(lang) {
+    var track = document.getElementById('angle-track');
+    if (!track) return;
+    var l = lang || currentLang();
+
+    track.innerHTML = '';
+    CAMPAIGN_ANGLE_CARDS.forEach(function (card, idx) {
+      var price = getCampaignPrice(card.sku, card.fallbackPrice);
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'morok-angle-card';
+      el.setAttribute('aria-label', (l === 'bn' ? card.titleBn : card.titleEn) + ' — ' + (l === 'bn' ? card.productBn : card.productEn));
+
+      var media = document.createElement('div');
+      media.className = 'morok-angle-media';
+
+      var img = document.createElement('img');
+      img.className = 'morok-angle-img';
+      img.src = card.image;
+      img.alt = card.titleEn + ' — ' + card.productEn;
+      img.loading = 'lazy';
+      img.style.objectPosition = card.objectPosition || '50% 50%';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.onerror = function () { this.style.display = 'none'; };
+
+      var scrim = document.createElement('div');
+      scrim.className = 'morok-angle-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+
+      var badge = document.createElement('span');
+      badge.className = 'morok-angle-badge';
+      badge.textContent = l === 'bn' ? card.badgeBn : card.badgeEn;
+
+      var zoom = document.createElement('span');
+      zoom.className = 'morok-angle-zoom';
+      zoom.setAttribute('aria-hidden', 'true');
+      zoom.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+
+      media.appendChild(img);
+      media.appendChild(scrim);
+      media.appendChild(badge);
+      media.appendChild(zoom);
+
+      var info = document.createElement('div');
+      info.className = 'morok-angle-info';
+
+      var titleRow = document.createElement('div');
+      titleRow.className = 'morok-angle-title-row';
+
+      var title = document.createElement('h3');
+      title.className = 'morok-angle-card-title';
+      title.textContent = l === 'bn' ? card.titleBn : card.titleEn;
+
+      var sku = document.createElement('span');
+      sku.className = 'morok-angle-sku';
+      sku.textContent = card.sku;
+
+      titleRow.appendChild(title);
+      titleRow.appendChild(sku);
+
+      var metaRow = document.createElement('div');
+      metaRow.className = 'morok-angle-meta-row';
+
+      var prod = document.createElement('span');
+      prod.className = 'morok-angle-product';
+      prod.textContent = l === 'bn' ? card.productBn : card.productEn;
+
+      var priceEl = document.createElement('span');
+      priceEl.className = 'morok-angle-price';
+      priceEl.textContent = formatBdt(price, l);
+
+      metaRow.appendChild(prod);
+      metaRow.appendChild(priceEl);
+
+      info.appendChild(titleRow);
+      info.appendChild(metaRow);
+
+      el.appendChild(media);
+      el.appendChild(info);
+
+      el.addEventListener('click', function () {
+        if (track.dataset.justDragged === '1') {
+          track.dataset.justDragged = '0';
+          return;
+        }
+        openCampaignLightbox(buildAngleLightboxItems(), idx);
+      });
+
+      track.appendChild(el);
+    });
+  }
+
+  function buildAngleLightboxItems() {
+    return CAMPAIGN_ANGLE_CARDS.map(function (card) {
+      return {
+        sku: card.sku,
+        image: card.image,
+        objectPosition: card.objectPosition,
+        badgeEn: card.badgeEn,
+        badgeBn: card.badgeBn,
+        titleEn: card.titleEn,
+        titleBn: card.titleBn,
+        productEn: card.productEn,
+        productBn: card.productBn,
+        descEn: card.descEn,
+        descBn: card.descBn,
+        fallbackPrice: card.fallbackPrice
+      };
+    });
+  }
+
+  function initEveryAngleSlider() {
+    var track = document.getElementById('angle-track');
+    var prevBtn = document.getElementById('angle-prev-btn');
+    var nextBtn = document.getElementById('angle-next-btn');
+    if (!track) return;
+
+    function scrollByCard(dir) {
+      var card = track.querySelector('.morok-angle-card');
+      var step = card ? card.offsetWidth + 20 : Math.max(260, track.clientWidth * 0.75);
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { scrollByCard(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { scrollByCard(1); });
+
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollByCard(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollByCard(1);
+      }
+    });
+
+    // Desktop drag-to-scroll
+    var isDown = false;
+    var startX = 0;
+    var scrollStart = 0;
+    var moved = false;
+
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      scrollStart = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+
+    window.addEventListener('pointermove', function (e) {
+      if (!isDown) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      track.scrollLeft = scrollStart - dx;
+    });
+
+    window.addEventListener('pointerup', function () {
+      if (!isDown) return;
+      isDown = false;
+      track.classList.remove('is-dragging');
+      if (moved) {
+        track.dataset.justDragged = '1';
+        setTimeout(function () { track.dataset.justDragged = '0'; }, 80);
+      }
+    });
+
+    renderEveryAngleSlider(currentLang());
+  }
+
+  // ---------------------------------------------------------
+  // SECTION 3 — Dynamic Responsive Shop Catalog Grid (Set C)
+  // ---------------------------------------------------------
+  function buildCatalogLightboxItems(list) {
+    return list.map(function (item) {
+      return {
+        sku: item.sku,
+        image: item.image,
+        objectPosition: item.objectPosition,
+        badgeEn: item.categoryLabelEn,
+        badgeBn: item.categoryLabelBn,
+        titleEn: item.nameEn,
+        titleBn: item.nameBn,
+        productEn: item.nameBn,
+        productBn: item.nameEn,
+        descEn: item.descEn,
+        descBn: item.descBn,
+        fallbackPrice: item.fallbackPrice
+      };
+    });
+  }
+
+  function buildCartControlEl(sku, lang, variant) {
+    var l = lang || currentLang();
+    var qty = getCartQty(sku);
+    var item = getMenuItem(sku);
+    var remaining = item ? getRemainingForItem(item) : 99;
+
+    if (qty <= 0) {
+      var addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'morok-add-btn' + (variant === 'lightbox' ? ' is-lightbox' : '');
+      addBtn.textContent = l === 'bn' ? 'ব্যাগে যোগ করুন' : 'Add to Bag';
+      addBtn.disabled = item && remaining <= 0;
+      addBtn.addEventListener('click', function () {
+        if (item && getRemainingForItem(item) <= 0) {
+          showToast(l === 'bn' ? 'ব্যাচ পূর্ণ' : 'Batch Full', '!');
+          return;
+        }
+        adjustCartQty(sku, 1, true);
+      });
+      return addBtn;
+    }
+
+    var stepper = document.createElement('div');
+    stepper.className = 'morok-qty-stepper' + (variant === 'lightbox' ? ' is-lightbox' : '');
+    stepper.setAttribute('role', 'group');
+    stepper.setAttribute('aria-label', l === 'bn' ? 'পরিমাণ পরিবর্তন করুন' : 'Adjust quantity');
+
+    var minus = document.createElement('button');
+    minus.type = 'button';
+    minus.className = 'morok-qty-btn';
+    minus.textContent = '−';
+    minus.setAttribute('aria-label', l === 'bn' ? 'একটি কমান' : 'Decrease quantity');
+    minus.addEventListener('click', function () { adjustCartQty(sku, -1, false); });
+
+    var count = document.createElement('span');
+    count.className = 'morok-qty-val';
+    count.textContent = formatNum(qty, l);
+
+    var plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'morok-qty-btn';
+    plus.textContent = '+';
+    plus.setAttribute('aria-label', l === 'bn' ? 'একটি বাড়ান' : 'Increase quantity');
+    plus.disabled = item && remaining <= 0;
+    plus.addEventListener('click', function () { adjustCartQty(sku, 1, false); });
+
+    stepper.appendChild(minus);
+    stepper.appendChild(count);
+    stepper.appendChild(plus);
+    return stepper;
+  }
+
+  function renderQuickOrderCatalog(lang) {
+    var filterBar = document.getElementById('catalog-filter-bar');
+    var sortBtn = document.getElementById('catalog-sort-btn');
+    var sortLabel = document.getElementById('catalog-sort-label');
+    var grid = document.getElementById('catalog-grid');
+    if (!grid) return;
+    var l = lang || currentLang();
+
+    if (filterBar) {
+      filterBar.innerHTML = '';
+      CAMPAIGN_CATALOG_FILTERS.forEach(function (f) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'morok-filter-chip' + (activeCatalogFilter === f.id ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', activeCatalogFilter === f.id ? 'true' : 'false');
+        btn.textContent = l === 'bn' ? f.labelBn : f.labelEn;
+        btn.addEventListener('click', function () {
+          if (activeCatalogFilter === f.id) return;
+          activeCatalogFilter = f.id;
+          renderQuickOrderCatalog(currentLang());
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    if (sortBtn && sortLabel) {
+      var isPriceSort = catalogSortMode === 'price-asc';
+      sortBtn.setAttribute('aria-pressed', isPriceSort ? 'true' : 'false');
+      sortBtn.classList.toggle('is-active', isPriceSort);
+      sortLabel.textContent = isPriceSort
+        ? (l === 'bn' ? 'দাম: কম–বেশি' : 'Price: Low–High')
+        : (l === 'bn' ? 'জনপ্রিয়' : 'Featured');
+    }
+
+    var filtered = CAMPAIGN_CATALOG_ITEMS.filter(function (item) {
+      return activeCatalogFilter === 'all' || item.filter === activeCatalogFilter;
+    });
+
+    if (catalogSortMode === 'price-asc') {
+      filtered = filtered.slice().sort(function (a, b) {
+        return getCampaignPrice(a.sku, a.fallbackPrice) - getCampaignPrice(b.sku, b.fallbackPrice);
+      });
+    }
+
+    var lightboxList = buildCatalogLightboxItems(filtered);
+    grid.innerHTML = '';
+
+    filtered.forEach(function (item, idx) {
+      var price = getCampaignPrice(item.sku, item.fallbackPrice);
+      var card = document.createElement('article');
+      card.className = 'morok-shop-card';
+
+      var mediaBtn = document.createElement('button');
+      mediaBtn.type = 'button';
+      mediaBtn.className = 'morok-shop-media';
+      mediaBtn.setAttribute('aria-label', (l === 'bn' ? 'বড় করে দেখুন: ' : 'Quick view: ') + (l === 'bn' ? item.nameBn : item.nameEn));
+
+      var img = document.createElement('img');
+      img.className = 'morok-shop-img';
+      img.src = item.image;
+      img.alt = item.nameEn + ' — ' + item.nameBn;
+      img.loading = 'lazy';
+      img.style.objectPosition = item.objectPosition || '50% 25%';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.onerror = function () { this.style.display = 'none'; };
+
+      var qvHint = document.createElement('span');
+      qvHint.className = 'morok-shop-qv';
+      qvHint.setAttribute('aria-hidden', 'true');
+      qvHint.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
+
+      mediaBtn.appendChild(img);
+      mediaBtn.appendChild(qvHint);
+      mediaBtn.addEventListener('click', function () {
+        openCampaignLightbox(lightboxList, idx);
+      });
+
+      var body = document.createElement('div');
+      body.className = 'morok-shop-body';
+
+      var meta = document.createElement('div');
+      meta.className = 'morok-shop-meta';
+
+      var sku = document.createElement('span');
+      sku.className = 'morok-sku-chip';
+      sku.textContent = item.sku;
+
+      var cat = document.createElement('span');
+      cat.className = 'morok-shop-cat';
+      cat.textContent = l === 'bn' ? item.categoryLabelBn : item.categoryLabelEn;
+
+      meta.appendChild(sku);
+      meta.appendChild(cat);
+
+      var title = document.createElement('h3');
+      title.className = 'morok-shop-title';
+      title.textContent = l === 'bn' ? item.nameBn : item.nameEn;
+
+      var titleAlt = document.createElement('p');
+      titleAlt.className = 'morok-shop-title-alt';
+      titleAlt.textContent = l === 'bn' ? item.nameEn : item.nameBn;
+
+      var desc = document.createElement('p');
+      desc.className = 'morok-shop-desc';
+      desc.textContent = l === 'bn' ? item.descBn : item.descEn;
+
+      var footer = document.createElement('div');
+      footer.className = 'morok-shop-footer';
+
+      var priceEl = document.createElement('span');
+      priceEl.className = 'morok-shop-price';
+      priceEl.textContent = formatBdt(price, l);
+
+      var control = buildCartControlEl(item.sku, l, 'card');
+
+      footer.appendChild(priceEl);
+      footer.appendChild(control);
+
+      body.appendChild(meta);
+      body.appendChild(title);
+      body.appendChild(titleAlt);
+      body.appendChild(desc);
+      body.appendChild(footer);
+
+      card.appendChild(mediaBtn);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
+  function initQuickOrderCatalog() {
+    var sortBtn = document.getElementById('catalog-sort-btn');
+    if (sortBtn) {
+      sortBtn.addEventListener('click', function () {
+        catalogSortMode = catalogSortMode === 'featured' ? 'price-asc' : 'featured';
+        renderQuickOrderCatalog(currentLang());
+      });
+    }
+    renderQuickOrderCatalog(currentLang());
+  }
+
+  // ---------------------------------------------------------
+  // Shared Campaign Lightbox Modal (Set B & Set C Quick-View)
+  // ---------------------------------------------------------
+  function renderCampaignLightbox(lang) {
+    var modal = document.getElementById('campaign-lightbox');
+    if (!modal || !campaignLightboxState.items.length) return;
+    var l = lang || currentLang();
+    var item = campaignLightboxState.items[campaignLightboxState.index];
+    if (!item) return;
+
+    var img = document.getElementById('campaign-lightbox-img');
+    var skuEl = document.getElementById('campaign-lightbox-sku');
+    var badgeEl = document.getElementById('campaign-lightbox-badge');
+    var titleEl = document.getElementById('campaign-lightbox-title');
+    var productEl = document.getElementById('campaign-lightbox-product');
+    var descEl = document.getElementById('campaign-lightbox-desc');
+    var priceEl = document.getElementById('campaign-lightbox-price');
+    var cartWrap = document.getElementById('campaign-lightbox-cart-control');
+    var prevBtn = document.getElementById('campaign-lightbox-prev');
+    var nextBtn = document.getElementById('campaign-lightbox-next');
+
+    if (img) {
+      img.src = item.image;
+      img.alt = (l === 'bn' ? item.titleBn : item.titleEn) + ' — ' + (l === 'bn' ? item.productBn : item.productEn);
+      img.style.objectPosition = item.objectPosition || '50% 50%';
+    }
+    if (skuEl) skuEl.textContent = item.sku;
+    if (badgeEl) badgeEl.textContent = l === 'bn' ? item.badgeBn : item.badgeEn;
+    if (titleEl) titleEl.textContent = l === 'bn' ? item.titleBn : item.titleEn;
+    if (productEl) productEl.textContent = l === 'bn' ? item.productBn : item.productEn;
+    if (descEl) descEl.textContent = l === 'bn' ? (item.descBn || '') : (item.descEn || '');
+    if (priceEl) priceEl.textContent = formatBdt(getCampaignPrice(item.sku, item.fallbackPrice), l);
+
+    if (cartWrap) {
+      cartWrap.innerHTML = '';
+      cartWrap.appendChild(buildCartControlEl(item.sku, l, 'lightbox'));
+    }
+
+    var multi = campaignLightboxState.items.length > 1;
+    if (prevBtn) prevBtn.hidden = !multi;
+    if (nextBtn) nextBtn.hidden = !multi;
+  }
+
+  function openCampaignLightbox(items, index) {
+    var modal = document.getElementById('campaign-lightbox');
+    if (!modal || !items || !items.length) return;
+    campaignLightboxState.open = true;
+    campaignLightboxState.items = items;
+    campaignLightboxState.index = ((index % items.length) + items.length) % items.length;
+    modal.hidden = false;
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    renderCampaignLightbox(currentLang());
+    var closeBtn = document.getElementById('campaign-lightbox-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeCampaignLightbox() {
+    var modal = document.getElementById('campaign-lightbox');
+    if (!modal) return;
+    campaignLightboxState.open = false;
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    var img = document.getElementById('campaign-lightbox-img');
+    if (img) img.removeAttribute('src');
+  }
+
+  function initCampaignLightbox() {
+    var modal = document.getElementById('campaign-lightbox');
+    if (!modal) return;
+    var backdrop = document.getElementById('campaign-lightbox-backdrop');
+    var closeBtn = document.getElementById('campaign-lightbox-close');
+    var prevBtn = document.getElementById('campaign-lightbox-prev');
+    var nextBtn = document.getElementById('campaign-lightbox-next');
+
+    function step(delta) {
+      var len = campaignLightboxState.items.length;
+      if (len <= 1) return;
+      campaignLightboxState.index = ((campaignLightboxState.index + delta) % len + len) % len;
+      renderCampaignLightbox(currentLang());
+    }
+
+    if (backdrop) backdrop.addEventListener('click', closeCampaignLightbox);
+    if (closeBtn) closeBtn.addEventListener('click', closeCampaignLightbox);
+    if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
+
+    document.addEventListener('keydown', function (e) {
+      if (!campaignLightboxState.open) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCampaignLightbox();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        step(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(1);
+      }
+    });
   }
 })();
 
