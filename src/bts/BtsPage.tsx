@@ -42,7 +42,7 @@ export const BTS_ASSETS = {
   whatsappOrderUrl:
     'https://wa.me/8801700000000?text=' +
     encodeURIComponent(
-      'আসসালামু আলাইকুম, MOROK-এর পরের ব্যাচ থেকে অর্ডার করতে চাই।'
+      'আসসালামু আলাইকুম, মোড়ক (MOROK)-এর পরের ব্যাচ থেকে অর্ডার করতে চাই।'
     ),
 } as const;
 
@@ -317,9 +317,9 @@ export const BtsPage: React.FC = () => {
             className="flex items-baseline gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B54A30]"
           >
             <span className="font-condensed text-2xl font-bold tracking-[0.06em] text-[#1E1A18]">
-              MOROK
+              MOROK · মোড়ক
             </span>
-            <span className="font-condensed text-xs font-semibold tracking-[0.18em] uppercase text-[#B54A30]">
+            <span className="font-condensed text-xs font-semibold tracking-[0.18em] uppercase text-[#0F5A42]">
               HANDS &amp; HEAD FOOD
             </span>
           </a>
@@ -500,7 +500,7 @@ export const BtsPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center gap-3">
             <span className="font-condensed text-lg font-bold tracking-[0.08em] text-[#1E1A18]">
-              MOROK
+              MOROK · মোড়ক
             </span>
             <span className="text-[#C6AA88]" aria-hidden="true">
               /

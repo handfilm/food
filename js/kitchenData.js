@@ -6,9 +6,9 @@
 
 window.KITCHEN_DATA = {
   store: {
-    brandEn: 'HANDS & HEAD',
+    brandEn: 'MOROK · HANDS & HEAD',
     brandSubEn: 'FOOD',
-    brandBn: 'HANDS & HEAD',
+    brandBn: 'মোড়ক · HANDS & HEAD',
     brandSubBn: 'ফুড',
     // TODO: Replace with live WhatsApp business number (country code + digits, no +)
     whatsappNumber: '8801700000000',
@@ -25,6 +25,17 @@ window.KITCHEN_DATA = {
     googleReviewUrl: '#order', // TODO: Replace with Google Maps / Google Business Review URL
     legalNoteEn: 'Small-batch home kitchen operating in Mirpur, Dhaka. Direct pre-order slots confirmed upon advance payment or WhatsApp verification.',
     legalNoteBn: 'মিরপুর, ঢাকায় পরিচালিত ক্ষুদ্র-ব্যাচ হোম কিচেন। অগ্রিম পেমেন্ট বা WhatsApp ভেরিফিকেশনের পর স্লট নিশ্চিত করা হয়।'
+  },
+
+  // Static local image map for Pasta & Noodles — replace photos at /images/pasta/* without code changes
+  pastaImageMap: {
+    'MP-01': '/images/pasta/mp-01-quick-maggi-pro.jpg',
+    'MP-02': '/images/pasta/mp-02-creamy-chowmein-fusion.jpg',
+    'MP-03': '/images/pasta/mp-03-chili-garlic-noodles.jpg',
+    'NP-04': '/images/pasta/np-04-pink-sauce-pasta.jpg',
+    'NP-03': '/images/pasta/np-03-arrabbiata-pasta.jpg',
+    'NP-02': '/images/pasta/np-02-sausage-ball-alfredo.jpg',
+    'NP-01': '/images/pasta/np-01-tuna-cream-pasta.jpg'
   },
 
   mirpurZones: [
@@ -84,21 +95,32 @@ window.KITCHEN_DATA = {
       image: 'src/assets/images/hero_keema_roll_1798227983680.jpg'
     },
     {
+      id: 'mission-pasta',
+      category: 'pasta-noodles',
+      tagEn: 'Mission 03 · Hot Bowls & Foil Trays',
+      tagBn: 'মিশন ০৩ · পাস্তা ও নুডলস',
+      titleEn: 'Pasta & Noodles',
+      titleBn: 'পাস্তা ও নুডলস',
+      descEn: 'Oven-broiled foil tray pastas & vented kraft noodle bowls crafted fresh.',
+      descBn: 'ওভেন-ব্রয়েলড ফয়েল ট্রে পাস্তা ও ভেন্টেড ক্রাফট বোলে নুডলস।',
+      image: '/images/pasta/np-01-tuna-cream-pasta.jpg'
+    },
+    {
       id: 'mission-craving',
       category: 'craving-night',
-      tagEn: 'Mission 03 · Craving',
-      tagBn: 'মিশন ০৩ · রাতের ক্রেভিং',
+      tagEn: 'Mission 04 · Craving',
+      tagBn: 'মিশন ০৪ · রাতের ক্রেভিং',
       titleEn: 'Late-Night Craving',
       titleBn: 'সন্ধ্যা ও রাতের ক্রেভিং',
-      descEn: 'Crisp Singara-Chaat & upgraded Maggie Pro bowls.',
-      descBn: 'মচমচে সিঙ্গারা চাট ও স্পাইসি ম্যাগি প্রো বোল।',
-      image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg'
+      descEn: 'Crisp Singara-Chaat & melted mozzarella hash browns.',
+      descBn: 'মচমচে সিঙ্গারা চাট ও মোজারেলা হ্যাশ ব্রাউন।',
+      image: 'media/chaat-001.jpg'
     },
     {
       id: 'mission-doi',
       category: 'doi-jars',
-      tagEn: 'Mission 04 · 400g Glass',
-      tagBn: 'মিশন ০৪ · ৪০০ গ্রাম জার',
+      tagEn: 'Mission 05 · 400g Glass',
+      tagBn: 'মিশন ০৫ · ৪০০ গ্রাম জার',
       titleEn: 'Gifting & 400g Doi Jars',
       titleBn: 'গিফটিং ও ৪০০ গ্রাম দই',
       descEn: 'Zero-plastic glass jars with -৳25 empty jar return credit.',
@@ -108,8 +130,8 @@ window.KITCHEN_DATA = {
     {
       id: 'mission-regional',
       category: 'regional-drops',
-      tagEn: 'Mission 05 · Pre-Order',
-      tagBn: 'মিশন ০৫ · ড্রপ',
+      tagEn: 'Mission 06 · Pre-Order',
+      tagBn: 'মিশন ০৬ · ড্রপ',
       titleEn: 'Weekend Regional Drops',
       titleBn: 'রিজিওনাল হেরিটেজ ড্রপস',
       descEn: 'Goaland Steamer, Khulna Chui Jhal, Shatkora & Mezbani.',
@@ -136,7 +158,7 @@ window.KITCHEN_DATA = {
         secondaryLabel: 'View Process'
       },
       bn: {
-        title: 'MOROK — অ্যালুমিনিয়াম ফয়েল, ব্র্যান্ডেড র‍্যাপ ও রঙিন বক্সে।',
+        title: 'মোড়ক (MOROK) — অ্যালুমিনিয়াম ফয়েল, ব্র্যান্ডেড র‍্যাপ ও রঙিন বক্সে।',
         subtitle: 'ভেতরে অ্যালুমিনিয়াম ফয়েল, ব্র্যান্ডেড ক্রাফট পেপার র‍্যাপ ও ঢাকাইয়া কার্টনে মিরপুরে তাজা ডেলিভারি।',
         primaryLabel: 'পুরো মেনু দেখুন',
         secondaryLabel: 'প্রসেস দেখুন'
@@ -187,7 +209,7 @@ window.KITCHEN_DATA = {
       },
       bn: {
         title: 'এগ-চিকেন কিমা ঢাকা রোল',
-        subtitle: 'চলার পথে ঝামেলামুক্ত খাওয়ার জন্য নিখুঁত ঢাকা স্ট্রিট ক্রাঞ্চ—গরম MOROK ফয়েল র‍্যাপে।',
+        subtitle: 'চলার পথে ঝামেলামুক্ত খাওয়ার জন্য নিখুঁত ঢাকা স্ট্রিট ক্রাঞ্চ—গরম মোড়ক ফয়েল র‍্যাপে।',
         primaryLabel: '+ চিকেন রোল যোগ করুন',
         secondaryLabel: 'টুইন কম্বো ৳৩৭০'
       },
@@ -245,29 +267,29 @@ window.KITCHEN_DATA = {
       secondaryAction: { type: 'viewRecipe', recipeCode: 'HH-S01' }
     },
     {
-      id: 'hh-m01',
-      sku: 'HH-M01',
-      image: '/images/morok-slide-06.jpg',
+      id: 'mp-01',
+      sku: 'MP-01',
+      image: '/images/pasta/mp-01-quick-maggi-pro.jpg',
       fallbackImage: 'src/assets/images/morok_maggie_pro_1798232766379.jpg',
-      alt: 'MOROK Maggie Pro HH-M01 late-night garlic chilli noodle bowl in Mirpur, Dhaka',
-      badgeEn: 'NIGHT CRAVING • HH-M01',
-      badgeBn: 'রাতের ক্রেভিং • HH-M01',
-      priceChipEn: '৳180 • Bowl',
-      priceChipBn: '৳১৮০ • ১ বোল',
+      alt: 'MOROK Quick Maggi Pro MP-01 late-night noodle bowl with mozzarella and soft-boiled egg in Mirpur, Dhaka',
+      badgeEn: 'NIGHT CRAVING • MP-01',
+      badgeBn: 'নাইট ক্রেভিং • MP-01',
+      priceChipEn: '৳220 • 650ml Bowl',
+      priceChipBn: '৳২২০ • ৬৫০ মি.লি. বোল',
       en: {
-        title: 'Maggie Pro Night Craving',
-        subtitle: 'House garlic–chilli oil, slow-cooked protein & creamy spice upgrade served steaming hot.',
-        primaryLabel: '+ Add Maggie Pro',
-        secondaryLabel: 'Craving Menu'
+        title: 'Quick Maggi Pro',
+        subtitle: 'Slow-simmered milk & cream masala noodles topped with melted mozzarella and a 7-minute jammy soft-boiled egg.',
+        primaryLabel: '+ Add Quick Maggi Pro',
+        secondaryLabel: 'Pasta & Noodles'
       },
       bn: {
-        title: 'ম্যাগি প্রো — রাতের ক্রেভিং',
-        subtitle: 'নিজস্ব গার্লিক-চিলি অয়েল, প্রোটিন ও ক্রিমি মসলার ব্যালান্সে গরম রাতের নুডলস বোল।',
+        title: 'কুইক ম্যাগি প্রো',
+        subtitle: 'দুধ-ক্রিম মশলায় রান্না ম্যাগি, উপরে গলানো মোজারেলা চিজ ও ৭ মিনিটের সফট-বয়েলড ডিম।',
         primaryLabel: '+ ম্যাগি প্রো যোগ করুন',
-        secondaryLabel: 'ক্রেভিং মেনু'
+        secondaryLabel: 'পাস্তা ও নুডলস'
       },
-      primaryAction: { type: 'addSku', sku: 'HH-M01' },
-      secondaryAction: { type: 'filterMenu', category: 'craving-night' }
+      primaryAction: { type: 'addSku', sku: 'MP-01' },
+      secondaryAction: { type: 'filterMenu', category: 'pasta-noodles' }
     },
     {
       id: 'dj-01',
@@ -323,6 +345,7 @@ window.KITCHEN_DATA = {
 
   menuCategories: [
     { id: 'all', labelEn: 'All', labelBn: 'সব পদ' },
+    { id: 'pasta-noodles', labelEn: 'Pasta & Noodles', labelBn: 'পাস্তা ও নুডলস' },
     { id: 'main-course', labelEn: 'Main Course', labelBn: 'মেইন কোর্স' },
     { id: 'dhaka-rolls', labelEn: 'Dhaka Rolls', labelBn: 'ঢাকা রোল' },
     { id: 'craving-night', labelEn: 'Craving & Night', labelBn: 'ক্রেভিং ও রাত' },
@@ -333,7 +356,191 @@ window.KITCHEN_DATA = {
     { id: 'fish-archive', labelEn: 'Fish Archive', labelBn: 'মাছের আর্কাইভ' }
   ],
 
+  pastaSubFilters: [
+    { id: 'all', labelEn: 'All', labelBn: 'সব' },
+    { id: 'baked-pasta', labelEn: 'Baked Pasta (Foil Tray)', labelBn: 'বেকড পাস্তা (ফয়েল ট্রে)' },
+    { id: 'noodles-bowl', labelEn: 'Noodles Bowl', labelBn: 'নুডলস বোল' }
+  ],
+
+  pastaUpsell: {
+    sku: 'HH-R01',
+    textEn: 'Pair any Pasta or Noodles with Egg + Keema + Roll (HH-R01) for a complete box.',
+    textBn: 'সম্পূর্ণ বক্সের জন্য যেকোনো পাস্তা বা নুডলসের সাথে এগ + কিমা + রোল (HH-R01) যোগ করুন।',
+    ctaEn: '+ Add HH-R01 (৳195)',
+    ctaBn: '+ HH-R01 যোগ করুন (৳১৯৫)'
+  },
+
   menuItems: [
+    // PASTA & NOODLES
+    {
+      code: 'MP-01',
+      category: 'pasta-noodles',
+      subCategory: 'noodles-bowl',
+      subCategoryLabelEn: 'Noodles Bowl',
+      subCategoryLabelBn: 'নুডলস বোল',
+      badgeEn: 'Night Craving',
+      badgeBn: 'নাইট ক্রেভিং',
+      badgeTone: 'red',
+      price: 220,
+      batchCap: 16,
+      remaining: 8,
+      packagingEn: '650ml Vented Kraft Bowl',
+      packagingBn: '৬৫০ মি.লি. ভেন্টেড ক্রাফট বোল',
+      portionEn: '650ml Vented Kraft Bowl',
+      portionBn: '৬৫০ মি.লি. ভেন্টেড ক্রাফট বোল',
+      nameEn: 'Quick Maggi Pro',
+      nameBn: 'কুইক ম্যাগি প্রো',
+      descEn: 'Slow-simmered milk & cream masala noodles topped with melted mozzarella and a 7-minute jammy soft-boiled egg.',
+      descBn: 'দুধ-ক্রিম মশলায় রান্না ম্যাগি, উপরে গলানো মোজারেলা চিজ ও ৭ মিনিটের সফট-বয়েলড ডিম।',
+      image: '/images/pasta/mp-01-quick-maggi-pro.jpg',
+      alt: 'Quick Maggi Pro served hot in a 650ml vented kraft bowl with mozzarella and soft-boiled egg',
+      preOrderOnly: false
+    },
+    {
+      code: 'MP-02',
+      category: 'pasta-noodles',
+      subCategory: 'noodles-bowl',
+      subCategoryLabelEn: 'Noodles Bowl',
+      subCategoryLabelBn: 'নুডলস বোল',
+      badgeEn: 'Popular',
+      badgeBn: 'পপুলার',
+      badgeTone: 'green',
+      price: 260,
+      batchCap: 14,
+      remaining: 7,
+      packagingEn: '650ml Vented Kraft Bowl',
+      packagingBn: '৬৫০ মি.লি. ভেন্টেড ক্রাফট বোল',
+      portionEn: '650ml Vented Kraft Bowl',
+      portionBn: '৬৫০ মি.লি. ভেন্টেড ক্রাফট বোল',
+      nameEn: 'Creamy Chowmein Fusion',
+      nameBn: 'ক্রিমি চাওমিন ফিউশন',
+      descEn: 'Oil-water seared noodles tossed with fluffy square-cut masala egg cubes, tawa chicken, creamy white sauce, and a drizzle of chili oil.',
+      descBn: 'ভাজা নুডলসের সাথে কিউব কাট ফ্লাফি মশলা ডিম, তাওয়া চিকেন, ক্রিমি হোয়াইট সস ও চিলি অয়েল।',
+      image: '/images/pasta/mp-02-creamy-chowmein-fusion.jpg',
+      alt: 'Creamy Chowmein Fusion with masala egg cubes, tawa chicken, white sauce and chili oil in a 650ml vented kraft bowl',
+      preOrderOnly: false
+    },
+    {
+      code: 'MP-03',
+      category: 'pasta-noodles',
+      subCategory: 'noodles-bowl',
+      subCategoryLabelEn: 'Noodles Bowl',
+      subCategoryLabelBn: 'নুডলস বোল',
+      badgeEn: 'Spicy',
+      badgeBn: 'স্পাইসি',
+      badgeTone: 'red',
+      price: 270,
+      batchCap: 14,
+      remaining: 6,
+      packagingEn: '750ml Vented Kraft Bowl',
+      packagingBn: '৭৫০ মি.লি. ভেন্টেড ক্রাফট বোল',
+      portionEn: '750ml Vented Kraft Bowl',
+      portionBn: '৭৫০ মি.লি. ভেন্টেড ক্রাফট বোল',
+      nameEn: 'Chili-Garlic Street Noodles',
+      nameBn: 'চিলি-গার্লিক স্ট্রিট নুডলস',
+      descEn: 'Soy-oyster glazed spaghetti tossed in roasted garlic-chili oil with smoky tawa chicken and a soft-boiled egg.',
+      descBn: 'সয়-অয়েস্টার ও রোস্টেড গার্লিক-চিলি অয়েলে টস করা স্প্যাগেটি, সাথে স্মোকি তাওয়া চিকেন ও ডিম।',
+      image: '/images/pasta/mp-03-chili-garlic-noodles.jpg',
+      alt: 'Chili-Garlic Street Noodles glazed with soy-oyster sauce, tawa chicken and soft-boiled egg in a 750ml vented kraft bowl',
+      preOrderOnly: false
+    },
+    {
+      code: 'NP-04',
+      category: 'pasta-noodles',
+      subCategory: 'baked-pasta',
+      subCategoryLabelEn: 'Baked Pasta',
+      subCategoryLabelBn: 'বেকড পাস্তা',
+      badgeEn: 'Balanced',
+      badgeBn: 'ব্যালান্সড',
+      badgeTone: 'green',
+      price: 320,
+      batchCap: 12,
+      remaining: 6,
+      packagingEn: 'Heat-Safe Foil Tray',
+      packagingBn: 'হিট-সেফ ফয়েল ট্রে',
+      portionEn: 'Heat-Safe Foil Tray',
+      portionBn: 'হিট-সেফ ফয়েল ট্রে',
+      nameEn: 'Creamy Pink Sauce Pasta',
+      nameBn: 'ক্রিমি পিংক সস পাস্তা',
+      descEn: 'A 50/50 blend of rich white cream and tangy red tomato sauce with seared chicken and a light mozzarella finish.',
+      descBn: 'হোয়াইট ও রেড সসের পারফেক্ট মিক্সে সিয়ার্ড চিকেন ও হালকা মোজারেলা চিজ।',
+      image: '/images/pasta/np-04-pink-sauce-pasta.jpg',
+      alt: 'Creamy Pink Sauce Pasta with seared chicken and melted mozzarella in a heat-safe foil tray',
+      preOrderOnly: false
+    },
+    {
+      code: 'NP-03',
+      category: 'pasta-noodles',
+      subCategory: 'baked-pasta',
+      subCategoryLabelEn: 'Baked Pasta',
+      subCategoryLabelBn: 'বেকড পাস্তা',
+      badgeEn: 'Spicy',
+      badgeBn: 'স্পাইসি',
+      badgeTone: 'red',
+      price: 330,
+      batchCap: 12,
+      remaining: 5,
+      packagingEn: 'Heat-Safe Foil Tray',
+      packagingBn: 'হিট-সেফ ফয়েল ট্রে',
+      portionEn: 'Heat-Safe Foil Tray',
+      portionBn: 'হিট-সেফ ফয়েল ট্রে',
+      nameEn: 'Spicy Garlic Arrabbiata',
+      nameBn: 'স্পাইসি গার্লিক অ্যারাবিয়াটা',
+      descEn: 'Bold tomato-garlic-chili butter sauce coating al dente pasta with charred, spiced chicken strips.',
+      descBn: 'ঝাল টমেটো-গার্লিক-চিলি বাটার সসে আল দান্তে পাস্তা ও চার্ড স্পাইসি চিকেন।',
+      image: '/images/pasta/np-03-arrabbiata-pasta.jpg',
+      alt: 'Spicy Garlic Arrabbiata penne with charred chicken strips in a heat-safe foil tray',
+      preOrderOnly: false
+    },
+    {
+      code: 'NP-02',
+      category: 'pasta-noodles',
+      subCategory: 'baked-pasta',
+      subCategoryLabelEn: 'Baked Pasta',
+      subCategoryLabelBn: 'বেকড পাস্তা',
+      badgeEn: 'Best Seller',
+      badgeBn: 'বেস্ট সেলার',
+      badgeTone: 'red',
+      price: 360,
+      batchCap: 12,
+      remaining: 5,
+      packagingEn: 'Oven-Broiled Foil Tray',
+      packagingBn: 'ওভেন-ব্রয়েলড ফয়েল ট্রে',
+      portionEn: 'Oven-Broiled Foil Tray',
+      portionBn: 'ওভেন-ব্রয়েলড ফয়েল ট্রে',
+      nameEn: 'Loaded Sausage & Chicken Ball Alfredo',
+      nameBn: 'সসেজ ও চিকেন বল আলফ্রেডো',
+      descEn: 'Butter white cream sauce loaded with seared sausage slices and chicken balls, baked under bubbling mozzarella.',
+      descBn: 'বাটার হোয়াইট সসে ভাজা সসেজ ও চিকেন বল, উপরে ওভেন-ব্রয়েলড মোজারেলা চিজ।',
+      image: '/images/pasta/np-02-sausage-ball-alfredo.jpg',
+      alt: 'Loaded Sausage and Chicken Ball Alfredo baked under bubbling mozzarella in an oven-broiled foil tray',
+      preOrderOnly: false
+    },
+    {
+      code: 'NP-01',
+      category: 'pasta-noodles',
+      subCategory: 'baked-pasta',
+      subCategoryLabelEn: 'Baked Pasta',
+      subCategoryLabelBn: 'বেকড পাস্তা',
+      badgeEn: "Chef's Signature",
+      badgeBn: 'শেফস সিগনেচার',
+      badgeTone: 'red',
+      price: 420,
+      batchCap: 10,
+      remaining: 4,
+      packagingEn: 'Oven-Broiled Foil Tray',
+      packagingBn: 'ওভেন-ব্রয়েলড ফয়েল ট্রে',
+      portionEn: 'Oven-Broiled Foil Tray',
+      portionBn: 'ওভেন-ব্রয়েলড ফয়েল ট্রে',
+      nameEn: 'Garlic-Chili Tuna Cream Pasta',
+      nameBn: 'গার্লিক-চিলি টুনা ক্রিম পাস্তা',
+      descEn: 'Signature butter-and-ghee cooked tuna pasta loaded with crushed garlic, green chili, velvety cream sauce, and broiled mozzarella crust.',
+      descBn: 'বাটার ও ঘিতে ভাজা রসুন-কাঁচামরিচে লোডেড টুনা ক্রিম পাস্তা, উপরে ব্রয়েলড মোজারেলা।',
+      image: '/images/pasta/np-01-tuna-cream-pasta.jpg',
+      alt: 'Garlic-Chili Tuna Cream Pasta baked with broiled mozzarella crust in an oven-broiled foil tray',
+      preOrderOnly: false
+    },
+
     // MAIN COURSE
     {
       code: 'HH-K01',
@@ -381,22 +588,6 @@ window.KITCHEN_DATA = {
       descBn: '১০০ গ্রাম+ নরম গরুর মাংস ভুনা, ঘি-সুবাসিত দেশি খিচুড়ি ও নিজস্ব আচারসহ।',
       image: 'src/assets/images/khichuri_beef_bhuna_1798228654497.jpg',
       alt: 'Beef Bhuna Heritage Khichuri in dark ceramic bowl',
-      preOrderOnly: false
-    },
-    {
-      code: 'HH-TP01',
-      category: 'main-course',
-      price: 320,
-      batchCap: 10,
-      remaining: 5,
-      portionEn: '350g bowl',
-      portionBn: '৩৫০ গ্রাম বোল',
-      nameEn: 'Signature Tuna Pasta',
-      nameBn: 'সিগনেচার টুনা পাস্তা',
-      descEn: 'Canned tuna, Arla cream cheese, mozzarella, pure ghee aroma & sliced chillies.',
-      descBn: 'টুনা মাছ, আরলা ক্রিম চিজ, মোজারেলা, খাঁটি ঘি ও কাঁচা মরিচের সুবাসে তৈরি ক্রিমি পাস্তা।',
-      image: 'src/assets/images/recipe_tuna_pasta_1798231390962.jpg',
-      alt: 'Signature Tuna Pasta bowl with Arla cream cheese and pure ghee',
       preOrderOnly: false
     },
 
@@ -465,22 +656,6 @@ window.KITCHEN_DATA = {
       descBn: 'মচমচে সিঙ্গারা, গরম ছোলা-আলুর চাট ও তেঁতুল-খেজুর-গুড়ের চাটনি আলাদা কাপে।',
       image: 'media/chaat-001.jpg',
       alt: 'Signature Singara Chaat packed crisp component-separated',
-      preOrderOnly: false
-    },
-    {
-      code: 'HH-M01',
-      category: 'craving-night',
-      price: 180,
-      batchCap: 16,
-      remaining: 6,
-      portionEn: '1 bowl',
-      portionBn: '১ বোল',
-      nameEn: 'Maggie Pro',
-      nameBn: 'ম্যাগি প্রো',
-      descEn: 'Garlic–chilli oil, slow-cooked protein & creamy spice in our upgraded late-night bowl.',
-      descBn: 'গার্লিক-চিলি অয়েল, প্রোটিন ও ক্রিমি মসলার ব্যালান্সে রাতের স্পেশাল নুডলস বোল।',
-      image: 'src/assets/images/hero_maggie_pro_1798227984188.jpg',
-      alt: 'Maggie Pro late-night noodle bowl with garlic-chilli oil',
       preOrderOnly: false
     },
     {
@@ -838,8 +1013,8 @@ window.KITCHEN_DATA = {
     {
       qEn: 'How far in advance should I place an order?',
       qBn: 'কতক্ষণ আগে অর্ডার করা উচিত?',
-      aEn: 'Daily batch items (Khichuri, Dhaka Rolls, Singara-Chaat, Maggie Pro, Bhorta, Doi 400g & Cheesecake) dispatch in Lunch (1:00–2:00 PM) or Evening (6:30–8:00 PM) slots — reserve at least 2 hours before sell-out. Regional Drops & Fish Archive dishes require 24h pre-order.',
-      aBn: 'দৈনিক ব্যাচের খাবার (খিচুড়ি, ঢাকা রোল, সিঙ্গারা চাট, ম্যাগি প্রো, ভর্তা, দই ও চিজকেক) দুপুর ১–২টা ও সন্ধ্যা ৬:৩০–৮টা স্লটে যায়—কমপক্ষে ২ ঘণ্টা আগে বুক করুন। রিজিওনাল ড্রপস ও ফিশ আর্কাইভের জন্য ২৪ ঘণ্টা আগে প্রি-অর্ডার করতে হয়।'
+      aEn: 'Daily batch items (Pasta & Noodles, Khichuri, Dhaka Rolls, Singara-Chaat, Bhorta, Doi 400g & Cheesecake) dispatch in Lunch (1:00–2:00 PM) or Evening (6:30–8:00 PM) slots — reserve at least 2 hours before sell-out. Regional Drops & Fish Archive dishes require 24h pre-order.',
+      aBn: 'দৈনিক ব্যাচের খাবার (পাস্তা ও নুডলস, খিচুড়ি, ঢাকা রোল, সিঙ্গারা চাট, ভর্তা, দই ও চিজকেক) দুপুর ১–২টা ও সন্ধ্যা ৬:৩০–৮টা স্লটে যায়—কমপক্ষে ২ ঘণ্টা আগে বুক করুন। রিজিওনাল ড্রপস ও ফিশ আর্কাইভের জন্য ২৪ ঘণ্টা আগে প্রি-অর্ডার করতে হয়।'
     },
     {
       qEn: 'Which Mirpur areas do you deliver to?',
@@ -871,11 +1046,11 @@ window.KITCHEN_DATA = {
     en: {
       cartBtn: 'Bag',
       cartTitle: 'Your Direct Order Bag',
-      cartSubtitle: 'Zero aggregator markup · Mirpur, Dhaka',
+      cartSubtitle: 'MOROK / মোড়ক · Zero aggregator markup · Mirpur, Dhaka',
       cartEmptyTitle: 'Your bag is empty.',
       cartEmptyDesc: 'Pick a batch from our menu, Regional Drops, or 400g Doi jars to lock your Mirpur slot.',
       browseMenu: 'Browse Menu',
-      addToBag: '+ Add',
+      addToBag: 'Add to Cart',
       preOrderTag: 'Pre-Order',
       reserveSlot: 'Reserve Slot',
       leftInBatch: '{n} left',
@@ -900,18 +1075,18 @@ window.KITCHEN_DATA = {
       confirmWhatsapp: 'Confirm via WhatsApp',
       validationMissingItems: 'Please add at least one item to your bag first.',
       validationMissingFields: 'Please fill in your name, mobile number, and exact Mirpur address.',
-      addedToast: '{name} added to bag',
+      addedToast: '{name} added to cart',
       jarUpdatedToast: 'Jar return discount updated (-৳{total})',
       closeCartAria: 'Close bag drawer'
     },
     bn: {
       cartBtn: 'ব্যাগ',
       cartTitle: 'সরাসরি অর্ডার ব্যাগ',
-      cartSubtitle: 'কোনো থার্ড-পার্টি চার্জ নেই · মিরপুর, ঢাকা',
+      cartSubtitle: 'মোড়ক (MOROK) · কোনো থার্ড-পার্টি চার্জ নেই · মিরপুর, ঢাকা',
       cartEmptyTitle: 'আপনার ব্যাগ এখনো খালি।',
       cartEmptyDesc: 'মেনু, রিজিওনাল ড্রপস বা ৪০০ গ্রাম দই জার থেকে খাবার যোগ করে মিরপুর ডেলিভারি স্লট নিশ্চিত করুন।',
       browseMenu: 'মেনু দেখুন',
-      addToBag: '+ যোগ করুন',
+      addToBag: 'কার্টে যোগ করুন',
       preOrderTag: 'প্রি-অর্ডার',
       reserveSlot: 'স্লট বুক করুন',
       leftInBatch: '{n}টি বাকি',

@@ -30,6 +30,9 @@
   var HERO_SLIDES = Array.isArray(DATA.heroSlides) ? DATA.heroSlides : [];
   var FOOD_MISSIONS = Array.isArray(DATA.foodMissions) ? DATA.foodMissions : [];
   var MENU_CATEGORIES = Array.isArray(DATA.menuCategories) ? DATA.menuCategories : [];
+  var PASTA_SUB_FILTERS = Array.isArray(DATA.pastaSubFilters) ? DATA.pastaSubFilters : [];
+  var PASTA_UPSELL = DATA.pastaUpsell || null;
+  var PASTA_IMAGE_MAP = DATA.pastaImageMap || {};
   var MENU_ITEMS = Array.isArray(DATA.menuItems) ? DATA.menuItems : [];
   var CART_UPSELLS = Array.isArray(DATA.cartUpsells) ? DATA.cartUpsells : [];
   var MIRPUR_ZONES = Array.isArray(DATA.mirpurZones) ? DATA.mirpurZones : [];
@@ -42,6 +45,7 @@
   var heroActiveIndex = 0;
   var heroSyncLangFn = null;
   var activeMenuCategory = 'all';
+  var activePastaSubFilter = 'all';
   var activeDropId = STORE.activeDropId || 'RD-01';
   var activeRecipeCode = RECIPES[0] ? RECIPES[0].code : 'HH-S01';
   var activeSopBatchByRecipe = {};
@@ -272,7 +276,9 @@
 
     renderMissionsStrip(normalized);
     renderMenuTabs(normalized);
+    renderMenuSubFilters(normalized);
     renderMenuGrid(normalized);
+    renderMenuUpsellNote(normalized);
     renderRegionalDropsSpotlight(normalized);
     renderRecipesSection(normalized);
     syncJarReturnControls(normalized);
@@ -436,10 +442,7 @@
           adjustCartQty(item.code, 1, true);
           openCartDrawer();
         } else {
-          activeMenuCategory = item.category || 'all';
-          renderMissionsStrip(l);
-          renderMenuTabs(l);
-          renderMenuGrid(l);
+          selectMenuCategory(item.category || 'all', l);
           scrollToTargetId('menu');
           showToast(ui.soldOut || 'Batch Full', '!');
         }
@@ -447,10 +450,7 @@
       }
 
       if (action.type === 'filterMenu') {
-        activeMenuCategory = action.category || 'all';
-        renderMissionsStrip(l);
-        renderMenuTabs(l);
-        renderMenuGrid(l);
+        selectMenuCategory(action.category || 'all', l);
         scrollToTargetId('menu');
         return;
       }
@@ -787,11 +787,7 @@
       btn.appendChild(body);
 
       btn.addEventListener('click', function () {
-        activeMenuCategory = mission.category;
-        var curL = currentLang();
-        renderMissionsStrip(curL);
-        renderMenuTabs(curL);
-        renderMenuGrid(curL);
+        selectMenuCategory(mission.category, currentLang());
         scrollToTargetId('menu');
       });
 
@@ -804,6 +800,17 @@
   // ---------------------------------------------------------
   // Categorized Menu, Live Cart & Slide-Out WhatsApp Checkout
   // ---------------------------------------------------------
+  function selectMenuCategory(categoryId, lang) {
+    activeMenuCategory = categoryId || 'all';
+    activePastaSubFilter = 'all';
+    var l = lang || currentLang();
+    renderMissionsStrip(l);
+    renderMenuTabs(l);
+    renderMenuSubFilters(l);
+    renderMenuGrid(l);
+    renderMenuUpsellNote(l);
+  }
+
   function renderMenuTabs(lang) {
     var tabsEl = document.getElementById('menu-category-tabs');
     if (!tabsEl || !MENU_CATEGORIES.length) return;
@@ -820,14 +827,88 @@
       btn.textContent = l === 'bn' ? cat.labelBn : cat.labelEn;
       btn.addEventListener('click', function () {
         if (activeMenuCategory === cat.id) return;
-        activeMenuCategory = cat.id;
-        var curL = currentLang();
-        renderMissionsStrip(curL);
-        renderMenuTabs(curL);
-        renderMenuGrid(curL);
+        selectMenuCategory(cat.id, currentLang());
       });
       tabsEl.appendChild(btn);
     });
+  }
+
+  function renderMenuSubFilters(lang) {
+    var subEl = document.getElementById('menu-subfilters');
+    if (!subEl) return;
+    var l = lang || currentLang();
+
+    if (activeMenuCategory !== 'pasta-noodles' || !PASTA_SUB_FILTERS.length) {
+      subEl.hidden = true;
+      subEl.innerHTML = '';
+      return;
+    }
+
+    subEl.hidden = false;
+    subEl.innerHTML = '';
+
+    PASTA_SUB_FILTERS.forEach(function (sub) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var isActive = activePastaSubFilter === sub.id;
+      btn.className = 'subfilter-btn' + (isActive ? ' active' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.setAttribute('data-subfilter', sub.id);
+      btn.textContent = l === 'bn' ? sub.labelBn : sub.labelEn;
+      btn.addEventListener('click', function () {
+        if (activePastaSubFilter === sub.id) return;
+        activePastaSubFilter = sub.id;
+        var curL = currentLang();
+        renderMenuSubFilters(curL);
+        renderMenuGrid(curL);
+      });
+      subEl.appendChild(btn);
+    });
+  }
+
+  function renderMenuUpsellNote(lang) {
+    var upsellEl = document.getElementById('menu-upsell-note');
+    if (!upsellEl) return;
+    var l = lang || currentLang();
+
+    var showUpsell = PASTA_UPSELL && (activeMenuCategory === 'pasta-noodles' || activeMenuCategory === 'all');
+    if (!showUpsell) {
+      upsellEl.hidden = true;
+      upsellEl.innerHTML = '';
+      return;
+    }
+
+    upsellEl.hidden = false;
+    upsellEl.innerHTML = '';
+
+    var textWrap = document.createElement('div');
+    textWrap.className = 'menu-upsell-copy';
+
+    var tag = document.createElement('span');
+    tag.className = 'menu-upsell-tag';
+    tag.textContent = l === 'bn' ? 'কম্পো সাজেশন' : 'COMPLETE BOX';
+
+    var msg = document.createElement('p');
+    msg.className = 'menu-upsell-text';
+    msg.textContent = l === 'bn' ? PASTA_UPSELL.textBn : PASTA_UPSELL.textEn;
+
+    textWrap.appendChild(tag);
+    textWrap.appendChild(msg);
+
+    upsellEl.appendChild(textWrap);
+
+    var rollItem = PASTA_UPSELL.sku ? getMenuItem(PASTA_UPSELL.sku) : null;
+    if (rollItem && getRemainingForItem(rollItem) > 0) {
+      var addUpsellBtn = document.createElement('button');
+      addUpsellBtn.type = 'button';
+      addUpsellBtn.className = 'btn btn-sm menu-upsell-btn';
+      addUpsellBtn.textContent = l === 'bn' ? PASTA_UPSELL.ctaBn : PASTA_UPSELL.ctaEn;
+      addUpsellBtn.addEventListener('click', function () {
+        adjustCartQty(rollItem.code, 1, true);
+      });
+      upsellEl.appendChild(addUpsellBtn);
+    }
   }
 
   function renderMenuGrid(lang) {
@@ -837,7 +918,11 @@
     var ui = getUi(l);
 
     var filtered = MENU_ITEMS.filter(function (item) {
-      return activeMenuCategory === 'all' || item.category === activeMenuCategory;
+      if (activeMenuCategory !== 'all' && item.category !== activeMenuCategory) return false;
+      if (activeMenuCategory === 'pasta-noodles' && activePastaSubFilter !== 'all') {
+        return item.subCategory === activePastaSubFilter;
+      }
+      return true;
     });
 
     gridEl.innerHTML = '';
@@ -845,9 +930,15 @@
       var qtyInCart = getCartQty(item.code);
       var remainingNow = getRemainingForItem(item);
       var isLow = remainingNow > 0 && remainingNow <= 4;
-      var itemName = l === 'bn' ? item.nameBn : item.nameEn;
+      var itemNamePrimary = l === 'bn' ? item.nameBn : item.nameEn;
+      var itemNameSecondary = l === 'bn' ? item.nameEn : item.nameBn;
       var itemDesc = l === 'bn' ? item.descBn : item.descEn;
-      var portion = l === 'bn' ? item.portionBn : item.portionEn;
+      var packagingText = l === 'bn'
+        ? (item.packagingBn || item.portionBn)
+        : (item.packagingEn || item.portionEn);
+      var badgeText = l === 'bn' ? item.badgeBn : item.badgeEn;
+      var subCatText = l === 'bn' ? item.subCategoryLabelBn : item.subCategoryLabelEn;
+      var imgSrc = PASTA_IMAGE_MAP[item.code] || item.image;
 
       var card = document.createElement('article');
       card.className = 'card menu-card';
@@ -881,8 +972,8 @@
       imgPh.appendChild(stockPill);
 
       var img = document.createElement('img');
-      img.src = item.image;
-      img.alt = item.alt || itemName;
+      img.src = imgSrc;
+      img.alt = item.alt || itemNamePrimary;
       img.loading = 'lazy';
       img.setAttribute('referrerpolicy', 'no-referrer');
       img.onerror = function () { this.style.display = 'none'; };
@@ -891,35 +982,69 @@
       var fallback = document.createElement('div');
       fallback.className = 'ph-fallback';
       fallback.innerHTML = '<div><div class="dot"></div><span class="ph-label1">' + item.code + '</span><span class="ph-label2"></span></div>';
-      fallback.querySelector('.ph-label2').textContent = itemName;
+      fallback.querySelector('.ph-label2').textContent = itemNamePrimary;
       imgPh.appendChild(fallback);
 
       // Body
       var body = document.createElement('div');
       body.className = 'card-body';
 
-      var head = document.createElement('div');
-      head.className = 'card-head';
+      // Meta row: SKU badge + Sub-category label + Tag badge
+      var metaRow = document.createElement('div');
+      metaRow.className = 'menu-card-meta';
 
-      var titleWrap = document.createElement('div');
+      var metaLeft = document.createElement('div');
+      metaLeft.className = 'menu-card-meta-left';
+
+      var skuBadge = document.createElement('span');
+      skuBadge.className = 'menu-sku-badge';
+      skuBadge.textContent = item.code;
+      metaLeft.appendChild(skuBadge);
+
+      if (subCatText) {
+        var subLabel = document.createElement('span');
+        subLabel.className = 'menu-subcat-label';
+        subLabel.textContent = subCatText;
+        metaLeft.appendChild(subLabel);
+      }
+
+      metaRow.appendChild(metaLeft);
+
+      if (badgeText) {
+        var tagBadge = document.createElement('span');
+        tagBadge.className = 'menu-tag-badge ' + (item.badgeTone === 'green' ? 'is-green' : 'is-red');
+        tagBadge.textContent = badgeText;
+        metaRow.appendChild(tagBadge);
+      }
+
+      // Title block (EN + BN bilingual)
+      var titleBlock = document.createElement('div');
+      titleBlock.className = 'menu-title-block';
+
       var h3 = document.createElement('h3');
-      h3.textContent = itemName;
-      var portionEl = document.createElement('span');
-      portionEl.className = 'menu-portion';
-      portionEl.textContent = portion;
-      titleWrap.appendChild(h3);
-      titleWrap.appendChild(portionEl);
+      h3.textContent = itemNamePrimary;
+      titleBlock.appendChild(h3);
 
-      var codeEl = document.createElement('span');
-      codeEl.className = 'code';
-      codeEl.textContent = item.code;
+      if (itemNameSecondary && itemNameSecondary !== itemNamePrimary) {
+        var secondaryTitle = document.createElement('p');
+        secondaryTitle.className = 'menu-title-secondary';
+        secondaryTitle.textContent = itemNameSecondary;
+        titleBlock.appendChild(secondaryTitle);
+      }
 
-      head.appendChild(titleWrap);
-      head.appendChild(codeEl);
-
+      // Short 1-line description
       var descEl = document.createElement('p');
-      descEl.className = 'description';
+      descEl.className = 'description menu-desc-oneline';
       descEl.textContent = itemDesc;
+      descEl.title = itemDesc;
+
+      // Packaging note
+      var packagingEl = document.createElement('div');
+      packagingEl.className = 'menu-packaging-note';
+      var pkgLabel = document.createElement('span');
+      pkgLabel.className = 'menu-packaging-text';
+      pkgLabel.textContent = packagingText;
+      packagingEl.appendChild(pkgLabel);
 
       var footer = document.createElement('div');
       footer.className = 'menu-card-footer';
@@ -936,7 +1061,7 @@
         var minusBtn = document.createElement('button');
         minusBtn.type = 'button';
         minusBtn.className = 'stepper-btn';
-        minusBtn.setAttribute('aria-label', 'Decrease ' + itemName);
+        minusBtn.setAttribute('aria-label', 'Decrease ' + itemNamePrimary);
         minusBtn.textContent = '−';
         minusBtn.addEventListener('click', function () {
           adjustCartQty(item.code, -1);
@@ -949,7 +1074,7 @@
         var plusBtn = document.createElement('button');
         plusBtn.type = 'button';
         plusBtn.className = 'stepper-btn';
-        plusBtn.setAttribute('aria-label', 'Increase ' + itemName);
+        plusBtn.setAttribute('aria-label', 'Increase ' + itemNamePrimary);
         plusBtn.textContent = '+';
         plusBtn.disabled = remainingNow <= 0;
         plusBtn.addEventListener('click', function () {
@@ -964,7 +1089,7 @@
         var addBtn = document.createElement('button');
         addBtn.type = 'button';
         addBtn.className = 'btn btn-primary btn-sm menu-add-btn';
-        addBtn.textContent = ui.addToBag || '+ Add to Bag';
+        addBtn.textContent = ui.addToBag || 'Add to Cart';
         addBtn.addEventListener('click', function () {
           adjustCartQty(item.code, 1, true);
         });
@@ -976,8 +1101,10 @@
         footer.appendChild(soldLabel);
       }
 
-      body.appendChild(head);
+      body.appendChild(metaRow);
+      body.appendChild(titleBlock);
       body.appendChild(descEl);
+      body.appendChild(packagingEl);
       body.appendChild(footer);
 
       card.appendChild(imgPh);
@@ -1147,11 +1274,7 @@
     allDropsBtn.className = 'btn btn-secondary';
     allDropsBtn.textContent = l === 'bn' ? 'সব ৪টি ড্রপ দেখুন' : 'View All 4 Drops';
     allDropsBtn.addEventListener('click', function () {
-      activeMenuCategory = 'regional-drops';
-      var curL = currentLang();
-      renderMissionsStrip(curL);
-      renderMenuTabs(curL);
-      renderMenuGrid(curL);
+      selectMenuCategory('regional-drops', currentLang());
       scrollToTargetId('menu');
     });
 
@@ -1275,11 +1398,7 @@
 
     if (filterLink) {
       filterLink.addEventListener('click', function () {
-        activeMenuCategory = 'doi-jars';
-        var l = currentLang();
-        renderMissionsStrip(l);
-        renderMenuTabs(l);
-        renderMenuGrid(l);
+        selectMenuCategory('doi-jars', currentLang());
         scrollToTargetId('menu');
       });
     }
@@ -1727,7 +1846,7 @@
     var zoneName = l === 'bn' ? totals.zone.nameBn : totals.zone.nameEn;
 
     var lines = [];
-    lines.push('*HANDS & HEAD FOOD — Direct Order (Mirpur)*');
+    lines.push('*MOROK / মোড়ক (HANDS & HEAD FOOD) — Direct Order (Mirpur)*');
     lines.push('');
     lines.push('*Items:*');
     totals.items.forEach(function (entry) {
@@ -2550,10 +2669,7 @@
         adjustCartQty(mappedMenuItem.code, 1, true);
         openCartDrawer();
       } else {
-        if (mappedMenuItem) activeMenuCategory = mappedMenuItem.category;
-        renderMissionsStrip(curL);
-        renderMenuTabs(curL);
-        renderMenuGrid(curL);
+        selectMenuCategory(mappedMenuItem ? mappedMenuItem.category : 'all', curL);
         scrollToTargetId('menu');
       }
     });
@@ -2564,10 +2680,7 @@
     menuLinkBtn.textContent = l === 'bn' ? 'মেনুতে দেখুন' : 'View in Menu';
     menuLinkBtn.addEventListener('click', function () {
       var curL = currentLang();
-      if (mappedMenuItem) activeMenuCategory = mappedMenuItem.category;
-      renderMissionsStrip(curL);
-      renderMenuTabs(curL);
-      renderMenuGrid(curL);
+      selectMenuCategory(mappedMenuItem ? mappedMenuItem.category : 'all', curL);
       scrollToTargetId('menu');
     });
 

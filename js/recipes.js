@@ -469,15 +469,15 @@ window.RECIPES_DATA = [
   },
 
   {
-    code: 'HH-TP01',
-    menuCode: 'HH-TP01',
-    image: 'src/assets/images/recipe_tuna_pasta_1798231390962.jpg',
-    batchSizeEn: '1 bowl (350g)',
-    batchSizeBn: '১ বোল (৩৫০ গ্রাম)',
-    nameEn: 'Signature Tuna Pasta',
-    nameBn: 'সিগনেচার টুনা পাস্তা',
-    subtitleEn: 'Al dente pasta tossed with flaky tuna, Arla cream cheese, mozzarella & pure ghee aroma.',
-    subtitleBn: 'টুনা মাছ, আরলা ক্রিম চিজ, মোজারেলা ও খাঁটি ঘিয়ের সুবাসে তৈরি ক্রিমি পাস্তা বোল।',
+    code: 'NP-01',
+    menuCode: 'NP-01',
+    image: '/images/pasta/np-01-tuna-cream-pasta.jpg',
+    batchSizeEn: 'Oven-Broiled Foil Tray',
+    batchSizeBn: 'ওভেন-ব্রয়েলড ফয়েল ট্রে',
+    nameEn: 'Garlic-Chili Tuna Cream Pasta',
+    nameBn: 'গার্লিক-চিলি টুনা ক্রিম পাস্তা',
+    subtitleEn: 'Signature butter-and-ghee cooked tuna pasta loaded with crushed garlic, green chili, velvety cream sauce, and broiled mozzarella crust.',
+    subtitleBn: 'বাটার ও ঘিতে ভাজা রসুন-কাঁচামরিচে লোডেড টুনা ক্রিম পাস্তা, উপরে ব্রয়েলড মোজারেলা।',
     publicView: {
       storyEn: 'Comfort pasta meets Bangladeshi kitchen aromatics: tender canned tuna chunks folded into velvety Arla cream cheese, stretchy mozzarella, tangy sour curd balance, sautéed onions and garlic, fresh red and green chillies, cracked black pepper, and a generous swirl of pure cow ghee.',
       storyBn: 'দেশি সুবাস ও ক্রিমি পাস্তার এক অনন্য মেলবন্ধন। ক্যানড টুনা মাছের ফ্লেকস, আরলা ক্রিম চিজ, মোজারেলা, সামান্য টক দই, ভাজা পেঁয়াজ-রসুন, লাল ও সবুজ কাঁচা মরিচ এবং খাঁটি গাওয়া ঘিয়ের অ্যারোমায় তৈরি।',
@@ -509,11 +509,11 @@ window.RECIPES_DATA = [
     sopView: {
       batches: [
         {
-          id: 'HH-TP01-SINGLE',
-          tabLabelEn: 'Single Bowl Batch (HH-TP01)',
-          tabLabelBn: 'সিঙ্গেল বোল ব্যাচ (HH-TP01)',
-          yieldEn: 'Target Yield: 1 × 350g Hot Thermal Bowl',
-          yieldBn: 'লক্ষ্যমাত্রা: ১টি ৩৫০ গ্রাম গরম থার্মাল বোল',
+          id: 'NP-01-SINGLE',
+          tabLabelEn: 'Single Foil Tray (NP-01)',
+          tabLabelBn: 'সিঙ্গেল ফয়েল ট্রে ব্যাচ (NP-01)',
+          yieldEn: 'Target Yield: 1 × Oven-Broiled Foil Tray',
+          yieldBn: 'লক্ষ্যমাত্রা: ১টি ওভেন-ব্রয়েলড ফয়েল ট্রে',
           tables: [
             {
               titleEn: 'Exact Measured Ingredients (Per Bowl)',

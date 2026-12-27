@@ -35,12 +35,12 @@
     {
       "@type": "FoodEstablishment",
       "@id": "https://food.handsandhead.com/#kitchen",
-      "name": "Hands & Head Food",
-      "alternateName": "Hands & Head ফুড",
+      "name": "MOROK by Hands & Head Food",
+      "alternateName": "মোড়ক (MOROK) — Hands & Head ফুড",
       "url": "https://food.handsandhead.com/",
       "image": "https://food.handsandhead.com/media/cheesecake-001.jpg",
-      "description": "Small-batch cloud kitchen in Mirpur, Dhaka serving Heritage Khichuri, Dhaka Keema Rolls, Bhorta & House Achar, Regional Heritage Drops (Goaland Steamer, Chui Jhal, Shatkora, Mezbani), 400g Glass Jar Mishti Doi, Almond Cheesecake, and pre-order Bengal Fish Heritage.",
-      "servesCuisine": ["Bengali", "Cloud Kitchen", "Regional Bangladeshi Beef", "Artisan Mishti Doi", "Street Rolls", "Desserts"],
+      "description": "MOROK (মোড়ক) by Hands & Head Food — small-batch cloud kitchen in Mirpur, Dhaka serving Pasta & Noodles, Heritage Khichuri, Dhaka Keema Rolls, Bhorta & House Achar, Regional Heritage Drops, 400g Glass Jar Mishti Doi, and Almond Cheesecake.",
+      "servesCuisine": ["Bengali", "Pasta & Noodles", "Cloud Kitchen", "Regional Bangladeshi Beef", "Artisan Mishti Doi", "Street Rolls", "Desserts"],
       "priceRange": "৳৳",
       "acceptsReservations": "True",
       "address": {
@@ -82,8 +82,21 @@
     {
       "@type": "Menu",
       "@id": "https://food.handsandhead.com/#menu",
-      "name": "Hands & Head Food — Mirpur Small-Batch Menu",
+      "name": "MOROK by Hands & Head Food — Mirpur Small-Batch Menu",
       "hasMenuSection": [
+        {
+          "@type": "MenuSection",
+          "name": "Pasta & Noodles (পাস্তা ও নুডলস)",
+          "hasMenuItem": [
+            { "@type": "MenuItem", "name": "Quick Maggi Pro (MP-01)", "offers": { "@type": "Offer", "price": "220", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Creamy Chowmein Fusion (MP-02)", "offers": { "@type": "Offer", "price": "260", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Chili-Garlic Street Noodles (MP-03)", "offers": { "@type": "Offer", "price": "270", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Creamy Pink Sauce Pasta (NP-04)", "offers": { "@type": "Offer", "price": "320", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Spicy Garlic Arrabbiata (NP-03)", "offers": { "@type": "Offer", "price": "330", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Loaded Sausage & Chicken Ball Alfredo (NP-02)", "offers": { "@type": "Offer", "price": "360", "priceCurrency": "BDT" } },
+            { "@type": "MenuItem", "name": "Garlic-Chili Tuna Cream Pasta (NP-01)", "offers": { "@type": "Offer", "price": "420", "priceCurrency": "BDT" } }
+          ]
+        },
         {
           "@type": "MenuSection",
           "name": "Main Course — Heritage Khichuri",
@@ -137,7 +150,6 @@
           "name": "Craving, Night & Desserts",
           "hasMenuItem": [
             { "@type": "MenuItem", "name": "Signature Singara-Chaat", "offers": { "@type": "Offer", "price": "150", "priceCurrency": "BDT" } },
-            { "@type": "MenuItem", "name": "Maggie Pro", "offers": { "@type": "Offer", "price": "180", "priceCurrency": "BDT" } },
             { "@type": "MenuItem", "name": "Signature Almond Cheesecake", "offers": { "@type": "Offer", "price": "280", "priceCurrency": "BDT" } },
             { "@type": "MenuItem", "name": "Chocolate Jar Dessert", "offers": { "@type": "Offer", "price": "220", "priceCurrency": "BDT" } }
           ]
@@ -212,7 +224,7 @@
 
 <header>
   <div class="wrap">
-    <a href="#top" class="logo">HANDS &amp; HEAD <span data-en="FOOD" data-bn="ফুড">FOOD</span></a>
+    <a href="#top" class="logo">MOROK · <strong class="logo-bn">মোড়ক</strong> <span class="logo-sub" data-en="HANDS &amp; HEAD" data-bn="HANDS &amp; HEAD">HANDS &amp; HEAD</span></a>
     <nav aria-label="Primary">
       <a href="#menu" data-en="Menu" data-bn="মেনু">Menu</a>
       <a href="#regional-drops" data-en="Regional Drops" data-bn="রিজিওনাল ড্রপস">Regional Drops</a>
@@ -265,7 +277,7 @@
       <div id="hero-text-stage" class="hero-text-stage" aria-live="polite">
         <div class="hero-meta-row">
           <div class="morok-lockup">
-            <span class="morok-wordmark">MOROK</span>
+            <span class="morok-wordmark" data-en="MOROK · মোড়ক" data-bn="মোড়ক · MOROK">MOROK · মোড়ক</span>
             <span class="morok-sub" data-en="by HANDS &amp; HEAD FOOD" data-bn="by HANDS &amp; HEAD ফুড">by HANDS &amp; HEAD FOOD</span>
           </div>
           <span class="hero-meta-sep" aria-hidden="true">/</span>
@@ -343,7 +355,11 @@
 
       <div id="menu-category-tabs" class="menu-filters" role="tablist" aria-label="Menu categories"></div>
 
+      <div id="menu-subfilters" class="menu-subfilters" role="tablist" aria-label="Pasta and Noodles sub-categories" hidden></div>
+
       <div id="menu-grid" class="grid3 menu-grid"></div>
+
+      <div id="menu-upsell-note" class="menu-upsell-note" hidden></div>
     </div>
   </section>
 
@@ -757,30 +773,59 @@
           </div>
         </article>
 
-        <!-- 00G: Maggie Pro (Current) -->
+        <!-- 00G: Quick Maggi Pro (Current) -->
         <article class="gallery-card"
                  data-category="current"
-                 data-img="src/assets/images/hero_maggie_pro_1798227984188.jpg"
-                 data-badge-en="HH-M01 · Night Craving" data-badge-bn="HH-M01 · রাতের ক্রেভিং"
-                 data-title-en="Maggie Pro Comfort Bowl" data-title-bn="ম্যাগি প্রো কমফোর্ট বোল"
-                 data-desc-en="Upgraded comfort noodles tossed in house garlic–chilli oil, slow-cooked protein, creamy richness, and bold spices."
-                 data-desc-bn="নিজস্ব গার্লিক-চিলি অয়েল, প্রোটিন, ক্রিমি টেক্সচার ও স্পেশাল মসলার ব্যালান্সে আপগ্রেডেড নুডলস বোল।"
-                 data-spec1-k-en="Price" data-spec1-k-bn="দাম" data-spec1-v-en="৳180" data-spec1-v-bn="৳১৮০"
-                 data-spec2-k-en="Batch Cap" data-spec2-k-bn="ব্যাচ" data-spec2-v-en="16 bowls daily" data-spec2-v-bn="দৈনিক ১৬ বোল"
-                 data-spec3-k-en="Oil Base" data-spec3-k-bn="বেস" data-spec3-v-en="House Garlic-Chilli Oil" data-spec3-v-bn="গার্লিক-চিলি অয়েল">
+                 data-img="/images/pasta/mp-01-quick-maggi-pro.jpg"
+                 data-badge-en="MP-01 · Night Craving" data-badge-bn="MP-01 · নাইট ক্রেভিং"
+                 data-title-en="Quick Maggi Pro" data-title-bn="কুইক ম্যাগি প্রো"
+                 data-desc-en="Slow-simmered milk &amp; cream masala noodles topped with melted mozzarella and a 7-minute jammy soft-boiled egg."
+                 data-desc-bn="দুধ-ক্রিম মশলায় রান্না ম্যাগি, উপরে গলানো মোজারেলা চিজ ও ৭ মিনিটের সফট-বয়েলড ডিম।"
+                 data-spec1-k-en="Price" data-spec1-k-bn="দাম" data-spec1-v-en="৳220" data-spec1-v-bn="৳২২০"
+                 data-spec2-k-en="Packaging" data-spec2-k-bn="প্যাকেজিং" data-spec2-v-en="650ml Vented Kraft Bowl" data-spec2-v-bn="৬৫০ মি.লি. ভেন্টেড ক্রাফট বোল"
+                 data-spec3-k-en="Sub-Category" data-spec3-k-bn="ধরন" data-spec3-v-en="Noodles Bowl" data-spec3-v-bn="নুডলস বোল">
           <div class="gallery-img-wrap aspect-43">
-            <span class="gallery-badge" data-en="HH-M01 · Night" data-bn="HH-M01 · রাত">HH-M01 · Night</span>
+            <span class="gallery-badge" data-en="MP-01 · Night Craving" data-bn="MP-01 · নাইট ক্রেভিং">MP-01 · Night Craving</span>
             <div class="gallery-zoom-hint" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
             </div>
-            <img src="src/assets/images/hero_maggie_pro_1798227984188.jpg" alt="Maggie Pro upgraded noodle bowl" loading="lazy" onerror="this.style.display='none';">
-            <div class="ph-fallback"><div><div class="dot"></div><span class="ph-label1">HH-M01</span><span class="ph-label2" data-en="Maggie Pro" data-bn="ম্যাগি প্রো">Maggie Pro</span></div></div>
+            <img src="/images/pasta/mp-01-quick-maggi-pro.jpg" alt="Quick Maggi Pro served in 650ml vented kraft bowl" loading="lazy" onerror="this.style.display='none';">
+            <div class="ph-fallback"><div><div class="dot"></div><span class="ph-label1">MP-01</span><span class="ph-label2" data-en="Quick Maggi Pro" data-bn="কুইক ম্যাগি প্রো">Quick Maggi Pro</span></div></div>
           </div>
           <div class="gallery-info">
-            <h3 data-en="Maggie Pro Comfort Bowl" data-bn="ম্যাগি প্রো কমফোর্ট বোল">Maggie Pro Comfort Bowl</h3>
-            <p class="note" data-en="Creamy spiced noodle bowl finished with smoky house garlic–chilli oil." data-bn="স্মোকি গার্লিক-চিলি অয়েল ও ক্রিমি মসলায় তৈরি রাতের ক্রেভিং বোল।">Creamy spiced noodle bowl finished with smoky house garlic–chilli oil.</p>
+            <h3 data-en="Quick Maggi Pro" data-bn="কুইক ম্যাগি প্রো">Quick Maggi Pro</h3>
+            <p class="note" data-en="Slow-simmered milk &amp; cream masala noodles with melted mozzarella and 7-minute jammy egg." data-bn="দুধ-ক্রিম মশলায় রান্না ম্যাগি, উপরে গলানো মোজারেলা চিজ ও সফট-বয়েলড ডিম।">Slow-simmered milk &amp; cream masala noodles with melted mozzarella and 7-minute jammy egg.</p>
             <div class="gallery-meta">
-              <span data-en="Craving &amp; Night" data-bn="ক্রেভিং ও রাত">Craving &amp; Night</span>
+              <span data-en="Pasta &amp; Noodles" data-bn="পাস্তা ও নুডলস">Pasta &amp; Noodles</span>
+              <span class="action-text" data-en="View Detail →" data-bn="বিস্তারিত দেখুন →">View Detail →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 00H: Garlic-Chili Tuna Cream Pasta (Current) -->
+        <article class="gallery-card"
+                 data-category="current"
+                 data-img="/images/pasta/np-01-tuna-cream-pasta.jpg"
+                 data-badge-en="NP-01 · Chef's Signature" data-badge-bn="NP-01 · শেফস সিগনেচার"
+                 data-title-en="Garlic-Chili Tuna Cream Pasta" data-title-bn="গার্লিক-চিলি টুনা ক্রিম পাস্তা"
+                 data-desc-en="Signature butter-and-ghee cooked tuna pasta loaded with crushed garlic, green chili, velvety cream sauce, and broiled mozzarella crust."
+                 data-desc-bn="বাটার ও ঘিতে ভাজা রসুন-কাঁচামরিচে লোডেড টুনা ক্রিম পাস্তা, উপরে ব্রয়েলড মোজারেলা।"
+                 data-spec1-k-en="Price" data-spec1-k-bn="দাম" data-spec1-v-en="৳420" data-spec1-v-bn="৳৪২০"
+                 data-spec2-k-en="Packaging" data-spec2-k-bn="প্যাকেজিং" data-spec2-v-en="Oven-Broiled Foil Tray" data-spec2-v-bn="ওভেন-ব্রয়েলড ফয়েল ট্রে"
+                 data-spec3-k-en="Sub-Category" data-spec3-k-bn="ধরন" data-spec3-v-en="Baked Pasta" data-spec3-v-bn="বেকড পাস্তা">
+          <div class="gallery-img-wrap aspect-43">
+            <span class="gallery-badge" data-en="NP-01 · Signature" data-bn="NP-01 · সিগনেচার">NP-01 · Signature</span>
+            <div class="gallery-zoom-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+            </div>
+            <img src="/images/pasta/np-01-tuna-cream-pasta.jpg" alt="Garlic-Chili Tuna Cream Pasta baked in oven-broiled foil tray" loading="lazy" onerror="this.style.display='none';">
+            <div class="ph-fallback"><div><div class="dot"></div><span class="ph-label1">NP-01</span><span class="ph-label2" data-en="Tuna Cream Pasta" data-bn="টুনা ক্রিম পাস্তা">Tuna Cream Pasta</span></div></div>
+          </div>
+          <div class="gallery-info">
+            <h3 data-en="Garlic-Chili Tuna Cream Pasta" data-bn="গার্লিক-চিলি টুনা ক্রিম পাস্তা">Garlic-Chili Tuna Cream Pasta</h3>
+            <p class="note" data-en="Butter-and-ghee cooked tuna pasta with crushed garlic, green chili &amp; broiled mozzarella." data-bn="বাটার ও ঘিতে ভাজা রসুন-কাঁচামরিচে লোডেড টুনা ক্রিম পাস্তা, উপরে ব্রয়েলড মোজারেলা।">Butter-and-ghee cooked tuna pasta with crushed garlic, green chili &amp; broiled mozzarella.</p>
+            <div class="gallery-meta">
+              <span data-en="Baked Pasta" data-bn="বেকড পাস্তা">Baked Pasta</span>
               <span class="action-text" data-en="View Detail →" data-bn="বিস্তারিত দেখুন →">View Detail →</span>
             </div>
           </div>
@@ -2058,7 +2103,7 @@
 <footer>
   <div class="wrap footer-grid">
     <div class="footer-brand-col">
-      <p class="brand">HANDS &amp; HEAD <span data-en="FOOD" data-bn="ফুড">FOOD</span></p>
+      <p class="brand">MOROK · মোড়ক <span data-en="by HANDS &amp; HEAD FOOD" data-bn="by HANDS &amp; HEAD ফুড">by HANDS &amp; HEAD FOOD</span></p>
       <p class="sub" id="footer-hours" data-en="Daily Batches · 12:30 PM – 9:30 PM · Mirpur, Dhaka" data-bn="দৈনিক ব্যাচ · দুপুর ১২:৩০ – রাত ৯:৩০ · মিরপুর, ঢাকা">Daily Batches · 12:30 PM – 9:30 PM · Mirpur, Dhaka</p>
       <p class="footer-legal" id="footer-legal" data-en="Small-batch home kitchen operating in Mirpur, Dhaka. Direct pre-order slots confirmed upon advance payment or WhatsApp verification." data-bn="মিরপুর, ঢাকায় পরিচালিত ক্ষুদ্র-ব্যাচ হোম কিচেন। অগ্রিম পেমেন্ট বা WhatsApp ভেরিফিকেশনের পর স্লট নিশ্চিত করা হয়।">Small-batch home kitchen operating in Mirpur, Dhaka. Direct pre-order slots confirmed upon advance payment or WhatsApp verification.</p>
     </div>
@@ -2069,7 +2114,7 @@
       <a href="#faq" class="footer-link-pill" data-en="Mirpur Zone FAQ" data-bn="মিরপুর FAQ">Mirpur Zone FAQ</a>
     </div>
 
-    <p class="copy">© <span id="year">2026</span> HANDS &amp; HEAD FOOD — <span data-en="Mirpur, Dhaka" data-bn="মিরপুর, ঢাকা">Mirpur, Dhaka</span></p>
+    <p class="copy">© <span id="year">2026</span> MOROK (মোড়ক) by HANDS &amp; HEAD FOOD — <span data-en="Mirpur, Dhaka" data-bn="মিরপুর, ঢাকা">Mirpur, Dhaka</span></p>
   </div>
 </footer>
 
