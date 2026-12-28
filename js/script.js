@@ -112,8 +112,9 @@
       categoryLabelEn: 'Roll',
       categoryLabelBn: 'রোল',
       image: '/assets/aistudio/Gemini_Generated_Image_28__1999484f.jpeg',
-      objectPosition: '50% 18%',
+      objectPosition: '50% 8%',
       accent: '#D62828',
+      surface: '#241717',
       fallbackPrice: 195,
       alt: 'Smiling woman holding crisp Dhaka Chicken Roll in signature মোড়ক wrap',
       titleEn: 'Crisp. Flaky. Wrapped.',
@@ -126,8 +127,9 @@
       categoryLabelEn: 'Noodles',
       categoryLabelBn: 'নুডলস',
       image: '/assets/aistudio/Gemini_Generated_Image_29__4fdb3a83.jpeg',
-      objectPosition: '50% 18%',
+      objectPosition: '50% 8%',
       accent: '#0F5A42',
+      surface: '#112621',
       fallbackPrice: 270,
       alt: 'Smiling woman lifting steaming Chili-Garlic Street Noodles from kraft মোড়ক bowl',
       titleEn: 'Street Heat, Bowl Ready.',
@@ -140,8 +142,9 @@
       categoryLabelEn: 'Sandwich',
       categoryLabelBn: 'স্যান্ডউইচ',
       image: '/assets/aistudio/Gemini_Generated_Image_30__e8f43c02.jpeg',
-      objectPosition: '50% 16%',
+      objectPosition: '50% 8%',
       accent: '#C6AA88',
+      surface: '#231D15',
       fallbackPrice: 195,
       alt: 'Smiling woman enjoying butter-toasted Keema-Egg Melt in মোড়ক belt',
       titleEn: 'Melted to the Edge.',
@@ -154,8 +157,9 @@
       categoryLabelEn: 'Khichuri',
       categoryLabelBn: 'খিচুড়ি',
       image: '/assets/aistudio/Gemini_Generated_Image_31__2e3b1f65.jpeg',
-      objectPosition: '50% 18%',
+      objectPosition: '50% 8%',
       accent: '#B54A30',
+      surface: '#251914',
       fallbackPrice: 350,
       alt: 'Smiling woman holding white plate of Jhorjhore Khichuri and Beef Bhuna with মোড়ক card',
       titleEn: 'Jhorjhore, Never Mushy.',
@@ -168,14 +172,64 @@
       categoryLabelEn: 'Dessert',
       categoryLabelBn: 'ডেজার্ট',
       image: '/assets/aistudio/Gemini_Generated_Image_32__05b3a937.jpeg',
-      objectPosition: '50% 16%',
-      accent: '#1E1A18',
+      objectPosition: '50% 8%',
+      accent: '#D62828',
+      surface: '#1E1A18',
       fallbackPrice: 280,
       alt: 'Smiling woman holding spoonful of Royal Nut Cheesecake with মোড়ক box',
       titleEn: 'Ruby. Creamy. Royal.',
       titleBn: 'রয়্যাল নাট চিজকেক',
       subtitleEn: 'Royal Nut Cheesecake Slice • ৳280',
       subtitleBn: 'রয়্যাল নাট চিজকেক স্লাইস • ৳২৮০'
+    },
+    {
+      sku: 'MOROK',
+      isBrandSlide: true,
+      ctaTargetId: 'how-we-make-it',
+      categoryLabelEn: '3-Layer Pack',
+      categoryLabelBn: '৩-স্তর প্যাকিং',
+      priceTextEn: 'Sealed Hot',
+      priceTextBn: 'গরম সিলড',
+      image: '/images/morok-slide-01.jpg',
+      objectPosition: '50% 45%',
+      accent: '#D62828',
+      surface: '#191412',
+      fallbackPrice: 0,
+      alt: 'MOROK aluminum foil inner wrap, kraft sleeve, and Dhaka heritage delivery box',
+      titleEn: 'Wrapped Right, Sealed Hot.',
+      titleBn: 'গরম ও নিখুঁত মোড়ক',
+      subtitleEn: 'Foil inner wrap, branded kraft sleeve, and Dhaka-heritage outer box.',
+      subtitleBn: 'ভেতরে অ্যালুমিনিয়াম ফয়েল, ক্রাফট স্লিভ ও ঢাকাইয়া হেরিটেজ বক্স।'
+    },
+    {
+      sku: 'DJ-01',
+      categoryLabelEn: 'Doi 400g',
+      categoryLabelBn: 'দই ৪০০ গ্রাম',
+      image: '/images/morok-slide-07.jpg',
+      objectPosition: '50% 50%',
+      accent: '#0F5A42',
+      surface: '#162019',
+      fallbackPrice: 240,
+      alt: 'MOROK 400g Glass Jar Classic Mishti Doi with return credit badge',
+      titleEn: 'Zero Plastic. Pure Doi.',
+      titleBn: '৪০০ গ্রাম গ্লাস জার মিষ্টি দই',
+      subtitleEn: 'Classic Mishti Doi • Return empty jar for ৳25 off next order.',
+      subtitleBn: 'ক্লাসিক মিষ্টি দই • খালি জার ফেরতে পরবর্তী অর্ডারে ৳২৫ ছাড়।'
+    },
+    {
+      sku: 'RD-01',
+      categoryLabelEn: 'Regional Drop',
+      categoryLabelBn: 'রিজিওনাল ড্রপ',
+      image: '/images/morok-slide-08.jpg',
+      objectPosition: '50% 50%',
+      accent: '#B54A30',
+      surface: '#211812',
+      fallbackPrice: 390,
+      alt: 'MOROK Goaland Steamer Curry and Chui Jhal Regional Heritage Beef Drops',
+      titleEn: 'Bold Regional Beef Drops.',
+      titleBn: 'রিজিওনাল হেরিটেজ বিফ ড্রপস',
+      subtitleEn: 'Goaland Steamer Curry, Chui Jhal & Shatkora in weekend small batches.',
+      subtitleBn: 'গোয়ালন্দ স্টিমার কারি, চুইঝাল ও সাতকড়া—সীমিত উইকেন্ড ব্যাচে।'
     }
   ];
 
@@ -715,6 +769,7 @@
     }
 
     initHeroCarousel();
+    initNavMoreDropdown();
     initEveryAngleSlider();
     initQuickOrderCatalog();
     initCampaignLightbox();
@@ -849,6 +904,10 @@
       primaryBtn.addEventListener('click', function () {
         var slide = slides[heroActiveIndex];
         if (!slide) return;
+        if (slide.isBrandSlide) {
+          scrollToTargetId(slide.ctaTargetId || 'quick-order-classics');
+          return;
+        }
         var item = getMenuItem(slide.sku);
         var l = currentLang();
         if (item && getRemainingForItem(item) > 0) {
@@ -876,17 +935,33 @@
       if (!slide) return;
       var price = getCampaignPrice(slide.sku, slide.fallbackPrice);
       var cat = lang === 'bn' ? slide.categoryLabelBn : slide.categoryLabelEn;
+      var slideTitle = lang === 'bn' ? slide.titleBn : slide.titleEn;
 
-      heroSection.style.setProperty('--hero-accent', slide.accent || '#D62828');
+      var accentHex = (slide.accent || '#D62828').toUpperCase();
+      var accentInk = accentHex === '#C6AA88' ? '#1E1A18' : '#FFFFFF';
+      heroSection.style.setProperty('--hero-accent', accentHex);
+      heroSection.style.setProperty('--hero-accent-ink', accentInk);
+      heroSection.style.setProperty('--hero-surface', slide.surface || '#1E1A18');
       eyebrowEl.textContent = slide.sku + ' · ' + cat;
       if (priceChipEl) {
-        priceChipEl.textContent = formatBdt(price, lang);
+        priceChipEl.textContent = slide.isBrandSlide
+          ? (lang === 'bn' ? slide.priceTextBn : slide.priceTextEn)
+          : formatBdt(price, lang);
       }
-      titleEl.textContent = lang === 'bn' ? slide.titleBn : slide.titleEn;
+      titleEl.textContent = slideTitle;
       subtitleEl.textContent = lang === 'bn' ? slide.subtitleBn : slide.subtitleEn;
 
+      var capNum = document.getElementById('hero-slide-caption-num');
+      var capTitle = document.getElementById('hero-slide-caption-title');
+      if (capNum) capNum.textContent = lang === 'bn' ? toBengaliDigits(pad2(index + 1)) : pad2(index + 1);
+      if (capTitle) capTitle.textContent = slideTitle;
+
       if (primaryBtn) {
-        primaryBtn.textContent = lang === 'bn' ? 'অর্ডার করুন' : 'Order Now';
+        if (slide.isBrandSlide) {
+          primaryBtn.textContent = lang === 'bn' ? 'প্রসেস দেখুন' : 'See Packaging';
+        } else {
+          primaryBtn.textContent = lang === 'bn' ? 'অর্ডার করুন' : 'Order Now';
+        }
       }
       if (secondaryBtn) {
         secondaryBtn.textContent = lang === 'bn' ? 'মেনু দেখুন' : 'View Menu';
@@ -6196,6 +6271,41 @@
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
         step(1);
+      }
+    });
+  }
+  function initNavMoreDropdown() {
+    var btn = document.getElementById('nav-more-btn');
+    var menu = document.getElementById('nav-more-menu');
+    if (!btn || !menu) return;
+
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menu.hidden = !open;
+      btn.classList.toggle('is-open', open);
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(menu.hidden);
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        btn.focus();
       }
     });
   }

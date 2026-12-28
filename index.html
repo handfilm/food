@@ -236,15 +236,30 @@
 <header>
   <div class="wrap">
     <a href="#top" class="logo">MOROK · <strong class="logo-bn">মোড়ক</strong> <span class="logo-sub" data-en="HANDS &amp; HEAD" data-bn="HANDS &amp; HEAD">HANDS &amp; HEAD</span></a>
-    <nav aria-label="Primary">
+    <nav aria-label="Primary" class="nav-minimal">
       <a href="#menu" data-en="Menu" data-bn="মেনু">Menu</a>
       <a href="#regional-drops" data-en="Regional Drops" data-bn="রিজিওনাল ড্রপস">Regional Drops</a>
       <a href="#doi-400g" data-en="Doi 400g" data-bn="দই ৪০০ গ্রাম">Doi 400g</a>
       <a href="#desserts" data-en="Desserts" data-bn="ডেজার্ট">Desserts</a>
-      <a href="#recipes" data-en="Recipes" data-bn="রেসিপি">Recipes</a>
-      <a href="#food-of-bengal" class="nav-stories" data-en="Story" data-bn="গল্প">Story</a>
-      <a href="#delivery" data-en="Delivery" data-bn="ডেলিভারি">Delivery</a>
-      <a href="/bts" data-en="BTS" data-bn="BTS">BTS</a>
+      <div class="nav-more-wrap">
+        <button id="nav-more-btn"
+                class="nav-more-btn"
+                type="button"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                aria-controls="nav-more-menu">
+          <span data-en="More" data-bn="আরও">More</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div id="nav-more-menu" class="nav-more-menu" role="menu" hidden>
+          <a href="#recipes" role="menuitem" data-en="Recipes" data-bn="রেসিপি">Recipes</a>
+          <a href="#food-of-bengal" class="nav-stories" role="menuitem" data-en="Story" data-bn="গল্প">Story</a>
+          <a href="#delivery" role="menuitem" data-en="Delivery" data-bn="ডেলিভারি">Delivery</a>
+          <a href="/bts" role="menuitem" data-en="BTS" data-bn="BTS">BTS</a>
+        </div>
+      </div>
     </nav>
     <div class="header-actions">
       <a href="/bts" class="mobile-bts-link" data-en="BTS" data-bn="BTS">BTS</a>
@@ -266,34 +281,24 @@
 
 <main>
 
-  <!-- SECTION 1 — FULL-BLEED 5-SLIDE COLORFUL CAMPAIGN HERO SLIDER (SET A) -->
+  <!-- SECTION 1 — 1080p-FITTED 8-SLIDE EDITORIAL HERO SLIDER -->
   <section id="top"
            class="hero morok-hero-slider"
-           style="padding:0; --hero-accent:#D62828;"
+           style="padding:0; --hero-accent:#D62828; --hero-surface:#231817;"
            aria-roledescription="carousel"
            aria-label="MOROK featured campaign dishes">
-    <div id="hero-media-stage" class="hero-bg-stage morok-hero-media">
-      <div class="hero-bg-slide is-active" data-slide-index="0" aria-hidden="false">
-        <img class="hero-bg-img morok-hero-img"
-             style="object-position: 50% 18%;"
-             src="/assets/aistudio/Gemini_Generated_Image_28__1999484f.jpeg"
-             alt="Smiling woman holding crisp Dhaka Chicken Roll in signature মোড়ক wrap"
-             loading="eager"
-             fetchpriority="high"
-             referrerpolicy="no-referrer">
-        <div class="hero-bg-fallback" aria-hidden="true"></div>
-      </div>
-    </div>
+    <div class="morok-hero-shell">
+      <div class="morok-hero-copy-col">
+        <div class="morok-hero-kicker-row">
+          <span class="morok-hero-brand-line"
+                data-en="MOROK / মোড়ক · স্বাদে জড়ানো জীবন"
+                data-bn="মোড়ক / MOROK · স্বাদে জড়ানো জীবন">MOROK / মোড়ক · স্বাদে জড়ানো জীবন</span>
+          <span class="morok-concept-pill morok-concept-dark"
+                data-en="Concept Preview"
+                data-bn="কনসেপ্ট প্রিভিউ">Concept Preview</span>
+        </div>
 
-    <div class="morok-hero-scrim" aria-hidden="true"></div>
-
-    <span class="morok-concept-pill morok-hero-concept"
-          data-en="Concept Preview"
-          data-bn="কনসেপ্ট প্রিভিউ">Concept Preview</span>
-
-    <div class="morok-hero-inner">
-      <div class="morok-hero-panel" role="region" aria-live="polite">
-        <div id="hero-text-stage" class="morok-hero-text">
+        <div id="hero-text-stage" class="morok-hero-text" role="region" aria-live="polite">
           <div class="morok-hero-meta">
             <span id="hero-eyebrow" class="morok-hero-sku">HH-R01 · Roll</span>
             <span class="morok-hero-dot-sep" aria-hidden="true">·</span>
@@ -307,34 +312,53 @@
           <button id="hero-order-btn" class="morok-hero-btn-primary" type="button">Order Now</button>
           <a id="hero-secondary-btn" class="morok-hero-btn-secondary" href="#quick-order-classics">View Menu</a>
         </div>
+
+        <div class="morok-hero-controls" aria-label="Hero slide controls">
+          <div class="morok-hero-arrows">
+            <button id="hero-prev"
+                    class="morok-hero-arrow"
+                    type="button"
+                    aria-label="Previous slide"
+                    data-aria-en="Previous slide"
+                    data-aria-bn="পূর্ববর্তী স্লাইড">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button id="hero-next"
+                    class="morok-hero-arrow"
+                    type="button"
+                    aria-label="Next slide"
+                    data-aria-en="Next slide"
+                    data-aria-bn="পরবর্তী স্লাইড">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div id="hero-dots" class="morok-hero-progress" role="tablist" aria-label="Choose a campaign slide"></div>
+          <span id="hero-counter" class="morok-hero-counter" aria-label="Slide 1 of 8">01 / 08</span>
+        </div>
       </div>
 
-      <div class="morok-hero-controls" aria-label="Hero slide controls">
-        <div class="morok-hero-arrows">
-          <button id="hero-prev"
-                  class="morok-hero-arrow"
-                  type="button"
-                  aria-label="Previous slide"
-                  data-aria-en="Previous slide"
-                  data-aria-bn="পূর্ববর্তী স্লাইড">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-          </button>
-          <button id="hero-next"
-                  class="morok-hero-arrow"
-                  type="button"
-                  aria-label="Next slide"
-                  data-aria-en="Next slide"
-                  data-aria-bn="পরবর্তী স্লাইড">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </button>
+      <div class="morok-hero-media-col">
+        <div id="hero-media-stage" class="morok-hero-media-frame">
+          <div class="hero-bg-slide morok-hero-slide is-active" data-slide-index="0" aria-hidden="false">
+            <img class="hero-bg-img morok-hero-img"
+                 style="object-position: 50% 8%;"
+                 src="/assets/aistudio/Gemini_Generated_Image_28__1999484f.jpeg"
+                 alt="Smiling woman holding crisp Dhaka Chicken Roll in signature মোড়ক wrap"
+                 loading="eager"
+                 fetchpriority="high"
+                 referrerpolicy="no-referrer">
+            <div class="hero-bg-fallback" aria-hidden="true"></div>
+          </div>
         </div>
-
-        <div id="hero-dots" class="morok-hero-progress" role="tablist" aria-label="Choose a campaign slide"></div>
-        <span id="hero-counter" class="morok-hero-counter" aria-label="Slide 1 of 5">01 / 05</span>
+        <div id="hero-slide-caption" class="morok-hero-slide-caption" aria-hidden="true">
+          <span id="hero-slide-caption-num" class="morok-hero-caption-num">01</span>
+          <span id="hero-slide-caption-title" class="morok-hero-caption-title">Crisp. Flaky. Wrapped.</span>
+        </div>
       </div>
     </div>
   </section>

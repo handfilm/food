@@ -6206,143 +6206,173 @@ html, body {
 }
 
 /* ---------------------------------------------------------
-   SECTION 1 — Full-Width Colorful Campaign Hero Slider
+   PRO-MINIMAL TOP BAR — 4 Primary Links + "More ▾" Dropdown
+   --------------------------------------------------------- */
+nav.nav-minimal {
+  gap: 20px;
+}
+
+@media (min-width: 1120px) {
+  nav.nav-minimal {
+    gap: 28px;
+  }
+}
+
+.nav-more-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-more-btn {
+  appearance: none;
+  border: 1px solid rgba(198, 170, 136, 0.7);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 7px 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+html[lang="bn"] .nav-more-btn {
+  font-family: var(--font-bn);
+  letter-spacing: 0.02em;
+}
+
+.nav-more-btn svg {
+  transition: transform 180ms ease;
+}
+
+.nav-more-btn.is-open svg {
+  transform: rotate(180deg);
+}
+
+.nav-more-btn:hover,
+.nav-more-btn.is-open {
+  color: var(--accent-deep);
+  border-color: var(--accent);
+  background: #FFFFFF;
+}
+
+.nav-more-menu[hidden] {
+  display: none;
+}
+
+.nav-more-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  min-width: 176px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #FAF7F1;
+  border: 1px solid rgba(198, 170, 136, 0.72);
+  box-shadow: 0 16px 36px rgba(30, 26, 24, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+
+.nav-more-menu a {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+html[lang="bn"] .nav-more-menu a {
+  font-family: var(--font-bn);
+  letter-spacing: 0.02em;
+}
+
+.nav-more-menu a:hover {
+  background: rgba(15, 90, 66, 0.10);
+  color: var(--accent-deep);
+}
+
+/* ---------------------------------------------------------
+   SECTION 1 — 1080p-Fitted Split Editorial 8-Slide Hero
    --------------------------------------------------------- */
 .hero.morok-hero-slider {
   --hero-accent: #D62828;
+  --hero-accent-ink: #FFFFFF;
+  --hero-surface: #241717;
   position: relative;
   width: 100%;
-  min-height: 70vh;
-  min-height: 70svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  overflow: hidden;
-  background: #1E1A18;
-  touch-action: pan-y;
-}
-
-@media (min-width: 768px) {
-  .hero.morok-hero-slider {
-    min-height: 82vh;
-    min-height: 82svh;
-  }
-}
-
-.morok-hero-media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.morok-hero-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 6200ms cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.morok-hero-slide.is-active {
-  opacity: 1;
-  transform: scale(1);
-  z-index: 1;
-}
-
-.morok-hero-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 18%;
-  display: block;
-}
-
-/* Subtle corner-weighted scrim so text >= 4.5:1 without obscuring face or packaging */
-.morok-hero-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(to top, rgba(30, 26, 24, 0.72) 0%, rgba(30, 26, 24, 0.24) 38%, rgba(30, 26, 24, 0) 64%),
-    radial-gradient(ellipse 60% 55% at 12% 92%, rgba(30, 26, 24, 0.56) 0%, rgba(30, 26, 24, 0) 72%);
-}
-
-.morok-hero-concept {
-  position: absolute;
-  top: 84px;
-  right: 16px;
-  z-index: 5;
+  background: var(--hero-surface);
   color: #F4F0E8;
-  background: rgba(30, 26, 24, 0.72);
-  border: 1px solid rgba(244, 240, 232, 0.24);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  touch-action: pan-y;
+  transition: background-color 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (min-width: 768px) {
-  .morok-hero-concept {
-    top: 96px;
-    right: 28px;
-  }
-}
-
-.morok-hero-inner {
-  position: relative;
-  z-index: 4;
+.morok-hero-shell {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 16px 22px;
+  padding: 88px 16px 28px;
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-direction: column-reverse;
+  gap: 20px;
   align-items: stretch;
 }
 
-@media (min-width: 768px) {
-  .morok-hero-inner {
-    padding: 0 28px 34px;
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
+@media (min-width: 960px) {
+  .morok-hero-shell {
+    padding: 96px 32px 32px;
+    min-height: clamp(560px, 84svh, 790px);
+    height: clamp(560px, 84svh, 790px);
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 36px;
+    align-items: center;
   }
 }
 
-/* Compact translucent lower-left CTA panel */
-.morok-hero-panel {
-  width: 100%;
-  max-width: 440px;
-  padding: 18px 20px;
-  border-radius: 20px;
-  background: rgba(30, 26, 24, 0.80);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(244, 240, 232, 0.16);
-  box-shadow: 0 16px 36px rgba(30, 26, 24, 0.34);
+.morok-hero-copy-col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  border-top: 3px solid var(--hero-accent);
-  transition: border-color 350ms ease;
+  justify-content: center;
+  gap: 18px;
+  min-width: 0;
 }
 
-@media (min-width: 768px) {
-  .morok-hero-panel {
-    padding: 22px 24px;
-    gap: 16px;
-  }
+.morok-hero-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.morok-hero-brand-line {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #C6AA88;
 }
 
 .morok-hero-text {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
   transition: opacity 180ms ease, transform 180ms ease;
 }
 
@@ -6365,10 +6395,10 @@ html, body {
 .morok-hero-sku {
   display: inline-flex;
   align-items: center;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: var(--hero-accent);
-  color: #FFFFFF;
+  color: var(--hero-accent-ink, #FFFFFF);
   font-size: 11px;
   letter-spacing: 0.05em;
   transition: background-color 350ms ease;
@@ -6382,8 +6412,8 @@ html, body {
   font-variant-numeric: tabular-nums;
   color: #F4F0E8;
   background: rgba(244, 240, 232, 0.14);
-  border: 1px solid rgba(244, 240, 232, 0.22);
-  padding: 3px 9px;
+  border: 1px solid rgba(244, 240, 232, 0.24);
+  padding: 4px 10px;
   border-radius: 999px;
   font-size: 11.5px;
 }
@@ -6391,36 +6421,37 @@ html, body {
 .morok-hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: 1.08;
   color: #FFFFFF;
   text-wrap: balance;
 }
 
 html[lang="bn"] .morok-hero-title {
   font-family: var(--font-bn);
-  line-height: 1.24;
+  line-height: 1.22;
 }
 
 .morok-hero-subtitle {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.48;
-  color: rgba(244, 240, 232, 0.90);
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.55;
+  color: rgba(244, 240, 232, 0.86);
+  max-width: 480px;
 }
 
 .morok-hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .morok-hero-btn-primary,
 .morok-hero-btn-secondary {
   min-height: 44px;
-  padding: 0 20px;
+  padding: 0 22px;
   border-radius: 999px;
   font-family: var(--font-body);
   font-size: 13.5px;
@@ -6442,8 +6473,8 @@ html[lang="bn"] .morok-hero-btn-secondary {
 .morok-hero-btn-primary {
   border: none;
   background: var(--hero-accent);
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  color: var(--hero-accent-ink, #FFFFFF);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
 }
 
 .morok-hero-btn-primary:hover {
@@ -6452,40 +6483,31 @@ html[lang="bn"] .morok-hero-btn-secondary {
 }
 
 .morok-hero-btn-secondary {
-  border: 1px solid rgba(244, 240, 232, 0.48);
-  background: rgba(244, 240, 232, 0.14);
+  border: 1px solid rgba(244, 240, 232, 0.45);
+  background: rgba(244, 240, 232, 0.10);
   color: #F4F0E8;
 }
 
 .morok-hero-btn-secondary:hover {
-  background: rgba(244, 240, 232, 0.26);
+  background: rgba(244, 240, 232, 0.22);
   transform: translateY(-1px);
 }
 
 .morok-hero-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: nowrap;
   align-self: flex-start;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: rgba(30, 26, 24, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(244, 240, 232, 0.18);
-}
-
-@media (min-width: 768px) {
-  .morok-hero-controls {
-    align-self: flex-end;
-  }
+  padding-top: 6px;
+  max-width: 100%;
 }
 
 .morok-hero-arrows {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .morok-hero-arrow {
@@ -6493,31 +6515,33 @@ html[lang="bn"] .morok-hero-btn-secondary {
   height: 44px;
   border-radius: 999px;
   border: 1px solid rgba(244, 240, 232, 0.28);
-  background: rgba(244, 240, 232, 0.10);
+  background: rgba(244, 240, 232, 0.08);
   color: #F4F0E8;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 160ms ease, transform 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
 .morok-hero-arrow:hover {
   background: var(--hero-accent);
   border-color: var(--hero-accent);
+  color: var(--hero-accent-ink, #FFFFFF);
   transform: scale(1.04);
 }
 
 .morok-hero-progress {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-wrap: nowrap;
 }
 
 .morok-progress-bar {
   position: relative;
-  width: 24px;
+  width: 14px;
   height: 44px;
   padding: 0;
   border: none;
@@ -6525,6 +6549,13 @@ html[lang="bn"] .morok-hero-btn-secondary {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  transition: width 220ms ease;
+}
+
+@media (min-width: 640px) {
+  .morok-progress-bar {
+    width: 18px;
+  }
 }
 
 .morok-progress-bar::before {
@@ -6533,11 +6564,11 @@ html[lang="bn"] .morok-hero-btn-secondary {
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: rgba(244, 240, 232, 0.30);
+  background: rgba(244, 240, 232, 0.26);
 }
 
 .morok-progress-bar.is-active {
-  width: 42px;
+  width: 34px;
 }
 
 .morok-progress-fill {
@@ -6549,7 +6580,7 @@ html[lang="bn"] .morok-hero-btn-secondary {
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: #FFFFFF;
+  background: var(--hero-accent);
 }
 
 .morok-progress-bar.is-active .morok-progress-fill {
@@ -6570,9 +6601,103 @@ html[lang="bn"] .morok-hero-btn-secondary {
   font-size: 12px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  color: rgba(244, 240, 232, 0.88);
+  white-space: nowrap;
+  padding-left: 2px;
+}
+
+/* Right-side uncropped 4:3 / 3:2 editorial photo frame */
+.morok-hero-media-col {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 960px) {
+  .morok-hero-media-col {
+    height: 100%;
+    max-height: 660px;
+  }
+}
+
+.morok-hero-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #141110;
+  border: 1px solid rgba(244, 240, 232, 0.14);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+}
+
+@media (min-width: 960px) {
+  .morok-hero-media-frame {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+.morok-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 6200ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.morok-hero-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.morok-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+  display: block;
+}
+
+.morok-hero-slide-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(30, 26, 24, 0.78);
+  border: 1px solid rgba(244, 240, 232, 0.22);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: calc(100% - 28px);
+}
+
+.morok-hero-caption-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--hero-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.morok-hero-caption-title {
+  font-size: 12px;
+  font-weight: 600;
   color: #F4F0E8;
   white-space: nowrap;
-  padding-right: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ---------------------------------------------------------
@@ -6581,7 +6706,7 @@ html[lang="bn"] .morok-hero-btn-secondary {
 .morok-angle-section {
   background: #1E1A18;
   color: #F4F0E8;
-  padding: 56px 0 64px;
+  padding: 44px 0 52px;
   overflow: hidden;
   border-top: 1px solid rgba(198, 170, 136, 0.16);
   border-bottom: 1px solid rgba(198, 170, 136, 0.16);
@@ -6589,7 +6714,7 @@ html[lang="bn"] .morok-hero-btn-secondary {
 
 @media (min-width: 768px) {
   .morok-angle-section {
-    padding: 72px 0 80px;
+    padding: 52px 0 60px;
   }
 }
 
@@ -7424,19 +7549,26 @@ html[lang="bn"] .morok-add-btn {
   color: #FFFFFF;
 }
 
-/* Narrow 360px phone polish */
-@media (max-width: 400px) {
+/* Narrow 360px phone polish (fits 2 arrows + 8 bars + counter cleanly) */
+@media (max-width: 440px) {
   .morok-hero-controls {
     width: 100%;
     justify-content: space-between;
-    gap: 6px;
-    padding: 6px 8px;
+    gap: 8px;
+    padding-top: 6px;
+  }
+  .morok-hero-progress {
+    gap: 4px;
   }
   .morok-progress-bar {
-    width: 16px;
+    width: 12px;
   }
   .morok-progress-bar.is-active {
-    width: 28px;
+    width: 24px;
+  }
+  .morok-hero-counter {
+    font-size: 11px;
+    padding-left: 0;
   }
 }
 
