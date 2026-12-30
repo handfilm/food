@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
+    "sync:assets": "node scripts/sync-static-assets.mjs",
+    "prebuild": "node scripts/sync-static-assets.mjs",
     "build": "vite build",
     "lint": "tsc --noEmit && node -c server.js js/kitchenData.js js/recipes.js js/desserts.js js/pantry.js js/script.js"
   },

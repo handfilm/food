@@ -392,6 +392,171 @@
     return item && typeof item.price === 'number' ? item.price : (fallbackPrice || 0);
   }
 
+  function bindInteractiveCardRole(el, onActivate) {
+    if (!el || typeof onActivate !== 'function') return;
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target && e.target.closest && e.target.closest('button')) return;
+        e.preventDefault();
+        onActivate(e);
+      }
+    });
+  }
+
+  function refreshResilientFallback(container, lang) {
+    if (!container) return;
+    var fb = container.querySelector('.morok-img-fallback');
+    if (!fb) return;
+    var l = lang || currentLang();
+    var sku = container.dataset.fbSku || '';
+    var titleEn = container.dataset.fbTitleEn || 'MOROK Dish';
+    var titleBn = container.dataset.fbTitleBn || titleEn;
+    var brandEl = fb.querySelector('.morok-fallback-brand');
+    var titleEl = fb.querySelector('.morok-fallback-title');
+    var noteEl = fb.querySelector('.morok-fallback-note');
+    var btnTextEl = fb.querySelector('.morok-retry-label');
+    if (brandEl) {
+      brandEl.textContent = sku ? 'MOROK · মোড়ক · ' + sku : 'MOROK · মোড়ক';
+    }
+    if (titleEl) {
+      titleEl.textContent = l === 'bn' ? titleBn : titleEn;
+    }
+    if (noteEl) {
+      noteEl.textContent = l === 'bn' ? 'ছবি লোড করা যায়নি' : 'Image unavailable';
+    }
+    if (btnTextEl) {
+      var retryBtn = fb.querySelector('.morok-retry-btn');
+      var busy = retryBtn && retryBtn.classList.contains('is-retrying');
+      btnTextEl.textContent = busy
+        ? (l === 'bn' ? 'চেষ্টা হচ্ছে...' : 'Retrying...')
+        : (l === 'bn' ? 'আবার চেষ্টা করুন' : 'Retry');
+    }
+  }
+
+  function refreshAllResilientFallbacks(lang) {
+    var l = lang || currentLang();
+    var containers = document.querySelectorAll('.morok-img-resilient');
+    containers.forEach(function (c) {
+      refreshResilientFallback(c, l);
+    });
+  }
+
+  function attachResilientImage(img, container, opts) {
+    if (!img || !container) return;
+    var o = opts || {};
+    var cleanSrc = o.cleanSrc || img.getAttribute('src') || '';
+    var theme = o.theme === 'light' ? 'light' : 'dark';
+
+    container.classList.add('morok-img-resilient');
+    container.dataset.fbSku = o.sku || '';
+    container.dataset.fbTitleEn = o.titleEn || img.alt || 'MOROK Kitchen';
+    container.dataset.fbTitleBn = o.titleBn || o.titleEn || img.alt || 'মোড়ক কিচেন';
+    container.dataset.fbTheme = theme;
+    if (cleanSrc) {
+      container.dataset.fbCleanSrc = cleanSrc;
+    }
+
+    var fb = container.querySelector(':scope > .morok-img-fallback');
+    if (!fb) {
+      fb = document.createElement('div');
+      fb.className = 'morok-img-fallback' + (theme === 'light' ? ' is-light' : '');
+      fb.innerHTML =
+        '<span class="morok-fallback-brand"></span>' +
+        '<p class="morok-fallback-title"></p>' +
+        '<p class="morok-fallback-note"></p>' +
+        '<button type="button" class="morok-retry-btn">' +
+          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            '<polyline points="23 4 23 10 17 10"></polyline>' +
+            '<polyline points="1 20 1 14 7 14"></polyline>' +
+            '<path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>' +
+          '</svg>' +
+          '<span class="morok-retry-label"></span>' +
+        '</button>';
+
+      var retryBtn = fb.querySelector('.morok-retry-btn');
+      retryBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var srcToLoad = container.dataset.fbCleanSrc || cleanSrc;
+        if (!srcToLoad) return;
+        var nextTry = Number(container.dataset.fbRetryCount || '0') + 1;
+        container.dataset.fbRetryCount = String(nextTry);
+        retryBtn.classList.add('is-retrying');
+        refreshResilientFallback(container, currentLang());
+        img.style.display = '';
+        container.classList.remove('is-img-broken');
+        var sep = srcToLoad.indexOf('?') === -1 ? '?' : '&';
+        img.src = srcToLoad + sep + 'retry=' + nextTry + '&t=' + Date.now();
+      });
+
+      container.appendChild(fb);
+    } else {
+      fb.classList.toggle('is-light', theme === 'light');
+    }
+
+    refreshResilientFallback(container, currentLang());
+
+    if (!img.dataset.resilientBound) {
+      img.dataset.resilientBound = '1';
+      img.addEventListener('load', function () {
+        var btn = container.querySelector(':scope > .morok-img-fallback .morok-retry-btn');
+        if (btn) btn.classList.remove('is-retrying');
+        img.style.display = '';
+        container.classList.remove('is-img-broken');
+      });
+      img.addEventListener('error', function () {
+        var currentAttr = img.getAttribute('src');
+        if (!currentAttr) return;
+        var btn = container.querySelector(':scope > .morok-img-fallback .morok-retry-btn');
+        if (btn) btn.classList.remove('is-retrying');
+        img.style.display = 'none';
+        container.classList.add('is-img-broken');
+        refreshResilientFallback(container, currentLang());
+      });
+    }
+
+    if (img.complete && img.getAttribute('src') && img.naturalWidth === 0) {
+      img.style.display = 'none';
+      container.classList.add('is-img-broken');
+    } else if (img.complete && img.naturalWidth > 0) {
+      img.style.display = '';
+      container.classList.remove('is-img-broken');
+    }
+  }
+
+  function initStaticImageFallbacks() {
+    var imgs = document.querySelectorAll('#gallery-grid img, #how-we-make-it img, .story-grid img');
+    imgs.forEach(function (img) {
+      var container = img.closest('.gallery-img-wrap, .img-ph, .story-media, .hero-bg-slide');
+      if (!container) return;
+      var card = img.closest('.gallery-card, .story-card');
+      var badge = card ? card.getAttribute('data-badge-en') : '';
+      var skuMatch = badge ? badge.split('·')[0].trim() : '';
+      var titleEn = (card && card.getAttribute('data-title-en')) || img.alt || 'MOROK Kitchen';
+      var titleBn = (card && card.getAttribute('data-title-bn')) || titleEn;
+      var legacyFb = container.querySelector(':scope > .ph-fallback');
+      if (!skuMatch && legacyFb) {
+        var l1 = legacyFb.querySelector('.ph-label1');
+        var l2 = legacyFb.querySelector('.ph-label2');
+        if (l1) skuMatch = l1.textContent.trim();
+        if (l2) {
+          titleEn = l2.getAttribute('data-en') || l2.textContent.trim();
+          titleBn = l2.getAttribute('data-bn') || titleEn;
+        }
+      }
+      img.removeAttribute('onerror');
+      attachResilientImage(img, container, {
+        sku: skuMatch,
+        titleEn: titleEn,
+        titleBn: titleBn,
+        theme: 'light',
+        cleanSrc: img.getAttribute('src') || ''
+      });
+    });
+  }
+
 
   var EDITORIAL_STORY_ITEMS = [
     {
@@ -723,6 +888,7 @@
     if (campaignLightboxState.open) {
       renderCampaignLightbox(normalized);
     }
+    refreshAllResilientFallbacks(normalized);
 
     renderMissionsStrip(normalized);
     renderMenuTabs(normalized);
@@ -788,6 +954,7 @@
     initSmoothScroll();
     initGallery();
     initStorySharing();
+    initStaticImageFallbacks();
 
     applyLang(currentLang());
 
@@ -859,9 +1026,6 @@
       } else {
         img.loading = 'lazy';
       }
-      img.onerror = function () {
-        this.style.display = 'none';
-      };
 
       var fallback = document.createElement('div');
       fallback.className = 'hero-bg-fallback';
@@ -869,6 +1033,13 @@
 
       frame.appendChild(img);
       frame.appendChild(fallback);
+      attachResilientImage(img, frame, {
+        sku: slide.sku,
+        titleEn: slide.titleEn,
+        titleBn: slide.titleBn,
+        theme: 'dark',
+        cleanSrc: slide.image
+      });
       mediaStage.appendChild(frame);
       return frame;
     });
@@ -1205,10 +1376,10 @@
 
     gridEl.innerHTML = '';
     FOOD_MISSIONS.forEach(function (mission) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
+      var btn = document.createElement('div');
       btn.className = 'mission-card' + (activeMenuCategory === mission.category ? ' is-active' : '');
       btn.setAttribute('role', 'listitem');
+      btn.setAttribute('tabindex', '0');
       btn.setAttribute('data-category', mission.category);
 
       var thumb = document.createElement('div');
@@ -1218,8 +1389,14 @@
       img.alt = l === 'bn' ? mission.titleBn : mission.titleEn;
       img.loading = 'lazy';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.onerror = function () { this.style.display = 'none'; };
       thumb.appendChild(img);
+      attachResilientImage(img, thumb, {
+        sku: (mission.category || '').toUpperCase(),
+        titleEn: mission.titleEn,
+        titleBn: mission.titleBn,
+        theme: 'light',
+        cleanSrc: mission.image
+      });
 
       var body = document.createElement('div');
       body.className = 'mission-body';
@@ -1243,9 +1420,17 @@
       btn.appendChild(thumb);
       btn.appendChild(body);
 
-      btn.addEventListener('click', function () {
+      function activateMission() {
         selectMenuCategory(mission.category, currentLang());
         scrollToTargetId('menu');
+      }
+      btn.addEventListener('click', activateMission);
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          if (e.target && e.target.closest && e.target.closest('button')) return;
+          e.preventDefault();
+          activateMission();
+        }
       });
 
       gridEl.appendChild(btn);
@@ -1436,7 +1621,6 @@
       img.alt = item.alt || itemNamePrimary;
       img.loading = 'lazy';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.onerror = function () { this.style.display = 'none'; };
       imgPh.appendChild(img);
 
       var fallback = document.createElement('div');
@@ -1445,6 +1629,14 @@
       fallback.querySelector('.ph-label1').textContent = skuLabel;
       fallback.querySelector('.ph-label2').textContent = itemNamePrimary;
       imgPh.appendChild(fallback);
+
+      attachResilientImage(img, imgPh, {
+        sku: skuLabel,
+        titleEn: item.nameEn || item.name,
+        titleBn: item.nameBn || item.nameEn || item.name,
+        theme: 'light',
+        cleanSrc: imgSrc
+      });
 
       // Body
       var body = document.createElement('div');
@@ -1878,13 +2070,13 @@
         card.className = 'card melt-card';
         card.setAttribute('data-code', item.code);
 
-        var imgBtn = document.createElement('button');
-        imgBtn.type = 'button';
+        var imgBtn = document.createElement('div');
         imgBtn.className = 'melt-img-trigger img-ph aspect-43';
         imgBtn.setAttribute('aria-label', (l === 'bn' ? 'বড় করে দেখুন: ' : 'Preview photo: ') + itemNamePrimary);
         imgBtn.addEventListener('click', function () {
           openMeltsLightbox(idx);
         });
+        bindInteractiveCardRole(imgBtn, function () { openMeltsLightbox(idx); });
 
         var isLow = remainingNow > 0 && remainingNow <= 4;
         var stockPill = document.createElement('div');
@@ -1906,7 +2098,6 @@
         img.alt = item.alt || itemNamePrimary;
         img.loading = 'lazy';
         img.setAttribute('referrerpolicy', 'no-referrer');
-        img.onerror = function () { this.style.display = 'none'; };
         imgBtn.appendChild(img);
 
         var zoomHint = document.createElement('span');
@@ -1920,6 +2111,14 @@
         fallback.innerHTML = '<div><div class="dot"></div><span class="ph-label1">' + item.code + '</span><span class="ph-label2"></span></div>';
         fallback.querySelector('.ph-label2').textContent = itemNamePrimary;
         imgBtn.appendChild(fallback);
+
+        attachResilientImage(img, imgBtn, {
+          sku: item.code,
+          titleEn: item.nameEn || item.name,
+          titleBn: item.nameBn || item.nameEn || item.name,
+          theme: 'light',
+          cleanSrc: item.image
+        });
 
         var body = document.createElement('div');
         body.className = 'card-body';
@@ -2065,7 +2264,6 @@
         img.alt = pkg.alt || pkgTitle;
         img.loading = 'lazy';
         img.setAttribute('referrerpolicy', 'no-referrer');
-        img.onerror = function () { this.style.display = 'none'; };
         imgWrap.appendChild(img);
 
         var zoomBadge = document.createElement('span');
@@ -2080,6 +2278,14 @@
         pkgFallback.querySelector('.ph-label1').textContent = pkgTag || 'MOROK';
         pkgFallback.querySelector('.ph-label2').textContent = pkgTitle;
         imgWrap.appendChild(pkgFallback);
+
+        attachResilientImage(img, imgWrap, {
+          sku: pkgTag || 'MOROK',
+          titleEn: pkg.titleEn || pkgTitle,
+          titleBn: pkg.titleBn || pkgTitle,
+          theme: 'light',
+          cleanSrc: pkg.image
+        });
 
         var body = document.createElement('div');
         body.className = 'card-body melt-pkg-body';
@@ -2175,9 +2381,6 @@
       if (idx > 1) {
         img.loading = 'lazy';
       }
-      img.onerror = function () {
-        this.style.display = 'none';
-      };
 
       var fallback = document.createElement('div');
       fallback.className = 'dessert-slide-fallback';
@@ -2193,6 +2396,13 @@
 
       frame.appendChild(img);
       frame.appendChild(fallback);
+      attachResilientImage(img, frame, {
+        sku: 'DESSERTS',
+        titleEn: slide.alt,
+        titleBn: slide.alt,
+        theme: 'dark',
+        cleanSrc: slide.image
+      });
       stageEl.appendChild(frame);
       return frame;
     });
@@ -2713,13 +2923,13 @@
       card.setAttribute('data-code', item.code);
 
       // Media trigger (16:9 aspect-video)
-      var imgBtn = document.createElement('button');
-      imgBtn.type = 'button';
+      var imgBtn = document.createElement('div');
       imgBtn.className = 'dessert-img-trigger img-ph';
       imgBtn.setAttribute('aria-label', (l === 'bn' ? 'জুম করে দেখুন: ' : 'Lightbox zoom: ') + itemNamePrimary);
       imgBtn.addEventListener('click', function () {
         openDessertsLightbox(idx);
       });
+      bindInteractiveCardRole(imgBtn, function () { openDessertsLightbox(idx); });
 
       var stockPill = document.createElement('div');
       stockPill.className = 'batch-stock-pill melt-stock-pill' + (isLow || remainingNow === 0 ? ' stock-low' : '');
@@ -2740,7 +2950,6 @@
       img.alt = item.alt || itemNamePrimary;
       img.loading = 'lazy';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.onerror = function () { this.style.display = 'none'; };
       imgBtn.appendChild(img);
 
       var zoomHint = document.createElement('span');
@@ -2755,6 +2964,14 @@
       fallback.querySelector('.ph-label1').textContent = skuLabel;
       fallback.querySelector('.ph-label2').textContent = itemNamePrimary;
       imgBtn.appendChild(fallback);
+
+      attachResilientImage(img, imgBtn, {
+        sku: skuLabel,
+        titleEn: item.nameEn || item.name,
+        titleBn: item.nameBn || item.nameEn || item.name,
+        theme: 'light',
+        cleanSrc: item.image
+      });
 
       // Card body
       var body = document.createElement('div');
@@ -2945,9 +3162,6 @@
       if (idx > 1) {
         img.loading = 'lazy';
       }
-      img.onerror = function () {
-        this.style.display = 'none';
-      };
 
       var fallback = document.createElement('div');
       fallback.className = 'dessert-slide-fallback';
@@ -2963,6 +3177,13 @@
 
       frame.appendChild(img);
       frame.appendChild(fallback);
+      attachResilientImage(img, frame, {
+        sku: slide.sku,
+        titleEn: slide.titleEn,
+        titleBn: slide.titleBn || slide.titleEn,
+        theme: 'dark',
+        cleanSrc: slide.image
+      });
       stageEl.appendChild(frame);
       return frame;
     });
@@ -3543,20 +3764,19 @@
       card.setAttribute('data-sku', item.sku);
 
       // Clickable image opening Lightbox Zoom (loading="lazy")
-      var imgBtn = document.createElement('button');
-      imgBtn.type = 'button';
+      var imgBtn = document.createElement('div');
       imgBtn.className = 'pantry-img-trigger img-ph';
       imgBtn.setAttribute('aria-label', (l === 'bn' ? 'জুম করে দেখুন: ' : 'Lightbox zoom: ') + titlePrimary);
       imgBtn.addEventListener('click', function () {
         openPantryLightbox('pantry', idx);
       });
+      bindInteractiveCardRole(imgBtn, function () { openPantryLightbox('pantry', idx); });
 
       var img = document.createElement('img');
       img.src = item.image;
       img.alt = item.alt || titlePrimary;
       img.loading = 'lazy';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.onerror = function () { this.style.display = 'none'; };
       imgBtn.appendChild(img);
 
       var zoomHint = document.createElement('span');
@@ -3571,6 +3791,14 @@
       fallback.querySelector('.ph-label1').textContent = item.sku;
       fallback.querySelector('.ph-label2').textContent = titlePrimary;
       imgBtn.appendChild(fallback);
+
+      attachResilientImage(img, imgBtn, {
+        sku: item.sku,
+        titleEn: item.nameEn || titlePrimary,
+        titleBn: item.nameBn || titlePrimary,
+        theme: 'light',
+        cleanSrc: item.image
+      });
 
       var body = document.createElement('div');
       body.className = 'card-body';
@@ -3720,13 +3948,13 @@
       card.setAttribute('data-scale-id', cardData.id);
 
       // Clickable image opening Lightbox Zoom
-      var imgBtn = document.createElement('button');
-      imgBtn.type = 'button';
+      var imgBtn = document.createElement('div');
       imgBtn.className = 'scale-img-trigger img-ph';
       imgBtn.setAttribute('aria-label', (l === 'bn' ? 'জুম করে দেখুন: ' : 'Lightbox zoom: ') + titlePrimary);
       imgBtn.addEventListener('click', function () {
         openPantryLightbox('scale', idx);
       });
+      bindInteractiveCardRole(imgBtn, function () { openPantryLightbox('scale', idx); });
 
       var tagPill = document.createElement('span');
       tagPill.className = 'scale-tag-pill';
@@ -3738,7 +3966,6 @@
       img.alt = cardData.alt || titlePrimary;
       img.loading = 'lazy';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.onerror = function () { this.style.display = 'none'; };
       imgBtn.appendChild(img);
 
       var zoomHint = document.createElement('span');
@@ -3753,6 +3980,14 @@
       fallback.querySelector('.ph-label1').textContent = tagText;
       fallback.querySelector('.ph-label2').textContent = titlePrimary;
       imgBtn.appendChild(fallback);
+
+      attachResilientImage(img, imgBtn, {
+        sku: tagText || 'B2B',
+        titleEn: cardData.titleEn || titlePrimary,
+        titleBn: cardData.titleBn || titlePrimary,
+        theme: 'light',
+        cleanSrc: cardData.image
+      });
 
       var body = document.createElement('div');
       body.className = 'scale-card-body';
@@ -3996,7 +4231,6 @@
     img.alt = featured.alt || featuredName;
     img.loading = 'lazy';
     img.setAttribute('referrerpolicy', 'no-referrer');
-    img.onerror = function () { this.style.display = 'none'; };
 
     var fallback = document.createElement('div');
     fallback.className = 'ph-fallback';
@@ -4005,6 +4239,13 @@
 
     imgPh.appendChild(img);
     imgPh.appendChild(fallback);
+    attachResilientImage(img, imgPh, {
+      sku: featured.code,
+      titleEn: featured.nameEn || featuredName,
+      titleBn: featured.nameBn || featuredName,
+      theme: 'light',
+      cleanSrc: featured.image
+    });
     mediaWrap.appendChild(imgPh);
 
     // Copy side
@@ -5448,7 +5689,6 @@
     img.alt = l === 'bn' ? recipe.nameBn : recipe.nameEn;
     img.loading = 'lazy';
     img.setAttribute('referrerpolicy', 'no-referrer');
-    img.onerror = function () { this.style.display = 'none'; };
 
     var fallback = document.createElement('div');
     fallback.className = 'ph-fallback';
@@ -5457,6 +5697,13 @@
 
     imgPh.appendChild(img);
     imgPh.appendChild(fallback);
+    attachResilientImage(img, imgPh, {
+      sku: recipe.code,
+      titleEn: recipe.nameEn,
+      titleBn: recipe.nameBn,
+      theme: 'light',
+      cleanSrc: recipe.image
+    });
 
     var metaLine = document.createElement('div');
     metaLine.className = 'recipe-media-meta';
@@ -5793,8 +6040,7 @@
     track.innerHTML = '';
     CAMPAIGN_ANGLE_CARDS.forEach(function (card, idx) {
       var price = getCampaignPrice(card.sku, card.fallbackPrice);
-      var el = document.createElement('button');
-      el.type = 'button';
+      var el = document.createElement('article');
       el.className = 'morok-angle-card';
       el.setAttribute('aria-label', (l === 'bn' ? card.titleBn : card.titleEn) + ' — ' + (l === 'bn' ? card.productBn : card.productEn));
 
@@ -5808,7 +6054,6 @@
       img.loading = 'lazy';
       img.style.objectPosition = card.objectPosition || '50% 50%';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.onerror = function () { this.style.display = 'none'; };
 
       var scrim = document.createElement('div');
       scrim.className = 'morok-angle-scrim';
@@ -5827,6 +6072,13 @@
       media.appendChild(scrim);
       media.appendChild(badge);
       media.appendChild(zoom);
+      attachResilientImage(img, media, {
+        sku: card.sku,
+        titleEn: card.titleEn + ' — ' + card.productEn,
+        titleBn: card.titleBn + ' — ' + card.productBn,
+        theme: 'dark',
+        cleanSrc: card.image
+      });
 
       var info = document.createElement('div');
       info.className = 'morok-angle-info';
@@ -5865,13 +6117,15 @@
       el.appendChild(media);
       el.appendChild(info);
 
-      el.addEventListener('click', function () {
+      function openAngleItem() {
         if (track.dataset.justDragged === '1') {
           track.dataset.justDragged = '0';
           return;
         }
         openCampaignLightbox(buildAngleLightboxItems(), idx);
-      });
+      }
+      el.addEventListener('click', openAngleItem);
+      bindInteractiveCardRole(el, openAngleItem);
 
       track.appendChild(el);
     });
@@ -6083,8 +6337,7 @@
       var card = document.createElement('article');
       card.className = 'morok-shop-card';
 
-      var mediaBtn = document.createElement('button');
-      mediaBtn.type = 'button';
+      var mediaBtn = document.createElement('div');
       mediaBtn.className = 'morok-shop-media';
       mediaBtn.setAttribute('aria-label', (l === 'bn' ? 'বড় করে দেখুন: ' : 'Quick view: ') + (l === 'bn' ? item.nameBn : item.nameEn));
 
@@ -6095,7 +6348,6 @@
       img.loading = 'lazy';
       img.style.objectPosition = item.objectPosition || '50% 25%';
       img.setAttribute('referrerpolicy', 'no-referrer');
-      img.onerror = function () { this.style.display = 'none'; };
 
       var qvHint = document.createElement('span');
       qvHint.className = 'morok-shop-qv';
@@ -6104,7 +6356,17 @@
 
       mediaBtn.appendChild(img);
       mediaBtn.appendChild(qvHint);
+      attachResilientImage(img, mediaBtn, {
+        sku: item.sku,
+        titleEn: item.nameEn,
+        titleBn: item.nameBn,
+        theme: 'light',
+        cleanSrc: item.image
+      });
       mediaBtn.addEventListener('click', function () {
+        openCampaignLightbox(lightboxList, idx);
+      });
+      bindInteractiveCardRole(mediaBtn, function () {
         openCampaignLightbox(lightboxList, idx);
       });
 
@@ -6194,9 +6456,23 @@
     var nextBtn = document.getElementById('campaign-lightbox-next');
 
     if (img) {
+      var lbMedia = img.parentElement;
+      if (lbMedia) {
+        lbMedia.classList.remove('is-img-broken');
+        img.style.display = '';
+      }
       img.src = item.image;
       img.alt = (l === 'bn' ? item.titleBn : item.titleEn) + ' — ' + (l === 'bn' ? item.productBn : item.productEn);
       img.style.objectPosition = item.objectPosition || '50% 50%';
+      if (lbMedia) {
+        attachResilientImage(img, lbMedia, {
+          sku: item.sku,
+          titleEn: item.titleEn,
+          titleBn: item.titleBn,
+          theme: 'dark',
+          cleanSrc: item.image
+        });
+      }
     }
     if (skuEl) skuEl.textContent = item.sku;
     if (badgeEl) badgeEl.textContent = l === 'bn' ? item.badgeBn : item.badgeEn;
@@ -6237,7 +6513,13 @@
     modal.hidden = true;
     document.body.style.overflow = '';
     var img = document.getElementById('campaign-lightbox-img');
-    if (img) img.removeAttribute('src');
+    if (img) {
+      img.removeAttribute('src');
+      img.style.display = '';
+      if (img.parentElement) {
+        img.parentElement.classList.remove('is-img-broken');
+      }
+    }
   }
 
   function initCampaignLightbox() {

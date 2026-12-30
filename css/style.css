@@ -6655,7 +6655,8 @@ html[lang="bn"] .morok-hero-btn-secondary {
 .morok-hero-slide.is-active {
   opacity: 1;
   transform: scale(1);
-  z-index: 1;
+  z-index: 2;
+  pointer-events: auto;
 }
 
 .morok-hero-img {
@@ -7579,11 +7580,161 @@ html[lang="bn"] .morok-add-btn {
   .morok-angle-img,
   .morok-shop-card,
   .morok-shop-img,
-  .morok-progress-bar.is-active .morok-progress-fill {
+  .morok-progress-bar.is-active .morok-progress-fill,
+  .morok-retry-btn,
+  .morok-retry-btn.is-retrying svg {
     transition: none !important;
     animation: none !important;
   }
 }
+
+/* ---------------------------------------------------------
+   Branded Image Fallback & Interactive Retry System
+   --------------------------------------------------------- */
+.morok-img-fallback {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  padding: 16px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  background: radial-gradient(circle at 50% 35%, #2C2522 0%, #1E1A18 78%);
+  color: #F4F0E8;
+  border: 1px solid rgba(198, 170, 136, 0.28);
+}
+
+.is-img-broken > .morok-img-fallback {
+  display: flex;
+}
+
+.is-img-broken > .ph-fallback,
+.is-img-broken > .hero-bg-fallback,
+.is-img-broken > .dessert-slide-fallback,
+.is-img-broken > .morok-shop-qv,
+.is-img-broken > .morok-angle-zoom,
+.is-img-broken > .melt-zoom-hint {
+  display: none !important;
+}
+
+.morok-img-fallback.is-light {
+  background: radial-gradient(circle at 50% 35%, #FAF7F1 0%, #EFE8DB 80%);
+  color: #1E1A18;
+  border-color: rgba(198, 170, 136, 0.55);
+}
+
+.morok-fallback-brand {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C6AA88;
+}
+
+.morok-img-fallback.is-light .morok-fallback-brand {
+  color: #0F5A42;
+}
+
+.morok-fallback-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFFFF;
+  max-width: 280px;
+  text-wrap: balance;
+}
+
+html[lang="bn"] .morok-fallback-title {
+  font-family: var(--font-bn);
+}
+
+.morok-img-fallback.is-light .morok-fallback-title {
+  color: #1E1A18;
+}
+
+.morok-fallback-note {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(244, 240, 232, 0.72);
+}
+
+.morok-img-fallback.is-light .morok-fallback-note {
+  color: #544A43;
+}
+
+.morok-retry-btn {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background: #0F5A42;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease;
+}
+
+html[lang="bn"] .morok-retry-btn {
+  font-family: var(--font-bn);
+}
+
+.morok-retry-btn:hover {
+  background: #0B4633;
+  transform: translateY(-1px);
+}
+
+.morok-retry-btn:focus-visible {
+  outline: 2px solid #C6AA88;
+  outline-offset: 2px;
+}
+
+.morok-img-fallback.is-light .morok-retry-btn:focus-visible {
+  outline-color: #1E1A18;
+}
+
+.morok-retry-btn.is-retrying svg {
+  animation: morokSpin 700ms linear infinite;
+}
+
+@keyframes morokSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.morok-shop-media,
+.morok-angle-card,
+.melt-img-trigger,
+.dessert-img-trigger,
+.pantry-img-trigger,
+.scale-img-trigger {
+  cursor: pointer;
+}
+
+.morok-shop-media:focus-visible,
+.morok-angle-card:focus-visible,
+.melt-img-trigger:focus-visible,
+.dessert-img-trigger:focus-visible,
+.pantry-img-trigger:focus-visible,
+.scale-img-trigger:focus-visible {
+  outline: 2px solid #0F5A42;
+  outline-offset: 2px;
+}
+
 
 
 
