@@ -55,6 +55,30 @@
       if (!exists) MENU_ITEMS.push(pItem);
     });
   }
+  var UNWRAP_BURGERS = Array.isArray(DATA.unwrapBurgers) ? DATA.unwrapBurgers : [];
+  if (UNWRAP_BURGERS.length) {
+    UNWRAP_BURGERS.forEach(function (b) {
+      var exists = MENU_ITEMS.some(function (m) { return m.code === b.code; });
+      if (!exists) {
+        MENU_ITEMS.push({
+          code: b.code,
+          category: 'burgers',
+          price: b.price,
+          batchCap: b.batchCap,
+          remaining: b.remaining,
+          portionEn: b.portionEn,
+          portionBn: b.portionBn,
+          nameEn: b.nameEn,
+          nameBn: b.nameBn,
+          descEn: b.descEn,
+          descBn: b.descBn,
+          image: b.boxImage,
+          alt: b.boxAlt,
+          preOrderOnly: false
+        });
+      }
+    });
+  }
   var SANDWICH_PACKAGING = Array.isArray(DATA.sandwichPackaging) ? DATA.sandwichPackaging : [];
   var CART_UPSELLS = Array.isArray(DATA.cartUpsells) ? DATA.cartUpsells : [];
   var MIRPUR_ZONES = Array.isArray(DATA.mirpurZones) ? DATA.mirpurZones : [];
@@ -94,6 +118,11 @@
   var pantryLightboxZoomed = false;
   var currentStoryLightboxIndex = -1;
   var storyLightboxZoomed = false;
+  var unwrapSlideIndex = 0;
+  var unwrapSliderSyncLangFn = null;
+  var activeBurgerFilter = 'all';
+  var burgerRecipeModalCode = null;
+  var burgerRecipeLastFocus = null;
 
   // =========================================================
   // MOROK 15-PHOTO CAMPAIGN SHOWCASE (ZERO REPEATED IMAGES)
@@ -874,6 +903,13 @@
     if (campaignLightboxState.open) {
       renderCampaignLightbox(normalized);
     }
+    if (typeof unwrapSliderSyncLangFn === 'function') {
+      unwrapSliderSyncLangFn(normalized);
+    }
+    renderUnwrapCatalog(normalized);
+    if (burgerRecipeModalCode) {
+      renderBurgerRecipeModal(normalized);
+    }
     refreshAllResilientFallbacks(normalized);
 
     renderMissionsStrip(normalized);
@@ -924,6 +960,9 @@
     initEveryAngleSlider();
     initQuickOrderCatalog();
     initCampaignLightbox();
+    initUnwrapBurgerSlider();
+    renderUnwrapCatalog(currentLang());
+    initBurgerRecipeModal();
     initDessertHeroSlider();
     initPantryHeroSlider();
     initMenuAndCart();
@@ -1540,7 +1579,7 @@
 
     var filtered = MENU_ITEMS.filter(function (item) {
       if (activeMenuCategory === 'all') {
-        if (item.category === 'dips-pantry') return false;
+        if (item.category === 'dips-pantry' || item.category === 'burgers') return false;
         if (/^(CC|SC-DJ)-/i.test(item.code)) return false;
         return true;
       }
@@ -1770,6 +1809,10 @@
     saveOrderState();
     var l = currentLang();
     renderQuickOrderCatalog(l);
+    renderUnwrapCatalog(l);
+    if (burgerRecipeModalCode) {
+      renderBurgerRecipeModal(l);
+    }
     if (campaignLightboxState.open) {
       renderCampaignLightbox(l);
     }
@@ -5889,5 +5932,547 @@
       }
     });
   }
+
+  // ---------------------------------------------------------
+  // BURGERS BY UNWRAP (#burgers)
+  // Part 1: 4-Slide Macro Slider | Part 2: Catalog & Modal
+  // ---------------------------------------------------------
+  function getUnwrapBurger(code) {
+    for (var i = 0; i < UNWRAP_BURGERS.length; i++) {
+      if (UNWRAP_BURGERS[i].code === code) return UNWRAP_BURGERS[i];
+    }
+    return null;
+  }
+
+  function initUnwrapBurgerSlider() {
+    var sliderEl = document.getElementById('unwrap-hero-slider');
+    var stageEl = document.getElementById('unwrap-slider-stage');
+    var prevBtn = document.getElementById('unwrap-slider-prev');
+    var nextBtn = document.getElementById('unwrap-slider-next');
+    var dotsEl = document.getElementById('unwrap-slider-dots');
+    var counterEl = document.getElementById('unwrap-slider-counter');
+    var progressEl = document.getElementById('unwrap-slider-progress');
+    var skuEl = document.getElementById('unwrap-slide-sku');
+    var titleEl = document.getElementById('unwrap-slide-title');
+    var hookEl = document.getElementById('unwrap-slide-hook');
+    var viewBtn = document.getElementById('unwrap-view-recipe-btn');
+
+    if (!sliderEl || !stageEl || !UNWRAP_BURGERS.length) return;
+
+    var total = UNWRAP_BURGERS.length;
+    var SLIDE_DURATION = 5000;
+    var autoTimer = null;
+    var remainingMs = SLIDE_DURATION;
+    var startedAt = 0;
+    var isHovered = false;
+    var isFocused = false;
+    var prefersReducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
+
+    function formatCounter(idx, lang) {
+      var cur = pad2(idx + 1);
+      var tot = pad2(total);
+      return lang === 'bn'
+        ? toBengaliDigits(cur) + ' / ' + toBengaliDigits(tot)
+        : cur + ' / ' + tot;
+    }
+
+    stageEl.innerHTML = '';
+    var slideFrames = UNWRAP_BURGERS.map(function (b, idx) {
+      var frame = document.createElement('div');
+      frame.className = 'unwrap-slide' + (idx === unwrapSlideIndex ? ' is-active' : '');
+      frame.setAttribute('data-slide-index', String(idx));
+      frame.setAttribute('aria-hidden', idx === unwrapSlideIndex ? 'false' : 'true');
+
+      var img = document.createElement('img');
+      img.className = 'unwrap-slide-img';
+      img.src = b.macroImage;
+      img.alt = b.macroAlt || b.nameEn;
+      img.style.objectPosition = b.macroObjectPosition || '50% 10%';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.loading = idx === 0 ? 'eager' : 'lazy';
+
+      frame.appendChild(img);
+      attachResilientImage(img, frame, {
+        sku: b.code,
+        titleEn: b.nameEn,
+        titleBn: b.nameBn,
+        theme: 'dark',
+        cleanSrc: b.macroImage
+      });
+      stageEl.appendChild(frame);
+      return frame;
+    });
+
+    var dotBtns = [];
+    if (dotsEl) {
+      dotsEl.innerHTML = '';
+      UNWRAP_BURGERS.forEach(function (b, idx) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'unwrap-slider-dot' + (idx === unwrapSlideIndex ? ' is-active' : '');
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', idx === unwrapSlideIndex ? 'true' : 'false');
+        dot.setAttribute('aria-label', b.nameEn);
+        dot.addEventListener('click', function () {
+          goToSlide(idx, true);
+        });
+        dotsEl.appendChild(dot);
+        dotBtns.push(dot);
+      });
+    }
+
+    function syncCopy(lang) {
+      var l = lang || currentLang();
+      var active = UNWRAP_BURGERS[unwrapSlideIndex] || UNWRAP_BURGERS[0];
+      if (!active) return;
+
+      sliderEl.style.setProperty('--unwrap-accent', active.accent || '#D62828');
+      sliderEl.style.setProperty('--unwrap-accent-ink', active.accentInk || '#FFFFFF');
+
+      if (skuEl) {
+        skuEl.textContent = l === 'bn' ? active.macroBadgeBn : active.macroBadgeEn;
+      }
+      if (titleEl) {
+        titleEl.textContent = l === 'bn' ? active.nameBn : active.nameEn;
+      }
+      if (hookEl) {
+        hookEl.textContent = l === 'bn' ? active.hookBn : active.hookEn;
+      }
+      if (counterEl) {
+        counterEl.textContent = formatCounter(unwrapSlideIndex, l);
+      }
+      if (viewBtn) {
+        viewBtn.textContent = l === 'bn' ? 'রেসিপি দেখুন' : 'View Recipe';
+      }
+      if (prevBtn) {
+        prevBtn.setAttribute('aria-label', l === 'bn' ? 'পূর্ববর্তী বার্গার স্লাইড' : 'Previous burger slide');
+      }
+      if (nextBtn) {
+        nextBtn.setAttribute('aria-label', l === 'bn' ? 'পরবর্তী বার্গার স্লাইড' : 'Next burger slide');
+      }
+    }
+
+    function restartProgressBar() {
+      if (!progressEl) return;
+      progressEl.classList.remove('is-running');
+      void progressEl.offsetWidth;
+      if (!prefersReducedMotion) {
+        progressEl.classList.add('is-running');
+      }
+    }
+
+    function scheduleAuto(delayMs) {
+      clearTimeout(autoTimer);
+      if (prefersReducedMotion || total < 2) return;
+      if (isHovered || isFocused || document.hidden) return;
+      remainingMs = typeof delayMs === 'number' ? Math.max(250, delayMs) : SLIDE_DURATION;
+      startedAt = Date.now();
+      autoTimer = setTimeout(function () {
+        goToSlide(unwrapSlideIndex + 1, false);
+      }, remainingMs);
+    }
+
+    function pauseAuto() {
+      if (autoTimer) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+        if (startedAt > 0) {
+          remainingMs = Math.max(300, remainingMs - (Date.now() - startedAt));
+        }
+      }
+      sliderEl.classList.add('is-paused');
+    }
+
+    function resumeAuto() {
+      if (isHovered || isFocused || document.hidden) return;
+      sliderEl.classList.remove('is-paused');
+      scheduleAuto(remainingMs);
+    }
+
+    function goToSlide(targetIdx, resetProgress) {
+      var nextIdx = ((targetIdx % total) + total) % total;
+      if (nextIdx === unwrapSlideIndex && resetProgress !== true) {
+        scheduleAuto(SLIDE_DURATION);
+        return;
+      }
+
+      slideFrames.forEach(function (frame, i) {
+        var active = i === nextIdx;
+        frame.classList.toggle('is-active', active);
+        frame.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+
+      dotBtns.forEach(function (dot, i) {
+        var active = i === nextIdx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      unwrapSlideIndex = nextIdx;
+      syncCopy(currentLang());
+      remainingMs = SLIDE_DURATION;
+      restartProgressBar();
+      scheduleAuto(SLIDE_DURATION);
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        goToSlide(unwrapSlideIndex - 1, true);
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        goToSlide(unwrapSlideIndex + 1, true);
+      });
+    }
+    if (viewBtn) {
+      viewBtn.addEventListener('click', function () {
+        var active = UNWRAP_BURGERS[unwrapSlideIndex];
+        if (active) openBurgerRecipeModal(active.code);
+      });
+    }
+
+    sliderEl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToSlide(unwrapSlideIndex - 1, true);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goToSlide(unwrapSlideIndex + 1, true);
+      }
+    });
+
+    sliderEl.addEventListener('mouseenter', function () {
+      isHovered = true;
+      pauseAuto();
+    });
+    sliderEl.addEventListener('mouseleave', function () {
+      isHovered = false;
+      resumeAuto();
+    });
+    sliderEl.addEventListener('focusin', function () {
+      isFocused = true;
+      pauseAuto();
+    });
+    sliderEl.addEventListener('focusout', function (e) {
+      if (!sliderEl.contains(e.relatedTarget)) {
+        isFocused = false;
+        resumeAuto();
+      }
+    });
+
+    // Touch-swipe gestures
+    var touchStartX = 0;
+    var touchStartY = 0;
+    sliderEl.addEventListener('touchstart', function (e) {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    sliderEl.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        goToSlide(dx < 0 ? unwrapSlideIndex + 1 : unwrapSlideIndex - 1, true);
+      }
+    }, { passive: true });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        pauseAuto();
+      } else {
+        resumeAuto();
+      }
+    });
+
+    unwrapSliderSyncLangFn = syncCopy;
+    syncCopy(currentLang());
+    restartProgressBar();
+    scheduleAuto(SLIDE_DURATION);
+  }
+
+  function renderUnwrapCatalog(lang) {
+    var filterBar = document.getElementById('unwrap-filter-bar');
+    var grid = document.getElementById('unwrap-catalog-grid');
+    if (!grid || !UNWRAP_BURGERS.length) return;
+    var l = lang || currentLang();
+
+    var filters = [
+      { id: 'all', labelEn: 'All', labelBn: 'সব' },
+      { id: 'beef', labelEn: 'Beef', labelBn: 'বিফ' },
+      { id: 'veg', labelEn: 'Veg', labelBn: 'ভেজ' },
+      { id: 'chicken', labelEn: 'Chicken', labelBn: 'চিকেন' }
+    ];
+
+    if (filterBar) {
+      filterBar.innerHTML = '';
+      filters.forEach(function (f) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'unwrap-filter-chip' + (activeBurgerFilter === f.id ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', activeBurgerFilter === f.id ? 'true' : 'false');
+        btn.textContent = l === 'bn' ? f.labelBn : f.labelEn;
+        btn.addEventListener('click', function () {
+          if (activeBurgerFilter === f.id) return;
+          activeBurgerFilter = f.id;
+          renderUnwrapCatalog(currentLang());
+        });
+        filterBar.appendChild(btn);
+      });
+    }
+
+    var filtered = UNWRAP_BURGERS.filter(function (b) {
+      return activeBurgerFilter === 'all' || b.dietary === activeBurgerFilter;
+    });
+
+    grid.innerHTML = '';
+    filtered.forEach(function (b) {
+      var menuItem = getMenuItem(b.code);
+      var livePrice = menuItem && typeof menuItem.price === 'number' ? menuItem.price : b.price;
+      var primaryName = l === 'bn' ? b.nameBn : b.nameEn;
+      var altName = l === 'bn' ? b.nameEn : b.nameBn;
+
+      var card = document.createElement('article');
+      card.className = 'unwrap-card';
+      card.setAttribute('data-code', b.code);
+
+      var mediaBtn = document.createElement('button');
+      mediaBtn.type = 'button';
+      mediaBtn.className = 'unwrap-card-media';
+      mediaBtn.setAttribute('aria-label', (l === 'bn' ? 'রেসিপি দেখুন: ' : 'Recipe & Build: ') + primaryName);
+
+      var img = document.createElement('img');
+      img.className = 'unwrap-card-img';
+      img.src = b.boxImage;
+      img.alt = b.boxAlt || primaryName;
+      img.loading = 'lazy';
+      img.setAttribute('referrerpolicy', 'no-referrer');
+
+      mediaBtn.appendChild(img);
+      attachResilientImage(img, mediaBtn, {
+        sku: b.code,
+        titleEn: b.nameEn,
+        titleBn: b.nameBn,
+        theme: 'light',
+        cleanSrc: b.boxImage
+      });
+      mediaBtn.addEventListener('click', function () {
+        openBurgerRecipeModal(b.code);
+      });
+
+      var body = document.createElement('div');
+      body.className = 'unwrap-card-body';
+
+      var meta = document.createElement('div');
+      meta.className = 'unwrap-card-meta';
+
+      var skuChip = document.createElement('span');
+      skuChip.className = 'morok-sku-chip';
+      skuChip.textContent = b.code;
+
+      var dietPill = document.createElement('span');
+      dietPill.className = 'unwrap-dietary-pill' +
+        (b.dietary === 'veg' ? ' is-veg' : (b.dietary === 'chicken' ? ' is-chicken' : ''));
+      dietPill.textContent = l === 'bn' ? b.dietaryLabelBn : b.dietaryLabelEn;
+
+      meta.appendChild(skuChip);
+      meta.appendChild(dietPill);
+
+      var title = document.createElement('h4');
+      title.className = 'unwrap-card-title';
+      title.textContent = primaryName;
+
+      var titleAlt = document.createElement('p');
+      titleAlt.className = 'unwrap-card-title-alt';
+      titleAlt.textContent = altName;
+
+      var desc = document.createElement('p');
+      desc.className = 'unwrap-card-desc';
+      desc.textContent = l === 'bn' ? b.descBn : b.descEn;
+
+      var priceRow = document.createElement('div');
+      priceRow.className = 'unwrap-card-price-row';
+
+      var priceEl = document.createElement('span');
+      priceEl.className = 'unwrap-card-price';
+      priceEl.textContent = formatBdt(livePrice, l);
+
+      var portionEl = document.createElement('span');
+      portionEl.className = 'unwrap-card-portion';
+      portionEl.textContent = l === 'bn' ? b.portionBn : b.portionEn;
+
+      priceRow.appendChild(priceEl);
+      priceRow.appendChild(portionEl);
+
+      var actions = document.createElement('div');
+      actions.className = 'unwrap-card-actions';
+
+      var recipeBtn = document.createElement('button');
+      recipeBtn.type = 'button';
+      recipeBtn.className = 'unwrap-recipe-btn';
+      recipeBtn.textContent = l === 'bn' ? 'রেসিপি ও লেয়ার' : 'Recipe & Build';
+      recipeBtn.addEventListener('click', function () {
+        openBurgerRecipeModal(b.code);
+      });
+
+      var cartWrap = document.createElement('div');
+      cartWrap.className = 'unwrap-card-cart';
+      cartWrap.appendChild(buildCartControlEl(b.code, l, 'card'));
+
+      actions.appendChild(recipeBtn);
+      actions.appendChild(cartWrap);
+
+      body.appendChild(meta);
+      body.appendChild(title);
+      body.appendChild(titleAlt);
+      body.appendChild(desc);
+      body.appendChild(priceRow);
+      body.appendChild(actions);
+
+      card.appendChild(mediaBtn);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
+  function renderBurgerRecipeModal(lang) {
+    var modal = document.getElementById('burger-recipe-modal');
+    if (!modal || !burgerRecipeModalCode) return;
+    var b = getUnwrapBurger(burgerRecipeModalCode);
+    if (!b) return;
+    var l = lang || currentLang();
+    var menuItem = getMenuItem(b.code);
+    var livePrice = menuItem && typeof menuItem.price === 'number' ? menuItem.price : b.price;
+
+    var img = document.getElementById('burger-recipe-img');
+    var skuEl = document.getElementById('burger-recipe-sku');
+    var dietEl = document.getElementById('burger-recipe-dietary');
+    var titleEl = document.getElementById('burger-recipe-title');
+    var hookEl = document.getElementById('burger-recipe-hook');
+    var descEl = document.getElementById('burger-recipe-desc');
+    var protLabelEl = document.getElementById('burger-recipe-protein-label');
+    var protEl = document.getElementById('burger-recipe-protein');
+    var sauceLabelEl = document.getElementById('burger-recipe-sauce-label');
+    var sauceEl = document.getElementById('burger-recipe-sauce');
+    var buildLabelEl = document.getElementById('burger-recipe-build-label');
+    var buildStepsEl = document.getElementById('burger-recipe-build-steps');
+    var priceEl = document.getElementById('burger-recipe-price');
+    var cartWrap = document.getElementById('burger-recipe-cart-control');
+
+    if (img) {
+      var mediaWrap = img.parentElement;
+      if (mediaWrap) {
+        mediaWrap.classList.remove('is-img-broken');
+        img.style.display = '';
+      }
+      img.src = b.boxImage;
+      img.alt = b.boxAlt || (l === 'bn' ? b.nameBn : b.nameEn);
+      if (mediaWrap) {
+        attachResilientImage(img, mediaWrap, {
+          sku: b.code,
+          titleEn: b.nameEn,
+          titleBn: b.nameBn,
+          theme: 'dark',
+          cleanSrc: b.boxImage
+        });
+      }
+    }
+    if (skuEl) skuEl.textContent = b.code;
+    if (dietEl) {
+      dietEl.className = 'unwrap-dietary-pill' +
+        (b.dietary === 'veg' ? ' is-veg' : (b.dietary === 'chicken' ? ' is-chicken' : ''));
+      dietEl.textContent = l === 'bn' ? b.dietaryLabelBn : b.dietaryLabelEn;
+    }
+    if (titleEl) titleEl.textContent = l === 'bn' ? b.nameBn : b.nameEn;
+    if (hookEl) hookEl.textContent = l === 'bn' ? b.hookBn : b.hookEn;
+    if (descEl) descEl.textContent = l === 'bn' ? b.descBn : b.descEn;
+
+    if (b.recipe) {
+      if (protLabelEl) protLabelEl.textContent = l === 'bn' ? b.recipe.proteinLabelBn : b.recipe.proteinLabelEn;
+      if (protEl) protEl.textContent = l === 'bn' ? b.recipe.proteinBn : b.recipe.proteinEn;
+      if (sauceLabelEl) sauceLabelEl.textContent = l === 'bn' ? b.recipe.sauceLabelBn : b.recipe.sauceLabelEn;
+      if (sauceEl) sauceEl.textContent = l === 'bn' ? b.recipe.sauceBn : b.recipe.sauceEn;
+      if (buildLabelEl) {
+        buildLabelEl.textContent = l === 'bn' ? 'লেয়ার বিল্ড (নিচ → উপর)' : 'Build (Bottom → Top)';
+      }
+      if (buildStepsEl) {
+        var rawBuild = (l === 'bn' ? b.recipe.buildBn : b.recipe.buildEn) || '';
+        var layers = rawBuild.split('→').map(function (s) { return s.trim(); }).filter(Boolean);
+        buildStepsEl.innerHTML = '';
+        layers.forEach(function (step, idx) {
+          var li = document.createElement('li');
+          li.className = 'unwrap-build-step';
+          var num = document.createElement('span');
+          num.className = 'unwrap-build-num';
+          num.textContent = formatNum(idx + 1, l) + '.';
+          var txt = document.createElement('span');
+          txt.textContent = step;
+          li.appendChild(num);
+          li.appendChild(txt);
+          buildStepsEl.appendChild(li);
+        });
+      }
+    }
+
+    if (priceEl) priceEl.textContent = formatBdt(livePrice, l);
+    if (cartWrap) {
+      cartWrap.innerHTML = '';
+      cartWrap.appendChild(buildCartControlEl(b.code, l, 'lightbox'));
+    }
+  }
+
+  function openBurgerRecipeModal(code) {
+    var modal = document.getElementById('burger-recipe-modal');
+    if (!modal || !getUnwrapBurger(code)) return;
+    burgerRecipeLastFocus = document.activeElement;
+    burgerRecipeModalCode = code;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderBurgerRecipeModal(currentLang());
+    var closeBtn = document.getElementById('burger-recipe-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeBurgerRecipeModal() {
+    var modal = document.getElementById('burger-recipe-modal');
+    if (!modal || modal.hidden) return;
+    burgerRecipeModalCode = null;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    var img = document.getElementById('burger-recipe-img');
+    if (img) {
+      img.removeAttribute('src');
+      img.style.display = '';
+      if (img.parentElement) img.parentElement.classList.remove('is-img-broken');
+    }
+    if (burgerRecipeLastFocus && typeof burgerRecipeLastFocus.focus === 'function') {
+      burgerRecipeLastFocus.focus();
+      burgerRecipeLastFocus = null;
+    }
+  }
+
+  function initBurgerRecipeModal() {
+    var modal = document.getElementById('burger-recipe-modal');
+    if (!modal) return;
+    var backdrop = document.getElementById('burger-recipe-backdrop');
+    var closeBtn = document.getElementById('burger-recipe-close');
+    if (backdrop) backdrop.addEventListener('click', closeBurgerRecipeModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeBurgerRecipeModal);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && burgerRecipeModalCode) {
+        e.preventDefault();
+        closeBurgerRecipeModal();
+      }
+    });
+  }
 })();
+
 
