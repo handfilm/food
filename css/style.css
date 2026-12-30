@@ -884,8 +884,10 @@ section > .wrap > p.desc { margin-top: 16px; max-width: 480px; color: var(--ink-
 
 /* Limited production / Delivery — two col */
 .twocol { display: grid; gap: 40px; }
-@media (min-width: 768px) { .twocol { grid-template-columns: 1fr 1.3fr; gap: 64px; } }
-.twocol.even { grid-template-columns: 1fr 1fr; }
+@media (min-width: 768px) {
+  .twocol { grid-template-columns: 1fr 1.3fr; gap: 64px; }
+  .twocol.even { grid-template-columns: 1fr 1fr; }
+}
 .twocol .body-text { color: var(--ink-dim); }
 .twocol .body-text p + p { margin-top: 12px; }
 
@@ -1370,12 +1372,11 @@ footer .copy { font-family: var(--font-mono); font-size: 11px; text-transform: u
 .story-closing p.dim { color: var(--ink-dim); font-size: 17px; margin-top: 12px; font-family: var(--font-body); }
 @media (min-width: 768px) { .story-closing p.dim { font-size: 19px; } }
 
-/* Scroll reveal (progressive enhancement — IntersectionObserver triggers .fade-in / .is-visible) */
+/* Scroll reveal — visible by default so tall sections never stall invisible */
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.fade-in,
@@ -3851,8 +3852,6 @@ nav a.nav-stories:hover { color: var(--accent-deep); }
   body.printing-sop footer,
   body.printing-sop #cart-drawer,
   body.printing-sop #cart-backdrop,
-  body.printing-sop #gallery-lightbox,
-  body.printing-sop #melts-lightbox,
   body.printing-sop #desserts-lightbox,
   body.printing-sop #pantry-lightbox,
   body.printing-sop #story-lightbox,
